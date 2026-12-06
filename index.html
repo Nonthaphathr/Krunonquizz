@@ -697,6 +697,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 .fq.full .fq-bar i{background:linear-gradient(90deg,#dc2626,#f87171)}
 .fq.warn .fq-h b{color:#fcd34d}.fq.full .fq-h b{color:#fca5a5}
 .fq small{color:var(--muted);font-size:12px}
+.fq-err{display:block;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.5);color:#fecaca;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}
 .fq-chart{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
 .fq-chart svg{width:100%;height:120px;display:block}
 .fq-link{display:inline-flex;align-items:center;padding:12px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:600;background:rgba(255,255,255,.14)}
@@ -7734,7 +7735,7 @@ async function fqLoad(interactive){
     else if(e.status===403 && /has not been used|disabled|SERVICE_DISABLED/i.test(m)) msg=`ยังไม่ได้เปิด Cloud Monitoring API — เปิดที่ console.cloud.google.com/apis/library/monitoring.googleapis.com?project=${PROJECT_ID} แล้วรอ 1–2 นาที`;
     else if(e.status===403) msg='บัญชี Google นี้ไม่มีสิทธิ์ดูโปรเจกต์ — ใช้บัญชีเจ้าของโปรเจกต์ Firebase';
     else if(e.status===401){ FQ.token=null; msg='สิทธิ์หมดอายุ — กดเชื่อมบัญชีอีกครั้ง'; }
-    $('#fqStat').textContent=msg;
+    $('#fqStat').innerHTML='<span class="fq-err">⚠️ '+esc(msg)+'</span>'; toast('⚠️ '+msg);
   }
   FQ.busy=false;
 }
