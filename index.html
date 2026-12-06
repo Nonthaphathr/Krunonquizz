@@ -1387,6 +1387,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
         <button class="btn-sm btn-ok" id="btnNewSet">➕ สร้างชุดใหม่</button>
         <button class="btn-sm btn-ghost" id="btnDlTemplate">⬇ ดาวน์โหลด CSV ต้นแบบ</button>
         <button class="btn-sm btn-warn" id="btnImportNew">⬆ นำเข้า CSV เป็นชุดใหม่</button>
+        <button class="btn-sm btn-warn" id="btnPasteNew">📋 วาง CSV เป็นชุดใหม่</button>
         <button class="btn-sm btn-ghost" id="btnReloadSets">🔄 โหลดใหม่</button>
         <button class="btn-sm" id="btnPrompt" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">🤖 สร้าง Prompt ทำข้อสอบด้วย AI</button>
       </div>
@@ -1402,7 +1403,8 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
         • <b>เฉลย</b> = เลขตัวเลือกที่ถูก (1–4) — ข้อ tf ใช้ <code>1</code>=ตัวเลือกแรก, <code>2</code>=ตัวเลือกที่สอง หรือพิมพ์ <code>ถูก</code>/<code>ผิด</code> ก็ได้<br>
         • ข้อ <b>tf</b> เว้นตัวเลือกว่างไว้ได้ ระบบจะใช้ข้อความที่ตั้งไว้ในแท็บ “แบรนด์ระบบ” — หรือกรอกตัวเลือก 1–2 เพื่อกำหนดข้อความเฉพาะข้อนั้น<br>
         • <b>เวลา</b> = วินาทีเฉพาะข้อนั้น (เว้นว่าง = ใช้เวลาของห้อง)<br>
-        • บันทึกไฟล์เป็น <b>CSV UTF-8</b> เสมอ (Excel: Save As → CSV UTF-8)</p>
+        • บันทึกไฟล์เป็น <b>CSV UTF-8</b> เสมอ (Excel: Save As → CSV UTF-8)<br>
+        • หรือกด <b>📋 วาง CSV</b> แล้ววางข้อความ CSV จาก AI ได้เลย / คัดลอกแถวจาก Excel หรือ Google Sheets มาวางก็ได้ (คั่นด้วยแท็บ)</p>
     </div>
   </div>
 
@@ -1596,6 +1598,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn-sm btn-ghost" id="btnEdImport">⬆ นำเข้า CSV เข้าชุดนี้</button>
+      <button class="btn-sm btn-ghost" id="btnEdPaste">📋 วาง CSV</button>
       <button class="btn-sm btn-ghost" id="btnEdExport">⬇ ส่งออกชุดนี้เป็น CSV</button>
       <button class="btn-sm btn-no" id="btnEdClear">🗑 ล้างข้อทั้งหมด</button>
     </div>
@@ -1700,6 +1703,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
           <button class="btn-sm btn-ok" id="btnLsPick">📚 ดึงจากคลังหลัก</button>
           <button class="btn-sm" id="btnLsEditQ">✏️ เพิ่ม/แก้ไขข้อ</button>
           <button class="btn-sm btn-ghost" id="btnLsCsv">⬆ นำเข้า CSV</button>
+          <button class="btn-sm btn-ghost" id="btnLsPaste">📋 วาง CSV</button>
           <button class="btn-sm btn-ghost" id="btnLsQp">🤖 Prompt ข้อสอบ</button>
         </div>
         <input type="file" id="fileLsCsv" accept=".csv,text/csv" class="hide">
@@ -2121,7 +2125,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
         <a href="https://gemini.google.com/app" target="_blank" rel="noopener">🔵 Gemini</a>
         <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">🔎 Perplexity</a>
       </div>
-      <p class="muted" style="margin-top:12px">ได้ไฟล์ CSV มาแล้ว → กลับมาที่แท็บคลังข้อสอบ → <b>⬆ นำเข้า CSV เป็นชุดใหม่</b></p>
+      <p class="muted" style="margin-top:12px">ได้ CSV มาแล้ว → แท็บคลังข้อสอบ → <b>⬆ นำเข้า CSV เป็นชุดใหม่</b> หรือคัดลอกข้อความ CSV แล้วกด <b>📋 วาง CSV เป็นชุดใหม่</b></p>
     </div>
   </div>
 </div>
@@ -2425,6 +2429,25 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 <div id="mTchPl" class="ovl"><div class="sheet">
   <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">👥 ผู้เล่นในห้อง <span class="badge ok" id="tplN">0</span></h2><button class="btn-sm btn-ghost" id="tplClose">✕ ปิด</button></div>
   <div class="card"><div class="players" id="tchPlList"></div></div>
+</div></div>
+
+<!-- ===== 📋 วางข้อสอบแบบข้อความ CSV ===== -->
+<div id="mCsvPaste" class="ovl"><div class="sheet">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0" id="cpTitle">📋 วางข้อสอบแบบข้อความ CSV</h2><button class="btn-sm btn-ghost" id="cpClose">✕ ปิด</button></div>
+  <div class="card">
+    <p class="muted" style="margin-top:0">วางข้อความ CSV ที่ได้จาก AI (มีหรือไม่มี <code>```csv</code> ครอบก็ได้) หรือคัดลอกแถวจาก Excel / Google Sheets มาวางได้เลย<br>
+      หัวตาราง: <code>ประเภท,คำถาม,ตัวเลือก1,ตัวเลือก2,ตัวเลือก3,ตัวเลือก4,เฉลย,คำอธิบาย,เวลา</code> (ไม่มีหัวตารางก็ได้)</p>
+    <textarea id="cpText" class="codebox" spellcheck="false" style="min-height:240px" placeholder="ประเภท,คำถาม,ตัวเลือก1,ตัวเลือก2,ตัวเลือก3,ตัวเลือก4,เฉลย,คำอธิบาย,เวลา&#10;mc,ข้อใดเป็นคำที่ต้องประวิสรรชนีย์,กระดาษ,ถนน,ขนม,ตลาด,1,ออกเสียง อะ เต็ม,"></textarea>
+    <p class="hint" id="cpInfo"></p>
+    <div class="cfg-grid" style="margin-top:8px">
+      <div class="field span2" id="cpNameBox"><label>ชื่อชุดข้อสอบใหม่</label><input id="cpName" maxlength="80" placeholder="เช่น วิสรรชนีย์ ม.1 ชุดที่ 2"></div>
+      <div class="field" id="cpModeBox"><label>วิธีนำเข้า</label><select id="cpMode"><option value="append">เพิ่มต่อท้ายข้อเดิม</option><option value="replace">แทนที่ข้อเดิมทั้งหมด</option></select></div>
+    </div>
+    <div class="row">
+      <button class="btn-ghost" id="cpClip" type="button">📋 วางจากคลิปบอร์ด</button>
+      <button class="btn-ok grow" id="cpGo" type="button">⬆ นำเข้าข้อสอบ</button>
+    </div>
+  </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -3163,7 +3186,7 @@ function itemsToCsv(items){
   return rows.join('\r\n');
 }
 
-function parseCsv(text){
+function parseCsv(text, d=','){
   text = text.replace(/^﻿/,'');
   const rows=[]; let row=[], cell='', q=false;
   for(let i=0;i<text.length;i++){
@@ -3173,7 +3196,7 @@ function parseCsv(text){
       else cell+=ch;
     } else {
       if(ch==='"') q=true;
-      else if(ch===','){ row.push(cell); cell=''; }
+      else if(ch===d){ row.push(cell); cell=''; }
       else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
       else if(ch==='\r'){ /* skip */ }
       else cell+=ch;
@@ -3184,10 +3207,14 @@ function parseCsv(text){
 }
 
 function csvToItems(text){
-  const rows = parseCsv(text);
+  text = String(text||'').replace(/^\uFEFF/,'').replace(/^\s*```[a-zA-Z]*[ \t]*\r?\n/,'').replace(/\r?\n```\s*$/,'');
+  // วางจาก Excel / Google Sheets = คั่นด้วยแท็บ
+  const l1 = (text.split(/\r?\n/).find(x=>x.trim())||'');
+  const delim = (l1.split('\t').length > l1.split(',').length) ? '\t' : ',';
+  const rows = parseCsv(text, delim);
   if(!rows.length) return { items:[], errors:['ไฟล์ว่างเปล่า'] };
   const head = rows[0].map(h=>String(h).trim());
-  const looksHeader = /ประเภท|type/i.test(head[0]||'') || /คำถาม|question/i.test(head[1]||'');
+  const looksHeader = /^(ประเภท|type|ชนิด)$/i.test(head[0]||'') || /^(คำถาม|question|โจทย์)$/i.test(head[1]||'');
   const body = looksHeader ? rows.slice(1) : rows;
   const items=[], errors=[];
   body.forEach((r,idx)=>{
@@ -5117,7 +5144,7 @@ $('#qrBox2').onclick=()=>openQrFull(H.pin);
 $('#qrFull').onclick=()=>$('#qrFull').classList.remove('on');
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ $('#qrFull').classList.remove('on'); $('#promptModal').classList.remove('on');
-    ['mBankPick','mSlidePrompt','mGuide','mTchPl'].forEach(id=>$('#'+id).classList.remove('on'));
+    ['mBankPick','mSlidePrompt','mGuide','mTchPl','mCsvPaste'].forEach(id=>$('#'+id).classList.remove('on'));
     if($('#mPreview').classList.contains('on') && !document.fullscreenElement && !document.querySelector('.kqd.fs')) $('#pvClose').click(); }
   if($('#introModal').classList.contains('on')){
     if(e.key==='ArrowRight') $('#iNext').click();
@@ -6988,7 +7015,7 @@ function buildSlidePrompt(){
 1. **ค้นอินเทอร์เน็ตตรวจสอบเนื้อหาทุกครั้ง** จากแหล่งที่เชื่อถือได้ (ตำราเรียน หน่วยงานราชการ ราชบัณฑิตยสภา สถาบันการศึกษา)
 2. **ห้ามแต่งข้อมูลขึ้นเอง** — ข้อมูลไหนไม่แน่ใจให้ตัดทิ้ง ห้ามสร้าง URL รูปภาพ/วิดีโอขึ้นเอง (ไม่มี URL จริง ให้ใช้ emoji แทน)
 3. ภาษาไทยถูกต้อง เหมาะกับวัย ข้อความบนสไลด์ **สั้น กระชับ** (รายการละไม่เกิน ~20 คำ, สไลด์ละไม่เกิน 6 รายการ)
-4. ใช้ชนิดสไลด์ **หลากหลาย** สลับกัน มีสไลด์โต้ตอบ (flip / reveal / check / fill) อย่างน้อย 3 สไลด์ เปิดด้วย title และปิดด้วย summary
+4. ใช้ชนิดสไลด์ **หลากหลาย** สลับกัน มีสไลด์โต้ตอบ (flip / reveal / check / fill) อย่างน้อย 3 สไลด์ เปิดด้วย title และปิดด้วย summary${csv?' — สไลด์โต้ตอบใช้ฝึก/ยกตัวอย่าง ส่วนข้อสอบ CSV ต้องเป็นโจทย์ใหม่ที่ไม่ซ้ำสไลด์':''}
 5. ใส่ "reveal": true ในสไลด์รายการที่ควรค่อย ๆ เปิดทีละข้อ และใส่ "notes" (โน้ตสำหรับครู) ในสไลด์สำคัญ
 
 # โครงสร้าง JSON
@@ -7023,11 +7050,16 @@ ${csv?`
 - ใช้ mc เป็นหลัก ผสม tf/ord ได้บ้าง • คำอธิบายเฉลย 1–2 บรรทัดทุกข้อ • คอลัมน์เวลา เว้นว่าง
 - ข้อความที่มี , ให้ครอบด้วย " " • ห้ามใส่เลขข้อ ห้ามบรรทัดว่าง
 - ข้อสอบต้องถามเฉพาะเนื้อหาที่สอนในสไลด์${seg?' และเรียงลำดับให้ตรงกับช่วง "at" ของสไลด์':''} มีคำตอบถูกเพียงข้อเดียว
+
+### 🚫 ห้ามข้อสอบซ้ำกับสไลด์ (สำคัญมาก)
+- โจทย์ใน CSV **ต้องไม่ซ้ำ** กับคำถาม/ตัวอย่าง/คำตอบที่ปรากฏในสไลด์ — โดยเฉพาะสไลด์ check, reveal, fill, flip, examples และ word
+- ห้ามยกคำ ประโยค หรือตัวอย่างเดิมจากสไลด์มาเป็นโจทย์หรือตัวเลือกถูก ให้ใช้ **คำ/สถานการณ์/ตัวอย่างใหม่** ที่ใช้หลักการเดียวกัน เพื่อวัดว่านักเรียนเข้าใจจริง ไม่ใช่จำคำตอบจากสไลด์
+- ห้ามเปลี่ยนแค่ถ้อยคำเล็กน้อยหรือสลับตัวเลือกของคำถามในสไลด์ — ถือว่าซ้ำ
 `:''}
 # ตรวจสอบก่อนส่ง
 - [ ] JSON parse ได้จริง จำนวนสไลด์ใกล้เคียง ${n}${seg?' และทุกช่วง "at" ไม่เกินข้อ '+qn:''}
 - [ ] ทุกข้อเท็จจริงมีแหล่งอ้างอิงจริง ไม่มี URL ที่แต่งขึ้น
-${csv?`- [ ] CSV มี ${qn} ข้อ หัวตาราง 9 คอลัมน์ถูกต้อง เฉลยตรงตำแหน่ง\n`:''}
+${csv?`- [ ] CSV มี ${qn} ข้อ หัวตาราง 9 คอลัมน์ถูกต้อง เฉลยตรงตำแหน่ง\n- [ ] ไล่เทียบทีละข้อแล้ว ไม่มีโจทย์/ตัวอย่าง/คำตอบใดซ้ำกับที่อยู่ในสไลด์\n`:''}
 หลังจบ ให้แสดงรายการแหล่งอ้างอิง (URL) ที่ใช้จริงแยกไว้ท้ายสุด`;
 }
 $('#spGen').onclick = ()=>{
@@ -7201,6 +7233,58 @@ const SAMPLE_DECK = {
     {type:'summary', title:'สรุปก่อนทำ Quiz', at:'4-6', items:['ออกเสียงเต็ม → ใส่ ะ','เสียงกึ่ง → ไม่ใส่','คำยืมบาลี-สันสกฤต → ส่วนใหญ่ไม่ใส่']}
   ]
 };
+
+/* ---------- 📋 วาง CSV แบบข้อความ (คลังข้อสอบ / ตัวแก้ไขชุด / บทเรียน) ---------- */
+const CP = { target:null, r:null };
+function openCsvPaste(target){
+  CP.target=target; CP.r=null;
+  $('#cpText').value=''; $('#cpInfo').textContent='วางข้อความแล้วระบบจะตรวจให้ทันที'; $('#cpName').value='';
+  $('#cpTitle').textContent = target==='new' ? '📋 วาง CSV เป็นชุดข้อสอบใหม่' : target==='ed' ? '📋 วาง CSV เข้าชุดนี้' : '📋 วาง CSV เข้าบทเรียน';
+  const have = target==='ed' ? ED.items.length : target==='ls' ? LS.items.length : 0;
+  $('#cpNameBox').classList.toggle('hide', target!=='new');
+  $('#cpModeBox').classList.toggle('hide', !have); $('#cpMode').value='append';
+  $('#mCsvPaste').classList.add('on'); setTimeout(()=>$('#cpText').focus(), 60);
+}
+function cpCheck(){
+  const t=$('#cpText').value.trim();
+  if(!t){ CP.r=null; $('#cpInfo').textContent='วางข้อความแล้วระบบจะตรวจให้ทันที'; return null; }
+  const r=csvToItems(t); CP.r=r;
+  $('#cpInfo').innerHTML = r.items.length
+    ? `✅ พบ <b>${r.items.length}</b> ข้อ — 4 ตัวเลือก ${countKind(r.items,'mc')} • ถูก/ผิด ${countKind(r.items,'tf')} • เรียงลำดับ ${countKind(r.items,'ord')}`
+      + (r.errors.length ? `<br><span style="color:#fca5a5">⚠️ ข้าม ${r.errors.length} บรรทัด: ${esc(r.errors.slice(0,3).join(' • '))}${r.errors.length>3?' …':''}</span>` : '')
+    : `<span style="color:#fca5a5">❌ ยังไม่พบข้อสอบ — ${esc((r.errors[0])||'ตรวจรูปแบบ CSV')}</span>`;
+  return r;
+}
+let cpT=null;
+$('#cpText').addEventListener('input', ()=>{ clearTimeout(cpT); cpT=setTimeout(cpCheck, 250); });
+$('#cpClose').onclick = ()=>$('#mCsvPaste').classList.remove('on');
+$('#cpClip').onclick = async ()=>{
+  try{ const t=await navigator.clipboard.readText(); if(!t) return toast('คลิปบอร์ดว่างอยู่'); $('#cpText').value=t; cpCheck(); }
+  catch(e){ toast('เบราว์เซอร์ไม่อนุญาตให้อ่านคลิปบอร์ด — คลิกในช่องแล้วกด Ctrl+V (มือถือ: แตะค้าง → วาง)'); $('#cpText').focus(); }
+};
+$('#cpGo').onclick = async ()=>{
+  const r=cpCheck(); if(!r || !r.items.length) return toast('ยังไม่พบข้อสอบในข้อความที่วาง');
+  const add = $('#cpModeBox').classList.contains('hide') || $('#cpMode').value==='append';
+  const btn=$('#cpGo'); btn.disabled=true;
+  try{
+    if(CP.target==='new'){
+      const name=$('#cpName').value.trim() || ('ข้อสอบที่วาง '+new Date().toLocaleDateString('th-TH'));
+      await saveSet(null, name, '', r.items);
+      toast(`สร้างชุด “${name}” ${r.items.length} ข้อแล้ว ✅`);
+    } else if(CP.target==='ed'){
+      ED.items = add ? ED.items.concat(r.items) : r.items; clearEdForm(); renderEd();
+      toast(`นำเข้า ${r.items.length} ข้อแล้ว (อย่าลืมกดบันทึกชุด)`);
+    } else if(CP.target==='ls'){
+      LS.items = add ? LS.items.concat(r.items) : r.items; renderLsQ(); renderPlan();
+      toast(`นำเข้า ${r.items.length} ข้อแล้ว (กดบันทึกบทเรียนเพื่อเก็บเข้าคลัง)`);
+    }
+    $('#mCsvPaste').classList.remove('on');
+  }catch(e){ toast('นำเข้าไม่สำเร็จ: '+e.message); }
+  btn.disabled=false;
+};
+$('#btnPasteNew').onclick = ()=>openCsvPaste('new');
+$('#btnEdPaste').onclick  = ()=>openCsvPaste('ed');
+$('#btnLsPaste').onclick  = ()=>openCsvPaste('ls');
 
 buildDefForms();
 
