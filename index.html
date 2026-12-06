@@ -687,6 +687,25 @@ body:has(#scHostMenu.on) .wrap,body:has(#scLesson.on) .wrap,body:has(#scHostTeac
 .lnhead small{color:#fde047}
 .lobby-teach{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
 body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!important}
+.fq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fq{background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.fq-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.fq-h b{font-family:'Mitr';font-size:18px}
+.fq-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);margin:8px 0 6px;overflow:hidden}
+.fq-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .6s}
+.fq.warn .fq-bar i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.fq.full .fq-bar i{background:linear-gradient(90deg,#dc2626,#f87171)}
+.fq.warn .fq-h b{color:#fcd34d}.fq.full .fq-h b{color:#fca5a5}
+.fq small{color:var(--muted);font-size:12px}
+.fq-chart{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.fq-chart svg{width:100%;height:120px;display:block}
+.fq-link{display:inline-flex;align-items:center;padding:12px 16px;border-radius:14px;text-decoration:none;color:#fff;font-weight:600;background:rgba(255,255,255,.14)}
+.fq-docs{margin-top:14px;background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px}
+.fq-dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.fq-d{background:rgba(255,255,255,.07);border-radius:11px;padding:8px 10px;font-size:13px}
+.fq-d b{display:block;font-family:'Mitr';font-size:20px}
+.fq-tips{margin-top:12px}
+.fq-tips summary{cursor:pointer;font-weight:600}
 .gifpop{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,2,30,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .35s}
 .gifpop.on{display:flex}
 .gifpop.out{opacity:0}
@@ -1496,6 +1515,32 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <p class="hint">ไฟล์ .gif (หรือ .webp / .png / .jpg) ไม่เกิน 2 MB ต่อภาพ — แนะนำไม่เกิน 1 MB ให้มือถือนักเรียนโหลดเร็ว (ย่อได้ที่ ezgif.com) • หรือกด 🔗 วางลิงก์รูปแบบ direct link (เช่น GitHub uploadimg)<br>
         ระบบโหลด GIF ล่วงหน้าตอนเริ่มข้อ — ถ้าโหลดไม่ทัน จะแสดง ✅/❌ แบบเดิมแทน</p>
       <div class="row"><button class="btn-sm btn-ghost" id="gfTestOk" type="button">👁 ทดลองเด้ง (ตอบถูก)</button><button class="btn-sm btn-ghost" id="gfTestNo" type="button">👁 ทดลองเด้ง (ตอบผิด)</button></div>
+    </div>
+    <div class="card sect" id="fsQuotaCard">
+      <div class="sect-h"><span class="si">📊</span><div><b>สถานะโควตา Firestore (แพ็กเกจฟรี Spark)</b><small id="fqReset">โควตารีเซ็ตทุกวันเวลาเที่ยงคืนตามเวลาแปซิฟิก (สหรัฐฯ)</small></div>
+        <button class="btn-sm btn-ghost" id="fqRefresh" type="button" style="margin-left:auto">🔄 รีเฟรช</button></div>
+      <div class="fq-grid">
+        <div class="fq" data-k="read"><div class="fq-h"><span>📖 อ่าน (reads)</span><b class="fq-v">—</b></div><div class="fq-bar"><i></i></div><small class="fq-s">จำกัด 50,000 / วัน</small></div>
+        <div class="fq" data-k="write"><div class="fq-h"><span>✏️ เขียน (writes)</span><b class="fq-v">—</b></div><div class="fq-bar"><i></i></div><small class="fq-s">จำกัด 20,000 / วัน</small></div>
+        <div class="fq" data-k="delete"><div class="fq-h"><span>🗑 ลบ (deletes)</span><b class="fq-v">—</b></div><div class="fq-bar"><i></i></div><small class="fq-s">จำกัด 20,000 / วัน</small></div>
+      </div>
+      <div class="fq-chart hide" id="fqChart"></div>
+      <p class="hint" id="fqStat">ตัวเลขจริงอ่านจาก Google Cloud Monitoring — กด “🔐 เชื่อมบัญชี Google” ด้วยบัญชีเจ้าของโปรเจกต์ Firebase (ทำครั้งเดียวต่อการเปิดหน้า)</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn-ok" id="fqConnect" type="button">🔐 เชื่อมบัญชี Google เพื่อดูตัวเลขจริง</button>
+        <a class="btn-ghost fq-link" id="fqConsole" target="_blank" rel="noopener">↗ เปิดหน้าการใช้งานใน Firebase Console</a>
+      </div>
+      <div class="fq-docs">
+        <div class="row between"><b>🗂 จำนวนเอกสารในฐานข้อมูล</b><button class="btn-sm btn-ghost" id="fqCount" type="button">นับเอกสาร</button></div>
+        <div class="fq-dgrid" id="fqDocs"><p class="muted" style="margin:6px 0 0">กด “นับเอกสาร” (ใช้โควตาอ่านเพียงไม่กี่ครั้ง) — ห้องเก่าจำนวนมากควรล้างที่แท็บ 💾 สำรอง &amp; ความปลอดภัย</p></div>
+      </div>
+      <details class="fq-tips"><summary>💡 ประมาณการใช้โควตาต่อคาบ</summary>
+        <p class="muted">• เกม 1 ห้อง ~40 คน × 20 ข้อ ≈ อ่าน 8,000–12,000 / เขียน 1,000–1,500 ครั้ง (นักเรียนแต่ละคนรับการเปลี่ยนแปลงของห้องทุกครั้งที่ครูเปลี่ยนข้อ/เฉลย)<br>
+        • สอน&amp;ติว: ทุกครั้งที่ครูเลื่อนสไลด์/พลิกการ์ดแบบ 🔗 ตามครู = อ่าน 1 ครั้งต่อนักเรียน 1 คน (สไลด์ 30 ขั้น × 40 คน ≈ 1,200 อ่าน) — ปิด 🔗 ให้นักเรียนเลื่อนเองเพื่อประหยัด<br>
+        • มอบหมายงาน: นักเรียน 1 คน ≈ อ่าน 3–5 / เขียน 2–3 ครั้ง<br>
+        • GIF ที่อัปโหลด: นักเรียน 1 คนอ่านภาพละ 1–3 ครั้ง (ครั้งเดียวต่อเกม)<br>
+        • ใกล้เต็ม 80% ระบบจะขึ้นสีส้ม — เกินลิมิตแล้วระบบจะใช้งานไม่ได้จนรีเซ็ตรอบถัดไป</p>
+      </details>
     </div>
     <div class="card">
       <h3>🎵 เพลงประกอบ</h3>
@@ -2826,9 +2871,9 @@ window.KQD={parse:parse,render:render,applyStep:applyStep,steps:steps,viewer:vie
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc,
-  onSnapshot, getDocs, query, where, writeBatch, serverTimestamp, arrayUnion
+  onSnapshot, getDocs, query, where, writeBatch, serverTimestamp, arrayUnion, getCountFromServer
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, signInAnonymously, onAuthStateChanged, signOut }
+import { getAuth, signInAnonymously, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 /* =======================================================================
@@ -4475,6 +4520,7 @@ $$('.tabs button[data-tab]').forEach(b=> b.onclick=()=>{
   if(b.dataset.tab==='tabSafe') refreshSafeTab();
   if(b.dataset.tab==='tabTask') loadAlerts();
   if(b.dataset.tab==='tabTeach') renderLessons();
+  if(b.dataset.tab==='tabSys'){ fqResetText(); if(FQ.token && Date.now()<FQ.exp) fqLoad(false); }
   if(b.dataset.tab==='tabNew'){ renderTpl(); updateCfgSummary(); }
   $$('.tabpane').forEach(p=>p.classList.add('hide'));
   $('#'+b.dataset.tab).classList.remove('hide');
@@ -7592,6 +7638,117 @@ $('#ljGo').onclick = ()=>{ const p=$('#ljPin').value.trim(); if(!/^\d{6}$/.test(
 
 /* เปิดห้องจากลิงก์ครูโดยไม่ได้แตะจอ → เบราว์เซอร์อาจกันเสียง: แตะครั้งแรกเพื่อเล่นเพลงต่อ */
 document.addEventListener('pointerdown', ()=>{ [bgmEl(),endmEl()].forEach(el=>{ if(el && el._want && el.paused && !SND.muted){ try{ ac(); el.play().catch(()=>{}); }catch(e){} } }); }, { capture:true });
+
+/* =======================================================================
+   📊 สถานะโควตา Firestore
+   - ตัวเลขจริง: Google Cloud Monitoring (firestore.googleapis.com/document/*_count)
+     ต้องล็อกอิน Google ของเจ้าของโปรเจกต์ → ใช้ Firebase app แยก ('kq-monitor') ไม่กระทบบัญชีครู/นักเรียนแบบไม่ระบุตัวตน
+   - รีเซ็ตโควตา: เที่ยงคืนเวลาแปซิฟิก (America/Los_Angeles)
+   ======================================================================= */
+const FQ_LIMIT = { read:50000, write:20000, delete:20000 };
+const FQ = { token:null, exp:0, busy:false };
+const PROJECT_ID = firebaseConfig.projectId;
+$('#fqConsole').href = `https://console.firebase.google.com/project/${PROJECT_ID}/firestore/usage`;
+function laDayStart(){
+  const now=new Date();
+  const pt=Object.fromEntries(new Intl.DateTimeFormat('en-US',{ timeZone:'America/Los_Angeles', hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit' })
+    .formatToParts(now).map(x=>[x.type,x.value]));
+  const sec=((+pt.hour)%24)*3600 + (+pt.minute)*60 + (+pt.second);
+  return new Date(now.getTime() - sec*1000 - now.getMilliseconds());
+}
+function fqResetText(){
+  const st=laDayStart(), next=new Date(st.getTime()+864e5), left=next-Date.now();
+  const h=Math.floor(left/36e5), m=Math.floor(left%36e5/6e4);
+  const t=d=>d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  $('#fqReset').textContent = `รอบวันนี้เริ่ม ${st.toLocaleDateString('th-TH',{day:'numeric',month:'short'})} ${t(st)} น. • รีเซ็ตครั้งถัดไป ${t(next)} น. (อีก ${h} ชม. ${m} นาที) — เวลาไทย`;
+}
+function fqShow(vals){
+  $$('#fsQuotaCard .fq').forEach(el=>{
+    const k=el.dataset.k, v=vals?vals[k]:null, lim=FQ_LIMIT[k];
+    const pct = v==null ? 0 : Math.min(100, v/lim*100);
+    el.querySelector('.fq-v').textContent = v==null ? '—' : `${v.toLocaleString()} (${pct<1&&v>0?'<1':Math.round(pct)}%)`;
+    el.querySelector('.fq-bar i').style.width = pct+'%';
+    el.classList.toggle('warn', pct>=80 && pct<100); el.classList.toggle('full', pct>=100);
+    el.querySelector('.fq-s').textContent = `จำกัด ${lim.toLocaleString()} / วัน` + (v==null?'':` • เหลือ ${Math.max(0,lim-v).toLocaleString()}`);
+  });
+}
+async function fqToken(){
+  if(FQ.token && Date.now()<FQ.exp) return FQ.token;
+  const mApp = FQ.app = FQ.app || initializeApp(firebaseConfig, 'kq-monitor');
+  const prov = new GoogleAuthProvider();
+  prov.addScope('https://www.googleapis.com/auth/monitoring.read');
+  prov.setCustomParameters({ prompt:'select_account' });
+  const res = await signInWithPopup(getAuth(mApp), prov);
+  const cred = GoogleAuthProvider.credentialFromResult(res);
+  if(!cred || !cred.accessToken) throw new Error('ไม่ได้รับสิทธิ์อ่านข้อมูลการใช้งาน');
+  FQ.token=cred.accessToken; FQ.exp=Date.now()+50*60*1000;
+  return FQ.token;
+}
+async function fqSeries(metric, start, end, period){
+  const u=new URL(`https://monitoring.googleapis.com/v3/projects/${PROJECT_ID}/timeSeries`);
+  u.searchParams.set('filter', `metric.type="firestore.googleapis.com/document/${metric}"`);
+  u.searchParams.set('interval.startTime', start.toISOString());
+  u.searchParams.set('interval.endTime', end.toISOString());
+  u.searchParams.set('aggregation.alignmentPeriod', period+'s');
+  u.searchParams.set('aggregation.perSeriesAligner', 'ALIGN_SUM');
+  u.searchParams.set('aggregation.crossSeriesReducer', 'REDUCE_SUM');
+  const r=await fetch(u, { headers:{ Authorization:'Bearer '+FQ.token } });
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){ const e=new Error((j.error&&j.error.message)||('HTTP '+r.status)); e.status=r.status; throw e; }
+  const pts=((j.timeSeries||[])[0]||{}).points||[];
+  return pts.map(p=>({ t:new Date(p.interval.endTime), v:+(p.value.int64Value||p.value.doubleValue||0) })).reverse();
+}
+function fqChart(series){
+  const box=$('#fqChart'); const R=series.read||[], W=series.write||[];
+  if(!R.length && !W.length){ box.classList.add('hide'); return; }
+  const n=24, st=laDayStart().getTime(), bins=k=>{ const a=Array(n).fill(0); (series[k]||[]).forEach(p=>{ const i=Math.floor((p.t-st-1)/36e5); if(i>=0&&i<n) a[i]+=p.v; }); return a; };
+  const r=bins('read'), w=bins('write'), mx=Math.max(1,...r,...w), bw=100/n;
+  const bars=(a,col,off)=>a.map((v,i)=>v?`<rect x="${i*bw+off}" y="${100-v/mx*92}" width="${bw*.4}" height="${v/mx*92}" fill="${col}" rx=".4"><title>${v.toLocaleString()}</title></rect>`:'').join('');
+  const lab=[0,6,12,18,24].map(i=>`<span>${new Date(st+i*36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}</span>`).join('');
+  box.innerHTML=`<div class="row between" style="font-size:13px"><b>การใช้งานรายชั่วโมง (รอบวันนี้)</b><span><span style="color:#60a5fa">■</span> อ่าน &nbsp;<span style="color:#f472b6">■</span> เขียน</span></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">${bars(r,'#60a5fa',bw*.08)}${bars(w,'#f472b6',bw*.5)}</svg>
+    <div class="row between" style="font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px">${lab}</div>`;
+  box.classList.remove('hide');
+}
+async function fqLoad(interactive){
+  if(FQ.busy) return; FQ.busy=true; fqResetText();
+  const btn=$('#fqConnect');
+  try{
+    if(!FQ.token || Date.now()>=FQ.exp){ if(!interactive){ FQ.busy=false; return; } await fqToken(); }
+    $('#fqStat').textContent='กำลังดึงข้อมูลจาก Cloud Monitoring…';
+    const st=laDayStart(), end=new Date();
+    const [r,w,d] = await Promise.all(['read_count','write_count','delete_count'].map(m=>fqSeries(m, st, end, 3600)));
+    const sum=a=>a.reduce((x,p)=>x+p.v,0);
+    fqShow({ read:sum(r), write:sum(w), delete:sum(d) });
+    fqChart({ read:r, write:w });
+    $('#fqStat').textContent=`อัปเดตเมื่อ ${new Date().toLocaleTimeString('th-TH')} น. • ข้อมูลจาก Cloud Monitoring อาจช้ากว่าความจริง 3–5 นาที • สิทธิ์ใช้ได้ราว 50 นาที`;
+    btn.textContent='✅ เชื่อมแล้ว — ดึงข้อมูลใหม่';
+  }catch(e){
+    console.warn('quota',e);
+    const c=e.code||'', m=e.message||'';
+    let msg='ดึงข้อมูลไม่สำเร็จ: '+m;
+    if(/popup-closed|cancelled-popup/.test(c)) msg='ยกเลิกการเชื่อมบัญชี';
+    else if(/popup-blocked/.test(c)) msg='เบราว์เซอร์บล็อกหน้าต่างล็อกอิน — อนุญาต pop-up แล้วกดใหม่';
+    else if(/operation-not-allowed/.test(c)) msg='ยังไม่ได้เปิดการล็อกอินด้วย Google ใน Firebase → Authentication → Sign-in method → Google → Enable (ทำครั้งเดียว)';
+    else if(/unauthorized-domain/.test(c)) msg=`โดเมน ${location.hostname} ยังไม่อยู่ในรายชื่อ — Firebase → Authentication → Settings → Authorized domains → Add domain (ทำครั้งเดียว)`;
+    else if(e.status===403 && /has not been used|disabled|SERVICE_DISABLED/i.test(m)) msg=`ยังไม่ได้เปิด Cloud Monitoring API — เปิดที่ console.cloud.google.com/apis/library/monitoring.googleapis.com?project=${PROJECT_ID} แล้วรอ 1–2 นาที`;
+    else if(e.status===403) msg='บัญชี Google นี้ไม่มีสิทธิ์ดูโปรเจกต์ — ใช้บัญชีเจ้าของโปรเจกต์ Firebase';
+    else if(e.status===401){ FQ.token=null; msg='สิทธิ์หมดอายุ — กดเชื่อมบัญชีอีกครั้ง'; }
+    $('#fqStat').textContent=msg;
+  }
+  FQ.busy=false;
+}
+$('#fqConnect').onclick = ()=>fqLoad(true);
+$('#fqRefresh').onclick = ()=>{ if(FQ.token && Date.now()<FQ.exp) fqLoad(false); else { fqResetText(); toast('กด 🔐 เชื่อมบัญชี Google เพื่อดูตัวเลขจริง'); } };
+$('#fqCount').onclick = async ()=>{
+  const b=$('#fqCount'); b.disabled=true; b.textContent='กำลังนับ…';
+  const C=[['quizsets','📚 ชุดข้อสอบ'],['rooms','🎮 ห้อง (รวมห้องเก่า)'],['assigns','📝 งานที่มอบหมาย'],['bank','⚙️ บทเรียน/ตั้งค่า/GIF'],['alerts','🚨 แจ้งเตือนทุจริต']];
+  const out=await Promise.all(C.map(async([c,l])=>{ try{ const s=await getCountFromServer(collection(db,c)); return [l, s.data().count]; }catch(e){ return [l, null]; } }));
+  $('#fqDocs').innerHTML = out.map(([l,n])=>`<div class="fq-d">${l}<b>${n==null?'—':n.toLocaleString()}</b></div>`).join('')
+    + `<p class="muted" style="grid-column:1/-1;margin:4px 0 0">พื้นที่เก็บข้อมูลฟรี 1 GiB • ดูขนาดจริงได้ที่ Firebase Console → Firestore → Usage</p>`;
+  b.disabled=false; b.textContent='นับใหม่';
+};
+fqResetText(); setInterval(()=>{ if($('#tabSys') && !$('#tabSys').classList.contains('hide')) fqResetText(); }, 60000);
 
 buildDefForms();
 
