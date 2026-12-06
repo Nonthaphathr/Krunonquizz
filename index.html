@@ -686,6 +686,26 @@ body:has(#scHostMenu.on) .wrap,body:has(#scLesson.on) .wrap,body:has(#scHostTeac
 .lnhead small{color:#fde047}
 .lobby-teach{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
 body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!important}
+.gifpop{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,2,30,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity .35s}
+.gifpop.on{display:flex}
+.gifpop.out{opacity:0}
+.gp-card{width:min(90vw,480px);border-radius:26px;padding:10px 10px 6px;background:#fff;box-shadow:0 22px 60px rgba(0,0,0,.55);text-align:center;animation:gpin .55s cubic-bezier(.2,1.5,.4,1)}
+.gifpop.ok .gp-card{border:6px solid #22c55e}
+.gifpop.no .gp-card{border:6px solid #ef4444}
+.gp-card img{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:17px;background:#f4f4f5}
+.gp-lab{font-family:'Mitr',sans-serif;font-weight:700;font-size:clamp(22px,6vw,30px);margin:6px 0 2px;color:#16a34a}
+.gifpop.no .gp-lab{color:#dc2626}
+@keyframes gpin{from{transform:scale(.35) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.gifhd{font-weight:700;margin:10px 0 2px;display:flex;align-items:center;gap:8px}
+.gifhd.ok{color:#86efac}.gifhd.no{color:#fca5a5}
+.gifgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:8px 0 6px}
+.gift{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16)}
+.gift img{width:100%;height:100%;object-fit:cover;display:block}
+.gift .del{position:absolute;top:6px;right:6px;padding:4px 8px;font-size:12px;border-radius:9px;box-shadow:none}
+.gift small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);font-size:11px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift.add{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;border:2px dashed rgba(255,255,255,.28);background:rgba(0,0,0,.15)}
+.gift.add button{font-size:13px;padding:7px 10px;box-shadow:none;width:86%}
+.gift.busy::after{content:"กำลังอัปโหลด…";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);font-size:13px}
 .tch-top{padding-right:108px}
 #scLearn .scoreline{margin-right:100px}
 #tchDeck .kqd-stage{max-width:calc((100dvh - 210px) * 16 / 9)}
@@ -1454,6 +1474,21 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <p class="hint">📖 ค่าสอน&amp;ติวใช้กับบทเรียนใหม่ (บทเรียนที่บันทึกแล้วใช้ค่าของบทเรียนนั้น) • ปุ่ม “↺ ค่าเริ่มต้นของฉัน” ในแท็บสร้างห้องเกมดึงค่าชุดนี้</p>
       <div class="row" style="margin-top:10px"><button class="btn-ok grow" id="btnSaveDefs">💾 บันทึกค่าเริ่มต้น</button><button class="btn-ghost" id="btnDefFactory">↺ คืนค่าโรงงาน</button></div>
     </div>
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🎞</span><div><b>GIF เด้งหลังตอบ (จอนักเรียน)</b><small>เด้งบนจอนักเรียนทันทีที่เฉลย แล้วหายไปเผยหน้าสรุปคำตอบข้อนั้น • อัปได้ประเภทละ 5 ภาพ ระบบสุ่มให้แต่ละครั้ง</small></div></div>
+      <div class="cfg-grid">
+        <div class="field"><label>การแสดง GIF</label><select id="gfOn"><option value="1">เปิด</option><option value="0">ปิด</option></select></div>
+        <div class="field"><label>แสดงนาน</label><select id="gfDur"><option value="1.5">1.5 วินาที</option><option value="2">2 วินาที</option><option value="2.5">2.5 วินาที</option><option value="3">3 วินาที</option><option value="4">4 วินาที</option><option value="5">5 วินาที</option></select></div>
+      </div>
+      <div class="gifhd ok">✅ ตอบถูก <span class="badge" id="gfOkN">0/5</span></div>
+      <div class="gifgrid" id="gfOk"></div>
+      <div class="gifhd no">❌ ตอบผิด / ตอบไม่ทัน <span class="badge" id="gfNoN">0/5</span></div>
+      <div class="gifgrid" id="gfNo"></div>
+      <input type="file" id="gfFile" accept="image/gif,image/webp,image/png,image/jpeg" multiple class="hide">
+      <p class="hint">ไฟล์ .gif (หรือ .webp / .png / .jpg) ไม่เกิน 2 MB ต่อภาพ — แนะนำไม่เกิน 1 MB ให้มือถือนักเรียนโหลดเร็ว (ย่อได้ที่ ezgif.com) • หรือกด 🔗 วางลิงก์รูปแบบ direct link (เช่น GitHub uploadimg)<br>
+        ระบบโหลด GIF ล่วงหน้าตอนเริ่มข้อ — ถ้าโหลดไม่ทัน จะแสดง ✅/❌ แบบเดิมแทน</p>
+      <div class="row"><button class="btn-sm btn-ghost" id="gfTestOk" type="button">👁 ทดลองเด้ง (ตอบถูก)</button><button class="btn-sm btn-ghost" id="gfTestNo" type="button">👁 ทดลองเด้ง (ตอบผิด)</button></div>
+    </div>
     <div class="card">
       <h3>🎵 เพลงประกอบ</h3>
       <p class="muted">วาง <b>direct link</b> ของไฟล์เสียง (.mp3 / .m4a / .ogg) เช่นลิงก์จาก GitHub raw หรือเว็บโฮสต์ไฟล์เสียงที่เปิดตรงได้<br>
@@ -1464,7 +1499,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
         <div class="mlist" id="mlBgm"></div></div>
       <div class="field"><label>ลำดับการเล่นเพลง (เมื่อใส่มากกว่า 1 เพลง จะเล่นต่อกันเป็นเพลย์ลิสต์)</label>
         <select id="inShuf"><option value="0" selected>เรียงตามลำดับ 1 → 10 แล้ววนใหม่</option><option value="1">สุ่มเพลง</option></select></div>
-      <div class="field"><label>เพลงหน้าสรุปอันดับ / ประกาศผล</label>
+      <div class="field"><label>เพลงหน้าสรุปอันดับ / ประกาศผล (เล่น 3 รอบแล้วหยุดเอง)</label>
         <div class="row"><input class="grow" id="inEndm" placeholder="https://.../victory.mp3">
           <button class="btn-sm btn-ghost" id="btnTestEnd">▶ ทดสอบ</button></div></div>
       <div class="row">
@@ -1733,6 +1768,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <button class="pinchip" id="tchPin" title="แสดง QR เต็มจอ">PIN ------</button>
       <span class="badge ok">👥 <b id="tchCount">0</b></span>
       <div class="toggle" id="tgFollow" title="ซิงก์สไลด์ของนักเรียนให้ตรงกับครู"><span class="sw"></span><span>🔗 เลื่อนตามครู</span></div>
+      <div class="toggle" id="tgTchMusic" title="เปิด/ปิดเพลงห้องรอระหว่างสอน (จอครู)"><span class="sw"></span><span>🎵 เพลง</span></div>
     </div>
   </div>
   <div id="tchDeck"></div>
@@ -2239,6 +2275,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
   <div class="muted">คลิกที่ใดก็ได้เพื่อปิด</div>
 </div>
 <div id="flash"><div class="mark">✅</div><div class="word">ถูกต้อง!</div></div>
+<div id="gifPop" class="gifpop"><div class="gp-card"><img id="gpImg" alt=""><div class="gp-lab" id="gpLab">ถูกต้อง!</div></div></div>
 <div id="confetti"></div>
 <div class="fixctl" id="fixCtl">
   <button id="btnFs" title="เต็มหน้าจอ">⛶</button>
@@ -2256,7 +2293,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 <!-- ===== หมอกบังบนจอครู ===== -->
 <div class="hfog-tag" id="hFogTag"></div>
 <audio id="bgm" loop playsinline preload="none"></audio>
-<audio id="endm" loop playsinline preload="none"></audio>
+<audio id="endm" playsinline preload="none"></audio>
 <audio id="sfxa" playsinline preload="none"></audio>
 <!-- ===== การ์ดโชคชะตา (ข้อพิเศษ) ===== -->
 <div class="bcard" id="hostBonus"><div class="bc-in">
@@ -2986,7 +3023,7 @@ function playMusic(el,url){
   if(SND.muted) return;
   try{ if(el.src!==url) el.src=url; el.volume=SND.vol; el.play().catch(()=>{}); }catch(e){}
 }
-function stopMusic(el){ el._want=''; el._list=null; try{ el.pause(); }catch(e){} }
+function stopMusic(el){ el._want=''; el._list=null; el._left=null; try{ el.pause(); }catch(e){} }
 /* ---- เพลย์ลิสต์ (สูงสุด 10 เพลง) ---- */
 const normList = v => (Array.isArray(v)?v:[v]).map(s=>String(s||'').trim()).filter(Boolean).slice(0,10);
 function playList(el, list, shuf){
@@ -3003,7 +3040,17 @@ function nextInList(el){
   if(el._shuf){ do{ n=rnd(L.length); }while(n===i); } else n=(i+1)%L.length;
   playMusic(el, L[n]);
 }
-['bgm','endm'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('ended', ()=>nextInList(el)); });
+['bgm','endm'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('ended', ()=>{
+  if(el._left!==undefined && el._left!==null){            // เพลงที่กำหนดจำนวนรอบ
+    if(--el._left>0 && el._want){ try{ el.currentTime=0; el.play().catch(()=>{}); }catch(e){} }
+    else { el._left=null; el._want=''; }
+    return;
+  }
+  nextInList(el);
+}); });
+/* เพลงหน้าสรุปผล: เล่นครบ END_REPEAT รอบแล้วหยุดเอง */
+const END_REPEAT = 3;
+function playEndMusic(url){ const el=endmEl(); if(!url||!el) return; el._list=null; el.loop=false; el._left=END_REPEAT; try{ el.currentTime=0; }catch(e){} playMusic(el,url); }
 // อ่านรายการเพลงจากการตั้งค่า (รองรับค่าเก่าแบบลิงก์เดียว)
 const lobbyListOf = s => normList((s && s.lobbyL && s.lobbyL.length) ? s.lobbyL : (s && s.lobby));
 const bgmListOf   = s => normList((s && s.bgmL && s.bgmL.length) ? s.bgmL : (s && s.bgm));
@@ -3688,6 +3735,7 @@ function listenRoom(){
     P.limit = r.timeLimit||DEF_TIME;
     P.roster = r.roster||[];
     if(r.brand && !P.brandSet){ P.brandSet=true; BRAND={...BRAND,...r.brand}; applyBrand(); }
+    if(r.gif!==undefined) P.gifCfg=r.gif;
     if(r.snd && !P.sndSet){ P.sndSet=true; SND.vol=(r.snd.vol||30)/100; SND.sfxOn=!!(+((r.snd.sfx)??1));
       P.bgmL=bgmListOf(r.snd); P.endUrl=r.snd.endm||''; P.lobbyL=lobbyListOf(r.snd); P.mShuf=!!r.snd.shuf; P.wheelUrl=r.snd.wheel||''; }
     P.stage = r.status + ':' + r.qIndex;
@@ -3725,6 +3773,7 @@ function listenRoom(){
 
 function renderQuestion(r){
   P.qIndex = r.qIndex; P.locked=false;
+  gifPrep();
   $('#swapModal').style.display='none';
   $('#playerBonus').classList.remove('on');
   closePrankUI();
@@ -3962,7 +4011,7 @@ function renderReveal(r){
     : ((cur.choices[r.correct]||{}).t||'');
   $('#fbExplain').innerHTML = `<b>เฉลย: ${esc(ccTxt)}</b>${r.explain?('<br>'+esc(r.explain)):''}`;
 
-  if(!P.fxQ || P.fxQ!==r.qIndex){ P.fxQ=r.qIndex; bigFlash(ok); sfx(ok?'correct':'wrong'); }
+  if(!P.fxQ || P.fxQ!==r.qIndex){ P.fxQ=r.qIndex; if(showGifPop(ok)){ if(ok) confetti(); } else bigFlash(ok); sfx(ok?'correct':'wrong'); }
 
   const canPrank = !!r.prankOn && P.hexToken===r.qIndex+1 && r.qIndex < r.qTotal-1;
   $('#prankBar').style.display = canPrank?'block':'none';
@@ -4068,7 +4117,7 @@ function renderTeamLine(el, board, final){
 function renderEnd(r){
   clearInterval(P.timer); closePrankUI(); hideFlash(); document.body.classList.remove('fbok','fbno');
   stopMusic(bgmEl());
-  if(!P.endPlayed){ P.endPlayed=true; sfx('podium'); confetti(70); if(P.endUrl) playMusic(endmEl(), P.endUrl); }
+  if(!P.endPlayed){ P.endPlayed=true; sfx('podium'); confetti(70); if(P.endUrl) playEndMusic(P.endUrl); }
   const top=r.top||[];
   const mine = top.find(t=>t.id===P.id);
   const F = (r.fin && r.fin[P.id]) || {};
@@ -4448,7 +4497,7 @@ async function createRoom(items, setName, c, extra){
     playerCount:0, roster:[], setName, createdAt:Date.now(),
     brand:{ name:BRAND.name, sub:BRAND.sub, logo:BRAND.logo, favicon:BRAND.favicon, credit:BRAND.credit },
     snd:{ bgm:bgmListOf(SYS)[0]||'', endm:SYS.endm||'', lobby:lobbyListOf(SYS)[0]||'', bgmL:bgmListOf(SYS), lobbyL:lobbyListOf(SYS), shuf:SYS.shuf?1:0, wheel:(SYS.wheel===undefined?DEF_WHEEL:SYS.wheel)||'',
-          vol:SYS.vol||30, sfx:+SYS.sfx }, ...extra });
+          vol:SYS.vol||30, sfx:+SYS.sfx }, gif:gifRoomCfg(), ...extra });
   await setDoc(doc(db,'rooms',H.pin,'private','quiz'), { items:H.quiz, timeLimit:tl, prankEvery:pe });
   ac(); initAudioUI(); $('#fixCtl').style.display='flex'; syncAutoUI();
   const custom = quiz.filter(x=>+x.time>0).length;
@@ -5201,7 +5250,7 @@ async function endGame(){
   clearInterval(H.timer); cancelAuto(); H.unsubAns && H.unsubAns();
   clearInterval(H.prankT); H.prankT=null; H.unsubItems && H.unsubItems(); H.unsubItems=null;
   stopMusic(bgmEl()); sfx('podium'); confetti(80);
-  if(SYS.endm) playMusic(endmEl(), SYS.endm);
+  if(SYS.endm) playEndMusic(SYS.endm);
   const arr=[...H.players.values()].sort((a,b)=>(b.score||0)-(a.score||0));
   const top=arr.slice(0,20).map((p,i)=>({id:p.id,n:p.name,e:p.emoji,s:p.score||0,r:i+1,c:p.correct||0}));
   let awards=[];
@@ -5359,6 +5408,7 @@ $('#btnExGo').onclick=async()=>{
 
 /* ---------- sound settings ---------- */
 function renderSys(){
+  renderGifs();
   buildMList('mlLobby', lobbyListOf(SYS), 'lobby.mp3');
   buildMList('mlBgm', bgmListOf(SYS), 'background.mp3');
   $('#inShuf').value=SYS.shuf?'1':'0';
@@ -5382,7 +5432,7 @@ function buildMList(id, list, ph){
 const readMList = id => normList([...document.querySelectorAll('#'+id+' [data-m]')].map(x=>x.value));
 $('#btnTestEnd').onclick=()=>{ ac(); SND.muted=false; localStorage.setItem('kq_mute','0'); updateMuteBtn();
   SND.vol=(+$('#inVol').value)/100; const u=$('#inEndm').value.trim();
-  if(!u) return toast('ยังไม่ได้วางลิงก์เพลง'); stopMusic(bgmEl()); playMusic(endmEl(),u); toast('กำลังทดสอบเพลงสรุปผล'); };
+  if(!u) return toast('ยังไม่ได้วางลิงก์เพลง'); stopMusic(bgmEl()); playEndMusic(u); toast('กำลังทดสอบเพลงสรุปผล (เล่น '+END_REPEAT+' รอบแล้วหยุด)'); };
 $('#btnTestWheel').onclick=()=>{ ac(); SND.muted=false; SND.sfxOn=true; localStorage.setItem('kq_mute','0'); updateMuteBtn();
   SND.vol=(+$('#inVol').value)/100; const u=$('#inWheel').value.trim();
   if(!u) return toast('ยังไม่ได้วางลิงก์เสียง'); playSfxUrl(u, 4000); toast('กำลังทดสอบเสียงคะแนนวิ่ง'); };
@@ -5391,7 +5441,7 @@ $('#btnSaveSys').onclick=async ()=>{
   const lobbyL=readMList('mlLobby'), bgmL=readMList('mlBgm');
   SYS={ bgm:bgmL[0]||'', bgmL, endm:$('#inEndm').value.trim(),
         lobby:lobbyL[0]||'', lobbyL, shuf:+$('#inShuf').value, wheel:$('#inWheel').value.trim(),
-        vol:+$('#inVol').value, sfx:+$('#inSfx').value, ...(SYS.defs?{defs:SYS.defs}:{}) };
+        vol:+$('#inVol').value, sfx:+$('#inSfx').value, ...(SYS.defs?{defs:SYS.defs}:{}), ...(SYS.gifs?{gifs:SYS.gifs}:{}) };
   SND.vol=SYS.vol/100; SND.sfxOn=!!SYS.sfx;
   try{ await setDoc(doc(db,'bank','settings'),{...SYS,updatedAt:Date.now()}); toast('บันทึกการตั้งค่าเรียบร้อย ✅'); }
   catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
@@ -5421,6 +5471,7 @@ async function buildBackup(){
   return { app:'KrunonQuizz', format:2, exportedAt:new Date().toISOString(),
     sets: SETS.map(s=>({ id:s.id, name:s.name, desc:s.desc, items:s.items, updatedAt:s.updatedAt })),
     lessons: LESSONS, savedRooms: TPL,
+    gifParts: (await getDocs(query(collection(db,'bank'), where('kind','==','gifpart')))).docs.map(d=>({ id:d.id, ...d.data() })),
     brand: b.exists()? b.data() : null, settings: g.exists()? g.data() : null };
 }
 $('#btnBackup').onclick = async ()=>{
@@ -5474,6 +5525,11 @@ $('#fileRestore').onchange = async ev=>{
     if(withBrand){
       if(data.brand)    { batch.set(doc(db,'bank','brand'),    {...data.brand,    updatedAt:Date.now()}); n++; }
       if(data.settings) { batch.set(doc(db,'bank','settings'), {...data.settings, updatedAt:Date.now()}); n++; }
+      for(const g of (Array.isArray(data.gifParts)?data.gifParts:[])){   // ไฟล์ GIF ที่อัปโหลด (ก้อนละ ~0.9 MB → commit ทีละ 8 ก้อน)
+        if(!g || !g.id) continue; const { id:gid, ...gr } = g;
+        batch.set(doc(db,'bank',String(gid)), gr); n++;
+        if(n>=8){ await batch.commit(); batch=writeBatch(db); n=0; }
+      }
     }
     if(n) await batch.commit();
     await loadSettings(); await Promise.all([loadSets(), loadLessons(), loadTpl()]); renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderLessons(); renderTpl();
@@ -7106,12 +7162,21 @@ function pushSlide(i, step){
   T.wT=setTimeout(()=>{ if(!H.pin) return; updateDoc(roomRef(), { status:'teach', seg:T.seg, slide:T.last.i, step:T.last.step, follow:T.follow }).catch(e=>console.warn(e)); }, 220);
 }
 function showNotes(s){ const n=s && s.notes; $('#tchNotes').classList.toggle('hide', !n); $('#tchNotes').textContent=n||''; }
+/* เพลงห้องรอ (lobby) ดังต่อเนื่องบนจอครูระหว่างสอน — ปิดได้ด้วยปุ่ม 🎵 (จำค่าไว้ในเครื่อง) */
+const tchMusicOn = ()=>{ try{ return localStorage.getItem('kq_tchMusic')!=='0'; }catch(e){ return true; } };
+function teachMusic(){
+  $('#tgTchMusic').classList.toggle('on', tchMusicOn());
+  const L=lobbyListOf(SYS);
+  if(tchMusicOn() && L.length){ ac(); playList(bgmEl(), L, SYS.shuf); } else stopMusic(bgmEl());
+}
+$('#tgTchMusic').onclick = ()=>{ try{ localStorage.setItem('kq_tchMusic', tchMusicOn()?'0':'1'); }catch(e){} teachMusic();
+  toast(tchMusicOn() ? (lobbyListOf(SYS).length?'🎵 เปิดเพลงระหว่างสอน':'ยังไม่ได้ตั้งเพลงห้องรอ — ตั้งได้ที่แท็บ ⚙️ ตั้งค่า') : '🔇 ปิดเพลงระหว่างสอน'); };
 async function openTeach(k, at){
   T.seg=k;
   const idx=tSegIdx(k);
   if(!idx.length){ if(k<0){ toast('บทเรียนนี้ไม่มีสไลด์ก่อนเริ่ม'); return; } return nextQuestion(); }
   const sub=KQD.subDeck(T.deck, idx);
-  stopMusic(bgmEl());
+  stopMusic(endmEl()); teachMusic();
   $('#tchName').textContent = '📖 '+(T.lesson ? T.lesson.name : '');
   $('#tchSeg').textContent = tSegLabel(T.segs,k)+` • ${idx.length} สไลด์`;
   $('#tchPin').textContent = 'PIN '+String(H.pin).replace(/(\d{3})(\d{3})/,'$1 $2');
@@ -7285,6 +7350,112 @@ $('#cpGo').onclick = async ()=>{
 $('#btnPasteNew').onclick = ()=>openCsvPaste('new');
 $('#btnEdPaste').onclick  = ()=>openCsvPaste('ed');
 $('#btnLsPaste').onclick  = ()=>openCsvPaste('ls');
+
+/* =======================================================================
+   🎞 GIF เด้งหลังตอบ (จอนักเรียน)
+   - รายการ: bank/settings.gifs = { on, dur, ok:[...], no:[...] }  (สูงสุดประเภทละ 5)
+     แต่ละภาพ = { src:'https://...' }  หรือ  { id, n } = ไฟล์ที่อัปโหลด เก็บเป็น data URL แบ่งก้อน bank/gif_{id}_{i}
+   - นักเรียนโหลดเฉพาะภาพที่สุ่มได้ตอนเริ่มข้อ (เก็บแคชไว้ ไม่โหลดซ้ำ)
+   ======================================================================= */
+const GIF_MAX = 5, GIF_MAX_BYTES = 2*1024*1024, GIF_CHUNK = 900000;
+const GIFC = new Map();
+const gifCfg = ()=>{ const g = SYS.gifs = SYS.gifs || { on:1, dur:2.5, ok:[], no:[] };
+  g.ok = Array.isArray(g.ok)?g.ok:[]; g.no = Array.isArray(g.no)?g.no:[]; if(g.on===undefined) g.on=1; if(!g.dur) g.dur=2.5; return g; };
+const gifRef = x => x.src ? { src:x.src } : { id:x.id, n:x.n||1 };
+function gifRoomCfg(){ const g=gifCfg(); return (+g.on && (g.ok.length||g.no.length)) ? { on:1, dur:+g.dur||2.5, ok:g.ok.map(gifRef), no:g.no.map(gifRef) } : null; }
+async function gifSrc(it){
+  if(!it) return '';
+  if(it.src) return it.src;
+  if(!GIFC.has(it.id)) GIFC.set(it.id, (async()=>{
+    const parts = await Promise.all([...Array(it.n||1).keys()].map(i=>getDoc(doc(db,'bank',`gif_${it.id}_${i}`))));
+    return parts.map(s=>s.exists() ? (s.data().d||'') : '').join('');
+  })());
+  try{ return await GIFC.get(it.id); }catch(e){ GIFC.delete(it.id); return ''; }
+}
+function preImg(u){ return new Promise(res=>{ if(!u) return res(''); const im=new Image(); im.onload=()=>res(u); im.onerror=()=>res(''); im.src=u; }); }
+function gifPrep(){
+  const g=P.gifCfg; P.gifNext={ ok:'', no:'' };
+  if(!g || !+g.on) return;
+  ['ok','no'].forEach(k=>{ const L=g[k]||[]; if(!L.length) return;
+    const it=L[rnd(L.length)]; gifSrc(it).then(preImg).then(u=>{ if(P.gifNext) P.gifNext[k]=u; }).catch(()=>{}); });
+}
+function showGifUrl(u, ok, dur){
+  if(!u) return false;
+  const pop=$('#gifPop');
+  clearTimeout(pop._t); clearTimeout(pop._t2);
+  $('#gpImg').src=u; $('#gpLab').textContent = ok ? 'ถูกต้อง! 🎉' : 'ยังไม่ถูกนะ';
+  pop.className='gifpop on '+(ok?'ok':'no');
+  const hide=()=>{ pop.classList.add('out'); pop._t2=setTimeout(()=>{ pop.className='gifpop'; }, 360); };
+  pop.onclick=()=>{ clearTimeout(pop._t); hide(); };
+  pop._t=setTimeout(hide, Math.max(1, +dur||2.5)*1000);
+  return true;
+}
+function showGifPop(ok){
+  const g=P.gifCfg; if(!g || !+g.on || !P.gifNext) return false;
+  return showGifUrl(P.gifNext[ok?'ok':'no'], ok, g.dur);
+}
+
+/* ---------- ฝั่งครู: จัดการ GIF ---------- */
+async function saveGifs(){ await setDoc(doc(db,'bank','settings'), { gifs:gifCfg(), updatedAt:Date.now() }, { merge:true }); }
+let GF_KIND='ok';
+function renderGifs(){
+  const g=gifCfg();
+  if(!$('#gfOk')) return;
+  $('#gfOn').value = String(+g.on?1:0); $('#gfDur').value = String(g.dur);
+  ['ok','no'].forEach(k=>{
+    const box=$(k==='ok'?'#gfOk':'#gfNo'), L=g[k];
+    $(k==='ok'?'#gfOkN':'#gfNoN').textContent = `${L.length}/${GIF_MAX}`;
+    box.innerHTML = L.map((x,i)=>`<div class="gift"><img data-gk="${k}" data-gi="${i}" alt="">
+        <button class="btn-no del" data-gdel="${k}:${i}" title="ลบ">✕</button><small>${esc(x.name || (x.src?'ลิงก์':'ไฟล์'))}</small></div>`).join('')
+      + (L.length<GIF_MAX ? `<div class="gift add"><button class="btn-ok" data-gup="${k}">⬆ อัปโหลด</button><button class="btn-ghost" data-glink="${k}">🔗 วางลิงก์</button></div>` : '');
+    box.querySelectorAll('img[data-gk]').forEach(im=>{ gifSrc(L[+im.dataset.gi]).then(u=>{ if(u) im.src=u; }); });
+  });
+  $$('[data-gup]').forEach(b=>b.onclick=()=>{ GF_KIND=b.dataset.gup; $('#gfFile').click(); });
+  $$('[data-glink]').forEach(b=>b.onclick=async()=>{
+    const k=b.dataset.glink, u=(prompt('วางลิงก์รูป GIF (direct link ขึ้นต้น https://)')||'').trim(); if(!u) return;
+    if(!/^https:\/\//i.test(u)) return toast('ลิงก์ต้องขึ้นต้นด้วย https://');
+    const ok=await preImg(u); if(!ok && !confirm('โหลดรูปจากลิงก์นี้ไม่ได้ (อาจไม่ใช่ direct link) — บันทึกไว้อยู่ดีหรือไม่?')) return;
+    const G=gifCfg(); if(G[k].length>=GIF_MAX) return toast('ครบ 5 ภาพแล้ว');
+    G[k].push({ src:u, name:u.split('/').pop().split('?')[0].slice(0,60) });
+    try{ await saveGifs(); renderGifs(); toast('เพิ่ม GIF แล้ว ✅'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
+  });
+  $$('[data-gdel]').forEach(b=>b.onclick=async()=>{
+    const [k,i]=b.dataset.gdel.split(':'); const G=gifCfg(), x=G[k][+i]; if(!x || !confirm('ลบ GIF นี้?')) return;
+    b.disabled=true;
+    try{
+      if(x.id){ const bt=writeBatch(db); for(let j=0;j<(x.n||1);j++) bt.delete(doc(db,'bank',`gif_${x.id}_${j}`)); await bt.commit(); GIFC.delete(x.id); }
+      G[k].splice(+i,1); await saveGifs(); renderGifs(); toast('ลบแล้ว');
+    }catch(e){ b.disabled=false; toast('ลบไม่สำเร็จ: '+e.message); }
+  });
+}
+const readDataUrl = f => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(f); });
+$('#gfFile').onchange = async e=>{
+  const k=GF_KIND, G=gifCfg(); let files=[...e.target.files]; e.target.value='';
+  const room=GIF_MAX-G[k].length; if(room<=0) return toast('ครบ 5 ภาพแล้ว — ลบภาพเดิมก่อน');
+  if(files.length>room){ toast(`เพิ่มได้อีก ${room} ภาพ — ใช้ ${room} ไฟล์แรก`); files=files.slice(0,room); }
+  const add=$(k==='ok'?'#gfOk':'#gfNo').querySelector('.gift.add'); add && add.classList.add('busy');
+  let n=0;
+  for(const f of files){
+    if(!/^image\//.test(f.type)){ toast(f.name+' ไม่ใช่ไฟล์รูป'); continue; }
+    if(f.size>GIF_MAX_BYTES){ toast(`${f.name} ใหญ่ ${(f.size/1048576).toFixed(1)} MB — เกิน 2 MB ย่อไฟล์ก่อน (ezgif.com) หรือใช้ลิงก์แทน`); continue; }
+    try{
+      const data=await readDataUrl(f), id=Date.now().toString(36)+rnd(1e6).toString(36), parts=Math.ceil(data.length/GIF_CHUNK);
+      const bt=writeBatch(db);
+      for(let i=0;i<parts;i++) bt.set(doc(db,'bank',`gif_${id}_${i}`), { kind:'gifpart', d:data.slice(i*GIF_CHUNK,(i+1)*GIF_CHUNK), i, n:parts });
+      await bt.commit();
+      GIFC.set(id, Promise.resolve(data));
+      G[k].push({ id, n:parts, name:f.name.slice(0,60), size:f.size }); n++;
+    }catch(err){ toast('อัปโหลด '+f.name+' ไม่สำเร็จ: '+err.message); }
+  }
+  try{ if(n) await saveGifs(); }catch(err){ toast('บันทึกรายการไม่สำเร็จ: '+err.message); }
+  renderGifs(); if(n) toast(`อัปโหลด GIF ${n} ภาพแล้ว ✅`);
+};
+$('#gfOn').onchange = async ()=>{ gifCfg().on=+$('#gfOn').value; try{ await saveGifs(); toast(+gifCfg().on?'เปิด GIF หลังตอบแล้ว':'ปิด GIF หลังตอบแล้ว'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); } };
+$('#gfDur').onchange = async ()=>{ gifCfg().dur=+$('#gfDur').value; try{ await saveGifs(); toast('ตั้งเวลาแสดง GIF แล้ว'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); } };
+const gfTest = async ok=>{ const L=gifCfg()[ok?'ok':'no']; if(!L.length) return toast('ยังไม่มี GIF ประเภทนี้');
+  const u=await preImg(await gifSrc(L[rnd(L.length)])); if(!showGifUrl(u, ok, gifCfg().dur)) toast('โหลดภาพไม่สำเร็จ'); else if(ok) confetti(); };
+$('#gfTestOk').onclick = ()=>gfTest(true);
+$('#gfTestNo').onclick = ()=>gfTest(false);
 
 buildDefForms();
 
