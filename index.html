@@ -797,14 +797,20 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 .kqs .cd img,.kqs .exm img{width:100%;border-radius:.6em;aspect-ratio:4/3;object-fit:cover;margin-bottom:.4em;background:var(--soft)}
 
 /* ---------- flip cards ---------- */
-.kqs .fls{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.7em}
-.kqs .fl{perspective:60em;cursor:pointer;height:7.6em;-webkit-tap-highlight-color:transparent}
-.kqs .fl-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.kqs .fls{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:.75em;align-items:stretch}
+.kqs .fls.few{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}
+.kqs .fl{perspective:70em;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.kqs .fl-in{display:grid;height:100%;min-height:5.6em;transition:transform .6s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .kqs .fl.on .fl-in{transform:rotateY(180deg)}
-.kqs .fl-f,.kqs .fl-b{position:absolute;inset:0;border-radius:1em;display:grid;place-items:center;text-align:center;padding:.5em;
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:auto;box-shadow:0 .25em .8em rgba(0,0,0,.12)}
-.kqs .fl-f{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);font-family:'Mitr',sans-serif;font-weight:700;font-size:1.25em}
-.kqs .fl-b{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg);font-size:.95em}
+.kqs .fl-f,.kqs .fl-b{grid-area:1/1;position:relative;border-radius:1em;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:.75em .9em 1.05em;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 .25em .8em rgba(0,0,0,.12);transform:rotateY(0deg)}
+.kqs .fl-f{background:var(--acc);color:var(--onacc);font-family:'Noto Sans Thai','Mitr',sans-serif;font-weight:600;font-size:1em;
+  background-image:radial-gradient(120% 90% at 100% 100%,rgba(255,255,255,.18),transparent 60%)}
+.kqs .fl-f::after{content:"แตะเพื่อพลิก";position:absolute;right:.7em;bottom:.3em;font-size:.6em;font-weight:500;opacity:.75}
+.kqs .fl-f .fn{position:absolute;left:.55em;top:.4em;font-size:.62em;font-weight:700;opacity:.8}
+.kqs .fl-b{background:var(--card);color:var(--ink);border:.14em solid var(--acc);transform:rotateY(180deg);font-size:.95em}
+.kqs .fl.long .fl-f,.kqs .fl.long .fl-b{font-size:.88em}
 .kqs .hint{font-size:.8em;color:var(--mute);text-align:center;margin:.6em 0 0}
 
 /* ---------- compare ---------- */
@@ -929,6 +935,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 @container kqd (max-width:639px){ .kqd.fs .kqs{min-height:100dvh} }
 .kqd:fullscreen .kqd-fnav,.kqd.fs .kqd-fnav{display:flex;position:fixed;right:14px;bottom:14px;gap:10px;z-index:7}
 .kqd:-webkit-full-screen .kqd-fnav{display:flex;position:fixed;right:14px;bottom:14px;gap:10px;z-index:7}
+@container kqd (max-width:639px){ .kqs .sh{padding-right:42px} }
 @container kqd (max-width:639px){ .kqs h1{font-size:2.15em} .kqs .whole{font-size:2.6em} .kqs .sh{font-size:1.45em} }
 </style>
 </head>
@@ -2616,6 +2623,7 @@ function steps(s){
   if(!s) return 0;
   if(s.type==='reveal'||s.type==='check') return 1;
   if(s.type==='fill') return (String(s.text||'').match(/\[\[/g)||[]).length;
+  if(s.type==='flip') return s.reveal===false ? 0 : (s.cards||[]).length;
   var L=listOf(s); return (s.reveal && L) ? L.length : 0;
 }
 function ytId(u){ u=String(u||''); var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:''); }
@@ -2645,9 +2653,10 @@ function body(s){
       return '<div class="cd'+rvA(s,k)+'">'+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':'')+(c.icon?'<div class="ci">'+esc(c.icon)+'</div>':'')+
         (c.title?'<h3>'+fmt(c.title)+'</h3>':'')+(c.text?'<p>'+fmt(c.text)+'</p>':'')+'</div>'; }).join('')+'</div>';
   case 'flip':
-    return head(s)+'<div class="fls">'+(s.cards||[]).map(function(c){ c=str(c);
-      return '<div class="fl" role="button" tabindex="0"><div class="fl-in"><div class="fl-f">'+(c.icon?esc(c.icon)+' ':'')+fmt(c.front||c.text||'')+'</div><div class="fl-b">'+fmt(c.back||'')+'</div></div></div>'; }).join('')+
-      '</div><p class="hint">👆 แตะการ์ดเพื่อพลิกดูคำตอบ</p>';
+    return head(s)+'<div class="fls'+((s.cards||[]).length<=3?' few':'')+'">'+(s.cards||[]).map(function(c,k){ c=str(c);
+      var ln=String(c.front||c.text||'').length>45||String(c.back||'').length>60;
+      return '<div class="fl'+(ln?' long':'')+'" role="button" tabindex="0"'+(s.reveal===false?'':' data-rv="'+k+'"')+'><div class="fl-in"><div class="fl-f"><span class="fn">'+(k+1)+'</span><span>'+(c.icon?esc(c.icon)+' ':'')+fmt(c.front||c.text||'')+'</span></div><div class="fl-b"><span>'+fmt(c.back||'')+'</span></div></div></div>'; }).join('')+
+      '</div><p class="hint">👆 แตะการ์ดเพื่อพลิก • ครูกด ▶ เพื่อพลิกทีละใบ</p>';
   case 'compare':
     var col=function(o,cls,k){ o=o||{}; return '<div class="cc '+cls+rvA(s,k)+'"><h3>'+(o.icon?esc(o.icon)+' ':'')+fmt(o.title||'')+'</h3>'+
       (o.text?'<p style="margin:0 0 .3em">'+fmt(o.text)+'</p>':'')+((o.items&&o.items.length)?'<ul>'+o.items.map(function(x){return '<li>'+fmt(x)+'</li>';}).join('')+'</ul>':'')+'</div>'; };
@@ -2708,7 +2717,7 @@ function render(stage, deck, i, step, o){
     (o.pageNo===false?'':'<div class="pg">'+(i+1)+' / '+deck.slides.length+'</div>')+
     (deck.title&&o.showTitle!==false&&s.type!=='html'?'<div class="dtl">'+esc(deck.title)+'</div>':'')+'</div>';
   if(s.type==='html'){ var f=stage.querySelector('.hf'); f.srcdoc=BASE_HTML+String(s.html||''); }
-  stage.querySelectorAll('.fl').forEach(function(el){ el.onclick=function(){ el.classList.toggle('on'); }; });
+  stage.querySelectorAll('.fl').forEach(function(el){ el.onclick=function(){ el._tapped=true; el.classList.toggle('on'); if(o.onTap) o.onTap(); }; });
   stage.querySelectorAll('[data-tap]').forEach(function(el){ el.addEventListener('click',function(){ el._tapped=true; el.classList.add('on'); }); });
   stage.querySelectorAll('.ck').forEach(function(ck){
     ck.querySelectorAll('.ch').forEach(function(b){ b.onclick=function(){
@@ -2719,9 +2728,12 @@ function render(stage, deck, i, step, o){
   applyStep(stage, step);
 }
 function applyStep(stage, step){
-  stage.querySelectorAll('[data-rv]').forEach(function(el){ if(+el.dataset.rv < step) el.classList.add('on'); else if(!el.dataset.tap || !el._tapped) el.classList.remove('on'); });
+  stage.querySelectorAll('[data-rv]').forEach(function(el){ if(+el.dataset.rv < step) el.classList.add('on'); else if(!el._tapped) el.classList.remove('on'); });
 }
 
+/* สถานะการพลิกการ์ด (bitmask) — ใช้ซิงก์จอครู → นักเรียน */
+function flipMask(stage){ var m=0; stage.querySelectorAll('.fl').forEach(function(el,k){ if(el.classList.contains('on') && k<30) m|=(1<<k); }); return m; }
+function setFlipMask(stage,m){ stage.querySelectorAll('.fl').forEach(function(el,k){ el._tapped=false; el.classList.toggle('on', !!((m>>k)&1)); }); }
 function toggleFs(el){
   var d=document;
   if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); return; }
@@ -2751,11 +2763,13 @@ function viewer(root, deck, o){
     root.querySelectorAll('[data-a=prev]').forEach(function(b){ b.disabled=!nav||(st.i<=0&&st.step<=0); });
     root.querySelectorAll('[data-a=next]').forEach(function(b){ b.disabled=!nav||(last&&!o.onEnd); if(b.parentNode.className==='kqv-bar') b.textContent=last&&o.endLabel?o.endLabel:'ถัดไป ▶'; });
   }
-  function go(i,step,silent){
+  var tap=function(){ if(o.onTap) o.onTap(st.i,st.step,flipMask(stage)); };
+  function go(i,step,silent,mask){
     var n=deck.slides.length; if(!n) return;
     i=Math.max(0,Math.min(n-1,i|0)); step=Math.max(0,Math.min(steps(deck.slides[i]),step|0));
-    if(i!==st.i){ var dir=st.i<0?0:(i>st.i?1:-1); st.i=i; st.step=step; render(stage,deck,i,step,{anim:dir||1,showTitle:o.showTitle}); }
+    if(i!==st.i){ var dir=st.i<0?0:(i>st.i?1:-1); st.i=i; st.step=step; render(stage,deck,i,step,{anim:dir||1,showTitle:o.showTitle,onTap:tap}); }
     else if(step!==st.step){ st.step=step; applyStep(stage,step); }
+    if(mask!==undefined && mask!==null) setFlipMask(stage,mask);
     info(); if(!silent && o.onChange) o.onChange(st.i,st.step,deck.slides[st.i]);
   }
   function next(){ var ms=steps(deck.slides[st.i]); if(st.step<ms) go(st.i,st.step+1); else if(st.i<deck.slides.length-1) go(st.i+1,0); else if(o.onEnd) o.onEnd(); }
@@ -2780,6 +2794,7 @@ function viewer(root, deck, o){
   return {
     go:go, next:next, prev:prev, el:kqd,
     state:function(){ return {i:st.i,step:st.step}; },
+    mask:function(){ return flipMask(stage); },
     setNav:function(v){ nav=!!v; root.classList.toggle('nonav',!v); info(); },
     setBadge:function(t){ root.querySelector('.kqd-badge').textContent=t||''; },
     setDeck:function(d,i,step){ deck=d; st.i=-1; go(i||0,step||0,true); },
@@ -7063,7 +7078,7 @@ const TYPE_DOC = [
   ['section','คั่นหัวข้อใหม่','{"type":"section","num":1,"title":"หัวข้อ","subtitle":"คำอธิบาย"}'],
   ['bullets','รายการหัวข้อ (reveal = ขึ้นทีละข้อ)','{"type":"bullets","title":"...","reveal":true,"items":["ข้อความ",{"icon":"💡","text":"หัวข้อ","sub":"คำอธิบายย่อย"}]}'],
   ['cards','การ์ดหลายใบ','{"type":"cards","title":"...","cards":[{"icon":"🔊","title":"...","text":"..."}]}'],
-  ['flip','การ์ดพลิก (นักเรียนแตะทายเอง)','{"type":"flip","title":"...","cards":[{"front":"คำถาม","back":"คำตอบ"}]}'],
+  ['flip','การ์ดพลิก (ครูกด ▶ พลิกทีละใบ / แตะการ์ด — จอนักเรียนพลิกตาม)','{"type":"flip","title":"...","cards":[{"front":"คำถาม","back":"คำตอบ"}]}'],
   ['compare','เปรียบเทียบ 2 ฝั่ง','{"type":"compare","title":"...","left":{"icon":"✅","title":"...","items":["..."]},"right":{"icon":"❌","title":"...","items":["..."]}}'],
   ['steps','ขั้นตอน / กระบวนการ','{"type":"steps","title":"...","steps":[{"title":"...","text":"..."}]}'],
   ['timeline','เส้นเวลา','{"type":"timeline","title":"...","events":[{"time":"พ.ศ. 2325","title":"...","text":"..."}]}'],
@@ -7209,7 +7224,7 @@ function lobbyTeachUI(){
 function pushSlide(i, step){
   T.last={i,step};
   clearTimeout(T.wT);
-  T.wT=setTimeout(()=>{ if(!H.pin) return; updateDoc(roomRef(), { status:'teach', seg:T.seg, slide:T.last.i, step:T.last.step, follow:T.follow }).catch(e=>console.warn(e)); }, 220);
+  T.wT=setTimeout(()=>{ if(!H.pin) return; updateDoc(roomRef(), { status:'teach', seg:T.seg, slide:T.last.i, step:T.last.step, fm:T.v?T.v.mask():0, follow:T.follow }).catch(e=>console.warn(e)); }, 220);
 }
 function showNotes(s){ const n=s && s.notes; $('#tchNotes').classList.toggle('hide', !n); $('#tchNotes').textContent=n||''; }
 /* เพลงห้องรอ (lobby) ดังต่อเนื่องบนจอครูระหว่างสอน — ปิดได้ด้วยปุ่ม 🎵 (จำค่าไว้ในเครื่อง) */
@@ -7233,11 +7248,11 @@ async function openTeach(k, at){
   $('#tgFollow').classList.toggle('on', T.follow==='sync');
   $('#btnTchGo').textContent = k<0 ? (H.quiz.length ? `🎯 เริ่ม Quiz (${H.quiz.length} ข้อ)` : '✓ จบการสอน') : `▶ ไปทำข้อ ${k+1}`;
   T.v && T.v.destroy();
-  T.v = KQD.viewer($('#tchDeck'), sub, { keys:true, start:at?at.i:0, step:at?at.step:0, onChange:(i,step,s)=>{ showNotes(s); pushSlide(i,step); } });
+  T.v = KQD.viewer($('#tchDeck'), sub, { keys:true, start:at?at.i:0, step:at?at.step:0, onChange:(i,step,s)=>{ showNotes(s); pushSlide(i,step); }, onTap:(i,step)=>pushSlide(i,step) });
   const st=T.v.state(); showNotes(sub.slides[st.i]);
   $('#tchCount').textContent=H.players.size;
   show('scHostTeach');
-  try{ await updateDoc(roomRef(), { status:'teach', seg:k, slide:st.i, step:st.step, follow:T.follow }); }catch(e){ toast('ซิงก์สไลด์ไม่สำเร็จ: '+e.message); }
+  try{ await updateDoc(roomRef(), { status:'teach', seg:k, slide:st.i, step:st.step, fm:T.v.mask(), follow:T.follow }); }catch(e){ toast('ซิงก์สไลด์ไม่สำเร็จ: '+e.message); }
 }
 $('#btnLobbyTeach').onclick = ()=>openTeach(-1);
 $('#tgFollow').onclick = ()=>{
@@ -7324,7 +7339,7 @@ async function renderLearn(r){
   PL.v.setNav(!sync);
   $('#lnMode').textContent = sync ? '🔗 เลื่อนตามครู' : '🔓 เลื่อนดูเองได้';
   $('#lnHint').textContent = sync ? 'สไลด์เลื่อนตามครูอัตโนมัติ • แตะการ์ด/ปุ่มในสไลด์เพื่อโต้ตอบได้' : 'เลื่อนดูสไลด์ได้เอง ◀ ▶ หรือปัดหน้าจอ • รอครูเริ่ม Quiz';
-  if(sync) PL.v.go(r.slide||0, r.step||0, true);
+  if(sync) PL.v.go(r.slide||0, r.step||0, true, (r.fm===undefined||r.fm===null) ? null : r.fm);
   $('#lnMe').textContent=P.emoji+' '+P.name;
   if(!$('#scLearn').classList.contains('on')){ stopMusic(bgmEl()); show('scLearn'); }
 }
