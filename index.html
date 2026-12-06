@@ -569,6 +569,346 @@ tr.trterm td{background:rgba(239,68,68,.14)}
 .tki b{white-space:nowrap}
 em.badge{font-style:normal}
 .tabs button .badge{padding:1px 8px;margin-left:4px;font-size:12px}
+
+/* =================== แผงควบคุมครู (ออกแบบใหม่) =================== */
+body:has(#scHostMenu.on) .wrap,body:has(#scLesson.on) .wrap,body:has(#scHostTeach.on) .wrap{max-width:1280px}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px;padding:10px 14px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:18px;backdrop-filter:blur(10px)}
+.adm-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.adm-logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#8b5cf6,#d946ef);flex:none}
+.adm-brand b{display:block;font-family:'Mitr';font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-brand small{color:var(--muted);font-size:12.5px}
+.adm-topr{display:flex;align-items:center;gap:8px}
+.adm{display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;align-items:start}
+.adm-nav.tabs{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;margin:0;padding:10px;overflow:visible;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:18px;backdrop-filter:blur(10px)}
+.adm-nav .nav-g{font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.5);padding:10px 10px 4px;font-weight:600}
+.adm-nav .nav-g:first-child{padding-top:2px}
+.adm-nav.tabs button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:500}
+.adm-nav.tabs button i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);flex:none;font-size:15px}
+.adm-nav.tabs button:hover{background:rgba(255,255,255,.08)}
+.adm-nav.tabs button.on{background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(217,70,239,.85));font-weight:700;box-shadow:0 6px 18px rgba(139,92,246,.35)}
+.adm-nav.tabs button.on i{background:rgba(255,255,255,.22)}
+.adm-nav .newb{background:#f59e0b;color:#1f1300;font-style:normal;font-size:10.5px;padding:1px 7px;margin-left:auto}
+.adm-nav .badge.no{margin-left:auto}
+.adm-main{min-width:0}
+.adm-main .tabpane{animation:fade .25s ease}
+@media(max-width:900px){
+  .adm{grid-template-columns:1fr;gap:10px}
+  .adm-nav.tabs{position:sticky;top:0;z-index:30;flex-direction:row;overflow-x:auto;padding:8px;border-radius:16px;scrollbar-width:none;
+    background:rgba(30,10,70,.88)}
+  .adm-nav.tabs::-webkit-scrollbar{display:none}
+  .adm-nav .nav-g{display:none}
+  .adm-nav.tabs button{width:auto;flex:none;white-space:nowrap;padding:8px 12px;font-size:14px}
+  .adm-nav.tabs button i{width:22px;height:22px;font-size:13px}
+  .adm-nav .newb{display:none}
+  .adm-top{padding:8px 10px}
+  .adm-top .badge{display:none}
+}
+.pghead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 12px}
+.pghead h2{margin:0 0 2px}
+.pghead p{margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:none;font-weight:600}
+.chips button:hover{background:rgba(255,255,255,.2)}
+.chips button.on{background:linear-gradient(135deg,#16a34a,#4ade80)}
+.card.sect{padding:16px 18px}
+.sect-h{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.sect-h .si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.12);flex:none}
+.sect-h b{display:block;font-family:'Mitr';font-size:17px;font-weight:600;line-height:1.3}
+.sect-h small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.cfg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
+.cfg-grid .span2{grid-column:span 2}
+@media(max-width:560px){.cfg-grid{grid-template-columns:1fr}.cfg-grid .span2{grid-column:auto}}
+.cfg-grid .field{margin-bottom:10px}
+.cfg-grid select,.cfg-grid input{padding:11px 13px;font-size:16px}
+.hint{color:var(--muted);font-size:13px;margin:6px 2px 0;line-height:1.5}
+.ifo{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);font-size:11px;cursor:help;margin-left:3px;position:relative}
+.ifo:hover::after,.ifo.on::after{content:attr(data-tip);position:absolute;left:50%;bottom:130%;transform:translateX(-50%);width:min(270px,70vw);background:#120630;border:1px solid rgba(255,255,255,.25);
+  color:#fff;padding:9px 11px;border-radius:11px;font-size:12.5px;line-height:1.5;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:normal;text-align:left}
+.ctabar{position:sticky;bottom:calc(10px + var(--safeB));z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;
+  padding:12px 14px;border-radius:18px;background:rgba(24,8,60,.9);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 40px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.ctabar .cta-sum{flex:1 1 260px;min-width:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.ctabar .cta-sum b{color:#fff}
+.ctabar button{padding:12px 18px;font-size:16px}
+@media(max-width:560px){.ctabar button{flex:1 1 auto}}
+.seg{display:inline-flex;gap:4px;background:rgba(0,0,0,.25);padding:4px;border-radius:13px;flex-wrap:wrap}
+.seg button{font-size:14px;padding:8px 13px;border-radius:10px;background:transparent;box-shadow:none;font-weight:600}
+.seg button.on{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+.defp{margin-top:12px}
+.setcard .ttag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.14);margin:0 4px 4px 0}
+.setcard.lscard{display:flex;flex-direction:column}
+.setcard.lscard .meta{flex:1}
+.lsthumb{height:92px;border-radius:12px;margin:-4px -4px 10px;display:grid;place-items:center;font-size:40px;position:relative;overflow:hidden}
+.lsthumb small{position:absolute;left:10px;bottom:8px;font-size:11.5px;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:99px}
+.flowcard{padding:14px}
+.flowx{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.flowx{grid-template-columns:1fr 1fr}}
+.flowx div{background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px}
+.flowx i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f59e0b;color:#1f1300;font-weight:700;font-size:13px;margin-right:6px}
+.flowx b{font-size:14.5px}
+.flowx small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
+
+/* ----- lesson editor ----- */
+.ls-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:980px){.ls-grid{grid-template-columns:1fr}}
+.ls-col .card+.card{margin-top:14px}
+.codebox{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;min-height:300px;white-space:pre;tab-size:2;background:rgba(0,0,0,.4)}
+.lsq{margin-top:10px;max-height:420px;overflow:auto;display:grid;gap:6px;padding-right:2px}
+.lsq .qi{display:flex;gap:8px;align-items:flex-start;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px;font-size:14.5px}
+.lsq .qi .n{flex:none;min-width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:13px}
+.lsq .qi .tx{flex:1;min-width:0;word-break:break-word}
+.lsq .qi .tx small{display:block;color:var(--muted);font-size:12.5px}
+.lsq .qi .sgt{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#0ea5e9;margin-right:4px}
+.lsq .qi button{padding:5px 9px;font-size:12px;border-radius:9px;box-shadow:none}
+.slplan{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:10px 12px}
+.slplan .pl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+.slplan .pl:first-of-type{border-top:0}
+.slplan .pl .n{flex:none;width:28px;text-align:center;color:var(--muted)}
+.slplan .pl .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slplan .pl select{width:auto;max-width:190px;padding:6px 10px;font-size:14px;border-radius:10px}
+.slplan .grp{margin-top:8px;font-size:13px;color:#fde047}
+.bplist{max-height:52vh;overflow:auto;display:grid;gap:6px}
+.bplist label.chk{margin:0}
+.pvframe{display:flex;justify-content:center;background:rgba(0,0,0,.3);border-radius:18px;padding:14px}
+.pvframe #pvDeck{width:100%;transition:width .3s}
+
+/* ----- teach (host) ----- */
+.tch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tch-t b{display:block;font-family:'Mitr';font-size:clamp(17px,2.4vw,22px);line-height:1.3}
+.tch-t small{color:#fde047;font-size:13.5px}
+.tch-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pinchip{font-family:'Mitr';font-size:17px;letter-spacing:.08em;padding:8px 14px;border-radius:12px;background:#fff;color:#2e1065;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tch-notes{margin-top:10px;background:rgba(253,224,71,.12);border:1px dashed rgba(253,224,71,.5);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.tch-notes::before{content:"🗒 โน้ตครู (นักเรียนไม่เห็น) ";color:#fde047;font-weight:700}
+.lnhead{margin:0 2px 10px}
+.lnhead b{display:block;font-family:'Mitr';font-size:18px}
+.lnhead small{color:#fde047}
+.lobby-teach{background:linear-gradient(135deg,#0ea5e9,#22d3ee)}
+body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!important}
+.tch-top{padding-right:108px}
+#scLearn .scoreline{margin-right:100px}
+#tchDeck .kqd-stage{max-width:calc((100dvh - 210px) * 16 / 9)}
+#tchDeck .kqd{background:#0b0620}
+@media(max-width:700px){.tch-top{padding-right:0;padding-top:46px}}
+@media(max-width:560px){.ctabar{position:static}}
+</style>
+<style id="deckCss">
+/* ===== KQ Deck : สไลด์ Interactive (ใช้ทั้งในระบบ และไฟล์ .html ที่ดาวน์โหลด) ===== */
+.kqv{position:relative;width:100%}
+.kqd{position:relative;container:kqd/inline-size;border-radius:18px;overflow:hidden;background:#0b0620;box-shadow:0 18px 50px rgba(0,0,0,.35);isolation:isolate}
+.kqd-stage{position:relative;width:100%;margin:0 auto}
+.kqs{position:relative;container-type:inline-size;min-height:min(70vh,560px);display:flex;flex-direction:column;overflow:hidden;
+  color:var(--ink);font-family:'Noto Sans Thai','Mitr',system-ui,sans-serif;text-align:left}
+@container kqd (min-width:640px){ .kqs{aspect-ratio:16/9;min-height:0} }
+.kqs-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:4.6cqw 5.6cqw 5cqw;
+  font-size:clamp(15px,2.1cqw,46px);line-height:1.55;overflow:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.kb{margin:auto 0;width:100%}
+@container kqd (max-width:639px){ .kqs-in{padding:22px 18px 30px;font-size:clamp(15px,4.4cqw,19px)} }
+.kqs.enter{animation:kqin .45s cubic-bezier(.2,.8,.3,1)}
+.kqs.enter.back{animation-name:kqinb}
+@keyframes kqin{from{opacity:0;transform:translateX(4%)}to{opacity:1;transform:none}}
+@keyframes kqinb{from{opacity:0;transform:translateX(-4%)}to{opacity:1;transform:none}}
+
+/* ---------- themes ---------- */
+.kqs.th-paper{--ink:#2b2340;--mute:#6b6280;--acc:#7c3aed;--acc2:#f59e0b;--onacc:#fff;--card:#ffffff;--line:rgba(43,35,64,.13);--soft:#f3e8ff;
+  background:radial-gradient(circle at 1px 1px,rgba(124,58,237,.10) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,#fffdf7,#fff1dc)}
+.kqs.th-violet{--ink:#fff;--mute:rgba(255,255,255,.78);--acc:#fde047;--acc2:#f0abfc;--onacc:#2e1065;--card:rgba(255,255,255,.12);--line:rgba(255,255,255,.22);--soft:rgba(255,255,255,.14);
+  background:radial-gradient(60% 70% at 85% 10%,rgba(236,72,153,.35),transparent 60%),linear-gradient(150deg,#2e1065,#6d28d9 60%,#a21caf)}
+.kqs.th-ocean{--ink:#f0f9ff;--mute:rgba(240,249,255,.78);--acc:#67e8f9;--acc2:#fde047;--onacc:#082f49;--card:rgba(255,255,255,.10);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.12);
+  background:radial-gradient(70% 60% at 10% 100%,rgba(34,211,238,.28),transparent 60%),linear-gradient(160deg,#082f49,#0e7490)}
+.kqs.th-mint{--ink:#064e3b;--mute:#3f6f5f;--acc:#059669;--acc2:#ea580c;--onacc:#fff;--card:#ffffff;--line:rgba(6,78,59,.14);--soft:#d1fae5;
+  background:radial-gradient(circle at 1px 1px,rgba(5,150,105,.12) 1px,transparent 0) 0 0/22px 22px,linear-gradient(160deg,#f0fdf4,#ccfbf1)}
+.kqs.th-sunset{--ink:#3b1d2e;--mute:#7a5368;--acc:#e11d48;--acc2:#7c3aed;--onacc:#fff;--card:#ffffff;--line:rgba(59,29,46,.13);--soft:#ffe4e6;
+  background:linear-gradient(150deg,#fff7ed,#ffe4e6 60%,#fae8ff)}
+.kqs.th-night{--ink:#e2e8f0;--mute:rgba(226,232,240,.72);--acc:#a78bfa;--acc2:#34d399;--onacc:#0f172a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--soft:rgba(167,139,250,.16);
+  background:radial-gradient(60% 50% at 50% 0%,rgba(167,139,250,.22),transparent 70%),#0f172a}
+.kqs.th-chalk{--ink:#f8f5e6;--mute:rgba(248,245,230,.75);--acc:#fde68a;--acc2:#fca5a5;--onacc:#1e3a2f;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.2);--soft:rgba(253,230,138,.14);
+  background:radial-gradient(80% 60% at 30% 20%,rgba(255,255,255,.07),transparent 70%),linear-gradient(160deg,#1e3a2f,#173026);box-shadow:inset 0 0 0 10px #6b4423,inset 0 0 0 13px #4a2e16}
+.kqs.th-chalk h1,.kqs.th-chalk .sh{font-family:'Mitr',sans-serif}
+
+/* ---------- typography ---------- */
+.kqs h1,.kqs h2,.kqs h3,.kqs p{color:inherit}
+.kqs h1{font-family:'Mitr',sans-serif;font-weight:700;font-size:2.9em;line-height:1.2;margin:0 0 .15em}
+.kqs .sh{font-family:'Mitr',sans-serif;font-weight:600;font-size:1.7em;line-height:1.3;margin:0 0 .55em;display:flex;gap:.45em;align-items:center}
+.kqs .sh::after{content:"";flex:1;height:.12em;min-width:1.2em;border-radius:9px;background:linear-gradient(90deg,var(--acc),transparent);opacity:.55}
+.kqs .sh .emo{font-size:1.1em}
+.kqs .lead{font-size:1.02em;color:var(--mute);margin:0 0 .7em}
+.kqs .note{margin:.8em 0 0;font-size:.82em;color:var(--mute)}
+.kqs b{font-weight:700}
+.kqs mark{background:rgba(245,158,11,.35);background:linear-gradient(transparent 50%,color-mix(in srgb,var(--acc2) 55%,transparent) 0);color:inherit;padding:0 .08em}
+.kqs em.ac{color:var(--acc);font-style:normal;font-weight:700}
+.kqs code{background:var(--soft);color:inherit;padding:.05em .35em;border-radius:.3em;font-size:.9em}
+.kqs .pg{position:absolute;right:1.6cqw;bottom:1.1cqw;font-size:max(11px,1.05cqw);color:var(--mute);z-index:2;font-family:'Mitr',sans-serif;opacity:.8}
+.kqs .dtl{position:absolute;left:2cqw;bottom:1.1cqw;font-size:max(11px,1.05cqw);color:var(--mute);z-index:2;opacity:.75;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kqs .dc{position:absolute;border-radius:50%;z-index:0;pointer-events:none;opacity:.17}
+.kqs .dc.d1{width:34cqw;height:34cqw;right:-9cqw;top:-12cqw;background:var(--acc)}
+.kqs .dc.d2{width:22cqw;height:22cqw;left:-6cqw;bottom:-8cqw;background:var(--acc2)}
+
+/* reveal ทีละขั้น */
+.kqs .rv{transition:opacity .45s ease,transform .45s ease}
+.kqs .rv:not(.on){opacity:0;transform:translateY(.6em);pointer-events:none}
+
+/* ---------- title ---------- */
+.t-title .kb,.t-section .kb,.t-quote .kb{text-align:center}
+.kqs .bigemo{font-size:3.6em;line-height:1.1;display:inline-block;animation:kqfl 3.2s ease-in-out infinite}
+@keyframes kqfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-.12em)}}
+.kqs .sub{font-size:1.25em;color:var(--mute);margin:.2em 0 0}
+.kqs .tagp{display:inline-block;margin-top:.9em;background:var(--acc);color:var(--onacc);padding:.25em .9em;border-radius:99px;font-weight:700;font-size:.85em}
+.t-section h1{font-size:2.5em}
+.t-section .secn{display:inline-grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--acc);color:var(--onacc);font-family:'Mitr';font-weight:700;font-size:1.3em;margin-bottom:.3em}
+
+/* ---------- bullets ---------- */
+.kqs .pts{list-style:none;margin:0;padding:0;display:grid;gap:.5em}
+@container kqd (min-width:640px){ .kqs .pts.many{grid-template-columns:1fr 1fr} }
+.kqs .pts li{display:flex;gap:.7em;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:.8em;padding:.5em .8em;box-shadow:0 .15em .5em rgba(0,0,0,.06)}
+.kqs .pts .ic{flex:none;min-width:1.75em;height:1.75em;border-radius:99px;display:grid;place-items:center;background:var(--acc);color:var(--onacc);font-weight:700;font-size:.85em;padding:0 .3em;margin-top:.1em}
+.kqs .pts .ic.e{background:var(--soft);font-size:1em}
+.kqs .pts small{display:block;color:var(--mute);font-size:.84em}
+.t-summary .pts .ic{background:#16a34a;color:#fff}
+
+/* ---------- cards ---------- */
+.kqs .cds{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.7em}
+.kqs .cd{background:var(--card);border:1px solid var(--line);border-radius:1em;padding:.8em .8em .9em;text-align:center;box-shadow:0 .2em .7em rgba(0,0,0,.07)}
+.kqs .cd .ci{font-size:2.1em;line-height:1.2}
+.kqs .cd h3{font-family:'Mitr',sans-serif;font-size:1.12em;margin:.2em 0 .15em;color:var(--acc);font-weight:600}
+.kqs .cd p{margin:0;font-size:.9em;color:var(--mute)}
+.kqs .cd img,.kqs .exm img{width:100%;border-radius:.6em;aspect-ratio:4/3;object-fit:cover;margin-bottom:.4em;background:var(--soft)}
+
+/* ---------- flip cards ---------- */
+.kqs .fls{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.7em}
+.kqs .fl{perspective:60em;cursor:pointer;height:7.6em;-webkit-tap-highlight-color:transparent}
+.kqs .fl-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.kqs .fl.on .fl-in{transform:rotateY(180deg)}
+.kqs .fl-f,.kqs .fl-b{position:absolute;inset:0;border-radius:1em;display:grid;place-items:center;text-align:center;padding:.5em;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:auto;box-shadow:0 .25em .8em rgba(0,0,0,.12)}
+.kqs .fl-f{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);font-family:'Mitr',sans-serif;font-weight:700;font-size:1.25em}
+.kqs .fl-b{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg);font-size:.95em}
+.kqs .hint{font-size:.8em;color:var(--mute);text-align:center;margin:.6em 0 0}
+
+/* ---------- compare ---------- */
+.kqs .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:.7em;align-items:stretch}
+@container kqd (max-width:639px){ .kqs .cmp{grid-template-columns:1fr} .kqs .cmp .vs{justify-self:center} }
+.kqs .cc{background:var(--card);border:1px solid var(--line);border-radius:1em;padding:.7em 1em;border-top:.35em solid var(--acc)}
+.kqs .cc.b{border-top-color:var(--acc2)}
+.kqs .cc h3{font-family:'Mitr',sans-serif;margin:0 0 .3em;font-size:1.15em;font-weight:600}
+.kqs .cc ul{margin:0;padding-left:1.1em}
+.kqs .cc li{margin:.18em 0}
+.kqs .vs{align-self:center;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:var(--ink);color:var(--card);font-family:'Mitr';font-weight:700;font-size:.9em}
+.kqs.th-paper .vs,.kqs.th-mint .vs,.kqs.th-sunset .vs{color:#fff}
+
+/* ---------- steps / timeline ---------- */
+.kqs .flow{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.1em}
+@container kqd (max-width:639px){ .kqs .flow{grid-auto-flow:row} }
+.kqs .st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:1em;padding:.7em .8em;text-align:center}
+.kqs .st .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--acc);color:var(--onacc);font-weight:700;font-family:'Mitr'}
+.kqs .st h3{font-family:'Mitr',sans-serif;font-size:1.05em;margin:.3em 0 .15em;font-weight:600}
+.kqs .st p{margin:0;font-size:.88em;color:var(--mute)}
+@container kqd (min-width:640px){ .kqs .st:not(:last-child)::after{content:"➜";position:absolute;right:-1.05em;top:50%;transform:translateY(-50%);color:var(--acc);font-size:1em} }
+.kqs .tl{position:relative;display:grid;gap:.55em;padding-left:1.7em}
+.kqs .tl::before{content:"";position:absolute;left:.5em;top:.4em;bottom:.4em;width:.2em;border-radius:9px;background:var(--line)}
+.kqs .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:.8em;padding:.45em .8em}
+.kqs .ev::before{content:"";position:absolute;left:-1.5em;top:.75em;width:.8em;height:.8em;border-radius:50%;background:var(--acc);box-shadow:0 0 0 .2em var(--soft)}
+.kqs .ev .tm{font-family:'Mitr';font-weight:700;color:var(--acc);margin-right:.4em}
+.kqs .ev small{display:block;color:var(--mute);font-size:.86em}
+
+/* ---------- examples / word ---------- */
+.kqs .exs{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center}
+.kqs .exm{background:var(--card);border:.13em solid var(--line);border-radius:.9em;padding:.45em .9em;text-align:center;min-width:6em;max-width:15em;position:relative}
+.kqs .exm b{display:block;font-family:'Mitr',sans-serif;font-size:1.55em;line-height:1.35}
+.kqs .exm small{color:var(--mute);font-size:.82em;display:block}
+.kqs .exm.ok{border-color:#16a34a}
+.kqs .exm.no{border-color:#dc2626}
+.kqs .exm .mk{position:absolute;top:-.6em;right:-.5em;font-size:1em}
+.kqs .whole{font-family:'Mitr',sans-serif;font-weight:700;font-size:3.3em;text-align:center;line-height:1.25;color:var(--ink)}
+.kqs .wd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35em;margin-top:.3em}
+.kqs .wd .pt{font-family:'Mitr',sans-serif;font-size:2.2em;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:.3em;padding:0 .35em;color:var(--acc)}
+.kqs .wd .pt small{display:block;font-size:.32em;color:var(--mute);font-weight:500;text-align:center;margin-top:-.4em;padding-bottom:.3em}
+.kqs .wd .pl{font-size:1.5em;color:var(--mute)}
+
+/* ---------- table ---------- */
+.kqs .ktw{overflow:auto;border-radius:.8em;border:1px solid var(--line)}
+.kqs .kt{width:100%;border-collapse:collapse;background:var(--card);font-size:.92em}
+.kqs .kt th{background:var(--acc);color:var(--onacc);text-align:left;padding:.45em .7em;font-family:'Mitr';font-weight:600}
+.kqs .kt td{padding:.42em .7em;border-top:1px solid var(--line);vertical-align:top}
+.kqs .kt tr:nth-child(even) td{background:var(--soft)}
+
+/* ---------- quote / image / video ---------- */
+.kqs .qt{font-family:'Mitr',sans-serif;font-size:1.7em;line-height:1.5;max-width:28em;margin:0 auto}
+.kqs .qt::before{content:"“";display:block;font-size:2.5em;line-height:.6;color:var(--acc);opacity:.6}
+.kqs .by{margin-top:.6em;color:var(--mute);font-size:1em}
+.kqs .imw{display:grid;grid-template-columns:1.25fr 1fr;gap:1.1em;align-items:center}
+.kqs .imw.only{grid-template-columns:1fr;justify-items:center}
+@container kqd (max-width:639px){ .kqs .imw{grid-template-columns:1fr} }
+.kqs .imw figure{margin:0}
+.kqs .imw img{width:100%;max-height:30em;object-fit:contain;border-radius:.8em;background:var(--soft);display:block}
+.kqs .imw.only img{max-height:min(32em,48cqw)}
+.kqs .imw figcaption{font-size:.8em;color:var(--mute);text-align:center;margin-top:.3em}
+.kqs .vd{position:relative;aspect-ratio:16/9;width:min(100%,48em);margin:0 auto;border-radius:.8em;overflow:hidden;background:#000}
+.kqs .vd iframe,.kqs .vd video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Q&A / check / fill ---------- */
+.kqs .qa-q{font-family:'Mitr',sans-serif;font-size:1.5em;text-align:center;line-height:1.45;margin:0 0 .3em}
+.kqs .ansbox{margin:.7em auto 0;max-width:32em;border:.15em dashed var(--acc);border-radius:1em;padding:.8em 1em;text-align:center;cursor:pointer;background:var(--soft);transition:all .35s}
+.kqs .ansbox .av{display:none;font-size:1.25em;font-weight:700;color:var(--acc)}
+.kqs .ansbox .ph{color:var(--mute)}
+.kqs .ansbox.on{border-style:solid;animation:kqpop .45s}
+.kqs .ansbox.on .av{display:block}
+.kqs .ansbox.on .ph{display:none}
+.kqs .ansbox .ax{display:none;font-size:.85em;color:var(--mute);margin-top:.3em}
+.kqs .ansbox.on .ax{display:block}
+@keyframes kqpop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+.kqs .chs{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.6em}
+@container kqd (max-width:639px){ .kqs .chs{grid-template-columns:1fr} }
+.kqs .ch{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:.13em solid var(--line);border-radius:.8em;padding:.55em .8em;color:var(--ink);font:inherit;display:flex;gap:.6em;align-items:center;transition:all .25s}
+.kqs .ch .k{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-family:'Mitr'}
+.kqs .ch.pick{border-color:var(--acc)}
+.kqs .ck.done .ch.right,.kqs .ck.on .ch.right{border-color:#16a34a;background:rgba(22,163,74,.18)}
+.kqs .ck.done .ch.pick:not(.right){border-color:#dc2626;background:rgba(220,38,38,.15)}
+.kqs .ck.on .ch.right .k,.kqs .ck.done .ch.right .k{background:#16a34a;color:#fff}
+.kqs .ck .xp{display:none;margin-top:.6em;padding:.5em .8em;border-radius:.7em;background:var(--soft);font-size:.92em}
+.kqs .ck.done .xp,.kqs .ck.on .xp{display:block;animation:kqpop .45s}
+.kqs .fill{font-size:1.3em;line-height:2.1;text-align:center}
+.kqs .blank{display:inline-block;min-width:2.5em;padding:0 .2em;border-bottom:.12em solid var(--acc);color:transparent;cursor:pointer;transition:color .35s;line-height:1.4}
+.kqs .blank.on{color:var(--acc);font-weight:700}
+.kqs .blank::selection{background:transparent}
+
+/* ---------- html (โค้ดอิสระ) ---------- */
+.t-html .kqs-in{padding:0}
+.t-html .kb{margin:0;height:100%;display:flex}
+.kqs .hf{flex:1;width:100%;border:0;min-height:62vh;background:#fff;display:block}
+@container kqd (min-width:640px){ .kqs .hf{min-height:0;height:100%} }
+
+/* ---------- controls ---------- */
+.kqd-badge{position:absolute;left:12px;top:12px;z-index:5;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px;pointer-events:none;font-family:'Noto Sans Thai',sans-serif;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kqd-badge:empty{display:none}
+.kqv .kqd-fsb{all:unset;position:absolute;right:10px;top:10px;z-index:6;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
+  background:rgba(0,0,0,.38);color:#fff;font-size:18px;opacity:.65;transition:opacity .2s}
+.kqv .kqd-fsb:hover{opacity:1}
+.kqd-fnav{display:none}
+.kqv .kqd-fnav button{all:unset;cursor:pointer;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.4);color:#fff;font-size:22px}
+.kqv-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.kqv .kqv-bar button{all:unset;box-sizing:border-box;cursor:pointer;min-width:56px;height:48px;padding:0 14px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:700;
+  background:rgba(255,255,255,.14);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);font-family:'Noto Sans Thai',sans-serif;touch-action:manipulation}
+.kqv .kqv-bar button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.kqv .kqv-bar button[data-a=next]{background:linear-gradient(135deg,#16a34a,#4ade80)}
+.kqv .kqv-bar button:disabled{opacity:.35;cursor:default}
+.kqv-info{flex:1;min-width:0;text-align:center;font-size:14px;color:rgba(255,255,255,.82)}
+.kqv-prog{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.kqv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fde047,#f0abfc);transition:width .35s}
+.kqv.nonav .kqv-bar{display:none}
+
+/* ---------- fullscreen ---------- */
+.kqd:fullscreen{border-radius:0;display:flex;align-items:center;justify-content:center;background:#000;overflow:auto}
+.kqd:fullscreen .kqd-stage{width:min(100vw,177.78vh)}
+.kqd:-webkit-full-screen{border-radius:0;display:flex;align-items:center;justify-content:center;background:#000;width:100%;height:100%}
+.kqd:-webkit-full-screen .kqd-stage{width:min(100vw,177.78vh)}
+.kqd.fs{position:fixed;inset:0;z-index:400;border-radius:0;display:flex;align-items:center;justify-content:center;background:#000;overflow:auto}
+.kqd.fs .kqd-stage{width:min(100vw,177.78vh)}
+@container kqd (max-width:639px){ .kqd.fs .kqs{min-height:100dvh} }
+.kqd:fullscreen .kqd-fnav,.kqd.fs .kqd-fnav{display:flex;position:fixed;right:14px;bottom:14px;gap:10px;z-index:7}
+.kqd:-webkit-full-screen .kqd-fnav{display:flex;position:fixed;right:14px;bottom:14px;gap:10px;z-index:7}
+@container kqd (max-width:639px){ .kqs h1{font-size:2.15em} .kqs .whole{font-size:2.6em} .kqs .sh{font-size:1.45em} }
 </style>
 </head>
 <body>
@@ -806,55 +1146,76 @@ em.badge{font-style:normal}
 
 <!-- ========== HOST: MENU ========== -->
 <section id="scHostMenu" class="screen">
-  <div class="brand"><div class="logo" style="font-size:clamp(22px,6vw,36px)">แผงควบคุมครู</div>
-    <div class="sub bName">KrunonQuizz</div></div>
-  <div class="tabs">
-    <button class="on" data-tab="tabNew">🎮 สร้างห้องเล่น</button>
-    <button data-tab="tabBank">📚 คลังข้อสอบ</button>
-    <button data-tab="tabTask">📝 มอบหมายงาน <span class="badge no hide" id="taAlertN">0</span></button>
-    <button data-tab="tabBrand">🎨 แบรนด์ระบบ</button>
-    <button data-tab="tabSys">⚙️ เสียง/เพลง</button>
-    <button data-tab="tabSafe">💾 สำรอง &amp; ความปลอดภัย</button>
-    <button data-tab="tabHelp">❔ วิธีใช้</button>
-    <button id="btnLogout" style="background:rgba(239,68,68,.25)">🚪 ออกจากระบบ</button>
-  </div>
+  <header class="adm-top">
+    <div class="adm-brand"><span class="adm-logo">🎯</span>
+      <div><b class="bName">KrunonQuizz</b><small>แผงควบคุมครู</small></div></div>
+    <div class="adm-topr">
+      <span class="badge" id="admSetBadge">📚 0 ชุด</span>
+      <button class="btn-sm btn-no" id="btnLogout">🚪 ออกจากระบบ</button>
+    </div>
+  </header>
+  <div class="adm">
+    <nav class="adm-nav tabs">
+      <div class="nav-g">ห้องเรียน</div>
+      <button class="on" data-tab="tabNew"><i>🎮</i><span>สร้างห้องเกม</span></button>
+      <button data-tab="tabTeach"><i>📖</i><span>สอน &amp; ติว</span> <em class="badge newb">ใหม่</em></button>
+      <button data-tab="tabTask"><i>📝</i><span>มอบหมายงาน</span> <span class="badge no hide" id="taAlertN">0</span></button>
+      <div class="nav-g">เนื้อหา</div>
+      <button data-tab="tabBank"><i>📚</i><span>คลังข้อสอบ</span></button>
+      <div class="nav-g">ระบบ</div>
+      <button data-tab="tabSys"><i>⚙️</i><span>ตั้งค่า</span></button>
+      <button data-tab="tabBrand"><i>🎨</i><span>แบรนด์ระบบ</span></button>
+      <button data-tab="tabSafe"><i>💾</i><span>สำรอง &amp; ความปลอดภัย</span></button>
+      <button data-tab="tabHelp"><i>❔</i><span>วิธีใช้</span></button>
+    </nav>
+    <main class="adm-main">
 
   <!-- ---------- create room ---------- -->
   <div id="tabNew" class="tabpane">
-    <div class="card">
-      <h3>ตั้งค่าเกม</h3>
-      <div class="field"><label>ชุดข้อสอบที่จะใช้</label>
-        <select id="cfgSet"><option value="">— ยังไม่มีชุดข้อสอบ —</option></select>
-        <p class="muted" id="cfgSetInfo" style="margin:6px 0 0"></p>
+    <div class="pghead">
+      <div><h2>🎮 สร้างห้องเกม</h2><p class="muted">เลือกชุดข้อสอบ ปรับลูกเล่น แล้วสร้างห้องพร้อม QR ให้นักเรียนสแกนเข้าเล่น</p></div>
+      <div class="chips" id="cfgPresets">
+        <button type="button" data-pre="party">🎉 ปาร์ตี้เต็มระบบ</button>
+        <button type="button" data-pre="serious">🎯 ทบทวนจริงจัง</button>
+        <button type="button" data-pre="auto">🤖 เล่นอัตโนมัติ</button>
+        <button type="button" data-pre="mine">↺ ค่าเริ่มต้นของฉัน</button>
       </div>
-      <div class="row">
-        <div class="grow field"><label>ชนิดข้อที่ใช้</label>
+    </div>
+
+    <div class="card sect">
+      <div class="sect-h"><span class="si">📚</span><div><b>ข้อสอบ</b><small>ชุดที่ใช้ ชนิดข้อ และจำนวนข้อ</small></div></div>
+      <div class="cfg-grid">
+        <div class="field span2"><label>ชุดข้อสอบที่จะใช้</label>
+          <select id="cfgSet"><option value="">— ยังไม่มีชุดข้อสอบ —</option></select>
+          <p class="hint" id="cfgSetInfo"></p></div>
+        <div class="field"><label>ชนิดข้อที่ใช้</label>
           <select id="cfgKind">
             <option value="all" selected>ทั้งหมดในชุด</option>
             <option value="mc">เฉพาะ 4 ตัวเลือก</option>
             <option value="tf">เฉพาะ ถูก/ผิด (True-False)</option>
             <option value="ord">เฉพาะ เรียงลำดับ</option>
           </select></div>
-        <div class="grow field"><label>จำนวนข้อที่จะเล่น</label>
+        <div class="field"><label>จำนวนข้อที่จะเล่น</label>
           <select id="cfgCount">
             <option value="0" selected>ทั้งหมดในชุด</option>
             <option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option><option>50</option>
           </select></div>
       </div>
-      <div class="row">
-        <div class="grow field"><label>เวลาต่อข้อ (วินาที) — ค่าเริ่มต้นของห้อง</label>
-          <select id="cfgTime"><option>5</option><option value="10" selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>45</option><option>60</option></select>
-          <p class="muted" style="margin:6px 0 0">ข้อที่กำหนด “เวลาเฉพาะข้อ” ไว้ในคลังข้อสอบ จะใช้เวลาของข้อนั้นแทน</p></div>
-        <div class="grow field"><label>การสุ่ม</label>
+    </div>
+
+    <div class="card sect">
+      <div class="sect-h"><span class="si">⏱</span><div><b>เวลา &amp; การดำเนินเกม</b><small>ข้อที่ตั้ง “เวลาเฉพาะข้อ” ไว้ในคลัง จะใช้เวลาของข้อนั้นแทน</small></div></div>
+      <div class="cfg-grid">
+        <div class="field"><label>เวลาต่อข้อ (วินาที)</label>
+          <select id="cfgTime"><option>5</option><option value="10" selected>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>45</option><option>60</option></select></div>
+        <div class="field"><label>การสุ่ม</label>
           <select id="cfgShuffle">
             <option value="both" selected>สุ่มลำดับข้อ + สลับตัวเลือก</option>
             <option value="q">สุ่มลำดับข้อ อย่างเดียว</option>
             <option value="c">สลับตัวเลือก อย่างเดียว</option>
             <option value="no">ไม่สุ่ม (เรียงตามชุด)</option>
           </select></div>
-      </div>
-      <div class="row">
-        <div class="grow field"><label>เล่นอัตโนมัติ (ขึ้นข้อถัดไปเอง)</label>
+        <div class="field"><label>เล่นอัตโนมัติ (ขึ้นข้อถัดไปเอง)</label>
           <select id="cfgAuto">
             <option value="0" selected>ปิด — ครูกดเอง</option>
             <option value="4">เปิด — หน่วง 4 วินาที</option>
@@ -862,7 +1223,13 @@ em.badge{font-style:normal}
             <option value="8">เปิด — หน่วง 8 วินาที</option>
             <option value="10">เปิด — หน่วง 10 วินาที</option>
           </select></div>
-        <div class="grow field"><label>ช่วงเวลาแห่งการกลั่นแกล้ง (แจกไอเทม)</label>
+      </div>
+    </div>
+
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🎉</span><div><b>ลูกเล่นในเกม</b><small>แตะ ⓘ เพื่อดูรายละเอียดแต่ละลูกเล่น</small></div></div>
+      <div class="cfg-grid">
+        <div class="field"><label>😈 ช่วงกลั่นแกล้ง (แจกไอเทม) <i class="ifo" data-tip="หลังสรุปอันดับ ผู้ได้ไอเทมเลือกใช้พลังบวกกับตัวเอง หรือแกล้งเพื่อน 25 วินาที">ⓘ</i></label>
           <select id="cfgPrank">
             <option value="1" selected>เปิดทุกข้อ</option>
             <option value="2">ทุก 2 ข้อ</option>
@@ -872,27 +1239,13 @@ em.badge{font-style:normal}
             <option value="-1">สุ่ม — ระบบสุ่มให้เอง</option>
             <option value="0">ปิดใช้งาน</option>
           </select></div>
-      </div>
-      <div class="row">
-        <div class="grow field"><label>🃏 การ์ดโชคชะตา (ข้อพิเศษสุ่ม)</label>
+        <div class="field"><label>🃏 การ์ดโชคชะตา <i class="ifo" data-tip="💰 ทองคำ x2 • ⚡ สายฟ้า เวลาครึ่งเดียว x1.5 • 🎲 เสี่ยงดวง • 🧸 ปลอดภัย สตรีคไม่หาย • 🕊️ สงบศึก ไอเทมแกล้งไม่ทำงาน">ⓘ</i></label>
           <select id="cfgBonus">
             <option value="0.2" selected>เปิด — นาน ๆ ครั้ง (ราว 1 ใน 5 ข้อ)</option>
             <option value="0.35">เปิด — บ่อย (ราว 1 ใน 3 ข้อ)</option>
             <option value="0">ปิด</option>
-          </select>
-          <p class="muted" style="margin:6px 0 0">💰 ทองคำ x2 • ⚡ สายฟ้า เวลาครึ่งเดียว x1.5 • 🎲 เสี่ยงดวง • 🧸 ปลอดภัย สตรีคไม่หาย • 🕊️ สงบศึก ไอเทมแกล้งไม่ทำงาน</p></div>
-        <div class="grow field"><label>🏳️ โหมดทีม</label>
-          <select id="cfgTeams">
-            <option value="0" selected>ปิด — เล่นเดี่ยว</option>
-            <option value="2">2 ทีม (🔴 แดง / 🔵 น้ำเงิน)</option>
-            <option value="3">3 ทีม (+ 🟢 เขียว)</option>
-            <option value="4">4 ทีม (+ 🟡 เหลือง)</option>
-          </select>
-          <p class="muted" style="margin:6px 0 0">ระบบจัดทีมให้เท่า ๆ กันอัตโนมัติ (สุ่มใหม่ได้ในห้องรอ) • คะแนนทีม = คะแนนเฉลี่ยต่อคน •
-            ทีมที่ตอบถูกถึง 70% ได้ 🤝 โบนัสพร้อมใจ +200 ทั้งทีม • แกล้งเพื่อนร่วมทีมไม่ได้</p></div>
-      </div>
-      <div class="row">
-        <div class="grow field"><label>🔄 สิทธิ์สลับคะแนน (ตอบถูกติดกัน)</label>
+          </select></div>
+        <div class="field"><label>🔄 สิทธิ์สลับคะแนน <i class="ifo" data-tip="ตอบถูกติดกันครบจำนวน → ได้สิทธิ์สลับคะแนนรวมกับเพื่อน 1 คน (สะสมได้ 3 ครั้ง) คนถูกสลับมีสิทธิ์สลับคืน • 🛡️ โล่กันการสลับได้">ⓘ</i></label>
           <select id="cfgSwap">
             <option value="0">ปิด</option>
             <option value="2">ตอบถูกติดกัน 2 ข้อ</option>
@@ -900,30 +1253,78 @@ em.badge{font-style:normal}
             <option value="4">ตอบถูกติดกัน 4 ข้อ</option>
             <option value="5">ตอบถูกติดกัน 5 ข้อ</option>
             <option value="6">ตอบถูกติดกัน 6 ข้อ</option>
-          </select>
-          <p class="muted" style="margin:6px 0 0">ครบจำนวน → ได้สิทธิ์เลือก “สลับคะแนนรวม” กับเพื่อน 1 คน (เก็บสิทธิ์สะสมได้สูงสุด 3 ครั้ง) •
-            คนที่ถูกสลับ ถ้าตอบถูกครบจำนวนเดียวกัน (ไม่ต้องติดกัน) ได้สิทธิ์ “สลับคืน” กับคนที่สลับตน • คะแนนสลับกันตอนเฉลยข้อถัดไป • 🛡️ โล่กันแกล้งกันการสลับได้</p></div>
-        <div class="grow field"><label>🏅 ฉายาท้ายเกม</label>
+          </select></div>
+        <div class="field"><label>🏅 ฉายาท้ายเกม <i class="ifo" data-tip="มือไว / แม่นยำ / จอมป่วน / ดาวรุ่ง ฯลฯ — เด็กที่ไม่ติดท็อปก็มีโอกาสได้รางวัล">ⓘ</i></label>
           <select id="cfgAwards">
-            <option value="1" selected>แสดง — มือไว / แม่นยำ / จอมป่วน / ดาวรุ่ง ฯลฯ</option>
+            <option value="1" selected>แสดง</option>
             <option value="0">ไม่แสดง</option>
-          </select>
-          <p class="muted" style="margin:6px 0 0">ให้รางวัลนอกเหนือจากอันดับ เด็กที่ไม่ติดท็อปก็มีโอกาสได้รางวัล</p></div>
+          </select></div>
+        <div class="field"><label>🏳️ โหมดทีม <i class="ifo" data-tip="จัดทีมเท่ากันอัตโนมัติ • คะแนนทีม = เฉลี่ยต่อคน • ทีมตอบถูก 70% ได้โบนัสพร้อมใจ +200 • แกล้งเพื่อนร่วมทีมไม่ได้">ⓘ</i></label>
+          <select id="cfgTeams">
+            <option value="0" selected>ปิด — เล่นเดี่ยว</option>
+            <option value="2">2 ทีม (🔴 แดง / 🔵 น้ำเงิน)</option>
+            <option value="3">3 ทีม (+ 🟢 เขียว)</option>
+            <option value="4">4 ทีม (+ 🟡 เหลือง)</option>
+          </select></div>
       </div>
-      <button class="btn-lg btn-ok" id="btnCreateRoom">สร้างห้อง + แสดง QR Code</button>
     </div>
-    <div class="card">
-      <h3>เข้าควบคุมห้องเดิม</h3>
+
+    <div class="ctabar">
+      <div class="cta-sum" id="cfgSummary">—</div>
+      <button class="btn-ghost" id="btnSaveRoomTpl" type="button">⭐ บันทึกห้องนี้ไว้ใช้ทีหลัง</button>
+      <button class="btn-ok" id="btnCreateRoom">🚀 สร้างห้อง + แสดง QR Code</button>
+    </div>
+
+    <div class="card sect">
+      <div class="sect-h"><span class="si">⭐</span><div><b>ห้องที่บันทึกไว้</b><small>ชุดข้อสอบ + การตั้งค่าที่ใช้บ่อย กดครั้งเดียวสร้างห้องได้ทันที</small></div></div>
+      <div class="setlist" id="tplList"></div>
+      <p class="muted center" id="tplEmpty" style="margin:10px 0 0">ยังไม่มีห้องที่บันทึกไว้ — ตั้งค่าด้านบนแล้วกด “⭐ บันทึกห้องนี้ไว้ใช้ทีหลัง”</p>
+    </div>
+
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🔁</span><div><b>เข้าควบคุมห้องเดิม</b><small>ใช้เมื่อจอครูรีเฟรชหรือปิดไปโดยไม่ตั้งใจ</small></div></div>
       <div class="row">
         <input class="grow" id="inResumePin" inputmode="numeric" maxlength="6" placeholder="PIN ห้องเดิม">
         <button class="btn-ghost" id="btnResume">เข้าห้อง</button>
       </div>
-      <p class="muted" style="margin-top:8px">ใช้เมื่อจอครูรีเฟรชหรือปิดไปโดยไม่ตั้งใจ</p>
+    </div>
+  </div>
+
+  <!-- ---------- 📖 สอน & ติว ---------- -->
+  <div id="tabTeach" class="tabpane hide">
+    <div class="pghead">
+      <div><h2>📖 สอน &amp; ติว</h2><p class="muted">บทเรียน = สไลด์ Interactive + ข้อสอบ Quiz + การตั้งค่าห้อง บันทึกไว้ใช้ซ้ำได้ทุกคาบ</p></div>
+      <div class="row" style="gap:8px">
+        <button class="btn-sm btn-ok" id="btnLsNew">➕ สร้างบทเรียนใหม่</button>
+        <button class="btn-sm btn-ghost" id="btnLsReload">🔄</button>
+      </div>
+    </div>
+    <div class="card flowcard">
+      <div class="flowx">
+        <div><i>1</i><b>สร้างบทเรียน</b><small>วางโค้ดสไลด์ (JSON/HTML) หรือให้ AI สร้างจาก Master Prompt</small></div>
+        <div><i>2</i><b>ใส่ข้อสอบ</b><small>ดึงจากคลังหลัก หรือเพิ่มใหม่ (เก็บเข้าคลังรวมให้อัตโนมัติ)</small></div>
+        <div><i>3</i><b>เลือกการแสดงสไลด์</b><small>รวมก่อนสอบครั้งเดียว หรือแยกเป็นช่วงก่อนข้อที่กำหนด</small></div>
+        <div><i>4</i><b>เริ่มสอน</b><small>นักเรียนสแกน QR → ดูสไลด์ตามครู → ทำ Quiz</small></div>
+      </div>
+    </div>
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🗂</span><div><b>บทเรียนที่บันทึกไว้</b><small id="lsCountTxt">0 บทเรียน</small></div>
+        <input id="lsSearch" placeholder="🔎 ค้นหาบทเรียน" style="max-width:240px;padding:9px 12px;font-size:15px;margin-left:auto"></div>
+      <div class="setlist" id="lsList"></div>
+      <p class="muted center" id="lsEmpty" style="margin:14px 0 0">ยังไม่มีบทเรียน — กด “➕ สร้างบทเรียนใหม่”</p>
+    </div>
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🤖</span><div><b>Master Prompt</b><small>ให้ AI (Claude / ChatGPT / Gemini) สร้างโค้ดสไลด์ หรือไฟล์ CSV ข้อสอบให้</small></div></div>
+      <div class="row">
+        <button class="grow" id="btnSpOpen" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">🖼 Master Prompt สร้างโค้ดสไลด์</button>
+        <button class="grow" id="btnQpOpen" style="background:linear-gradient(135deg,#7c3aed,#c084fc)">📝 Master Prompt สร้างไฟล์ import ข้อสอบ</button>
+      </div>
     </div>
   </div>
 
   <!-- ---------- assignment (self-paced link) ---------- -->
   <div id="tabTask" class="tabpane hide">
+    <div class="pghead"><div><h2>📝 มอบหมายงาน</h2><p class="muted">แบบทดสอบให้นักเรียนทำเองผ่านลิงก์ พร้อมตรวจจับทุจริต กระดาษคำตอบ และสแกนตรวจ</p></div></div>
     <div class="card alertbox hide" id="taAlertCard">
       <div class="row between"><h3 style="margin:0">🚨 แจ้งเตือน: นักเรียนถูกยุติการสอบ</h3>
         <button class="btn-sm btn-ghost" id="btnTaAckAll">✔ รับทราบทั้งหมด</button></div>
@@ -978,6 +1379,7 @@ em.badge{font-style:normal}
 
   <!-- ---------- question bank ---------- -->
   <div id="tabBank" class="tabpane hide">
+    <div class="pghead"><div><h2>📚 คลังข้อสอบ</h2><p class="muted">คลังรวมของทุกโหมด — ห้องเกม สอน&ติว และมอบหมายงาน</p></div></div>
     <div class="card">
       <div class="row between"><h3 style="margin:0">📚 คลังข้อสอบ</h3>
         <span class="badge">ทั้งหมด <b id="setCount">0</b> ชุด</span></div>
@@ -1006,6 +1408,7 @@ em.badge{font-style:normal}
 
   <!-- ---------- brand ---------- -->
   <div id="tabBrand" class="tabpane hide">
+    <div class="pghead"><div><h2>🎨 แบรนด์ระบบ</h2><p class="muted">ชื่อ โลโก้ ไอคอน และข้อความปุ่ม ถูก/ผิด</p></div></div>
     <div class="card">
       <h3>🎨 ชื่อและโลโก้ระบบ</h3>
       <div class="field"><label>ชื่อระบบ (แสดงบนหน้าแรกและแท็บเบราว์เซอร์)</label>
@@ -1038,6 +1441,17 @@ em.badge{font-style:normal}
 
   <!-- ---------- sound ---------- -->
   <div id="tabSys" class="tabpane hide">
+    <div class="pghead"><div><h2>⚙️ ตั้งค่า</h2><p class="muted">ค่าเริ่มต้นของแผงควบคุม และเสียง/เพลงประกอบ</p></div></div>
+    <div class="card sect">
+      <div class="sect-h"><span class="si">🎛</span><div><b>ค่าเริ่มต้นของแผงควบคุม</b><small>เปิดแผงควบคุมครั้งใด ระบบตั้งค่าเหล่านี้ให้อัตโนมัติ (ใช้กับทุกเครื่องที่เข้าระบบครู)</small></div></div>
+      <div class="seg" id="defSeg"><button type="button" data-ds="G" class="on">🎮 ห้องเกม</button><button type="button" data-ds="T">📖 สอน&amp;ติว</button><button type="button" data-ds="A">📝 มอบหมายงาน</button><button type="button" data-ds="O">🏠 ทั่วไป</button></div>
+      <div id="defG" class="defp cfg-grid"></div>
+      <div id="defT" class="defp cfg-grid hide"></div>
+      <div id="defA" class="defp hide"></div>
+      <div id="defO" class="defp hide"><div class="cfg-grid"><div class="field"><label>แท็บที่เปิดเป็นอันดับแรก</label><select id="doStart"></select></div></div></div>
+      <p class="hint">📖 ค่าสอน&amp;ติวใช้กับบทเรียนใหม่ (บทเรียนที่บันทึกแล้วใช้ค่าของบทเรียนนั้น) • ปุ่ม “↺ ค่าเริ่มต้นของฉัน” ในแท็บสร้างห้องเกมดึงค่าชุดนี้</p>
+      <div class="row" style="margin-top:10px"><button class="btn-ok grow" id="btnSaveDefs">💾 บันทึกค่าเริ่มต้น</button><button class="btn-ghost" id="btnDefFactory">↺ คืนค่าโรงงาน</button></div>
+    </div>
     <div class="card">
       <h3>🎵 เพลงประกอบ</h3>
       <p class="muted">วาง <b>direct link</b> ของไฟล์เสียง (.mp3 / .m4a / .ogg) เช่นลิงก์จาก GitHub raw หรือเว็บโฮสต์ไฟล์เสียงที่เปิดตรงได้<br>
@@ -1068,10 +1482,11 @@ em.badge{font-style:normal}
 
   <!-- ---------- backup & security ---------- -->
   <div id="tabSafe" class="tabpane hide">
+    <div class="pghead"><div><h2>💾 สำรอง & ความปลอดภัย</h2><p class="muted">สำรอง/กู้คืนข้อมูล รหัสผ่านครู และล้างห้องเก่า</p></div></div>
     <div class="card">
       <div class="row between"><h3 style="margin:0">💾 สำรองข้อมูลทั้งระบบ</h3>
         <span class="badge" id="bkLast">ยังไม่เคยสำรองบนเครื่องนี้</span></div>
-      <p class="muted">ไฟล์ <code>.json</code> เดียว เก็บ <b>คลังข้อสอบทุกชุด</b> + <b>แบรนด์ระบบ</b> + <b>ตั้งค่าเสียง/เพลง</b> — แนะนำให้สำรองทุกครั้งหลังแก้ไขคลังข้อสอบ</p>
+      <p class="muted">ไฟล์ <code>.json</code> เดียว เก็บ <b>คลังข้อสอบทุกชุด</b> + <b>บทเรียนสอน&amp;ติว</b> + <b>ห้องที่บันทึกไว้</b> + <b>แบรนด์ระบบ</b> + <b>ตั้งค่าเสียง/เพลง/ค่าเริ่มต้น</b> — แนะนำให้สำรองทุกครั้งหลังแก้ไขคลังข้อสอบ</p>
       <button class="btn-lg btn-ok" id="btnBackup">⬇ ดาวน์โหลดไฟล์สำรอง (.json)</button>
       <h3 style="margin-top:18px">♻️ กู้คืนจากไฟล์สำรอง</h3>
       <div class="field"><label>วิธีกู้คืนคลังข้อสอบ</label>
@@ -1114,6 +1529,7 @@ em.badge{font-style:normal}
 
   <!-- ---------- help ---------- -->
   <div id="tabHelp" class="tabpane hide">
+    <div class="pghead"><div><h2>❔ วิธีใช้</h2><p class="muted">คู่มือการใช้งานโดยย่อ</p></div></div>
     <div class="card">
       <h3>เริ่มใช้งานใน 4 ขั้น</h3>
       <p>1) ไปแท็บ <b>คลังข้อสอบ</b> → กด <b>ดาวน์โหลด CSV ต้นแบบ</b> → พิมพ์ข้อสอบใน Excel/Google Sheets → บันทึกเป็น CSV UTF-8</p>
@@ -1139,6 +1555,15 @@ em.badge{font-style:normal}
       <h3 style="margin-top:16px">ความปลอดภัย</h3>
       <p class="muted">เฉลย คลังข้อสอบ และคะแนน แก้/อ่านได้เฉพาะเครื่องครู • ความเร็วตอบใช้เวลาเซิร์ฟเวอร์ • ครูเข้าระบบด้วยรหัสที่ตรวจบนเซิร์ฟเวอร์<br>
         การตรวจฝั่งนักเรียนออกแบบให้ <b>ไม่เสียโควตาอ่านเพิ่ม</b></p>
+      <h3 style="margin-top:16px">📖 สอน &amp; ติว</h3>
+      <p class="muted">แท็บ <b>สอน &amp; ติว</b> → สร้างบทเรียน = สไลด์ Interactive + ข้อสอบ + การตั้งค่าห้อง (บันทึกไว้ใช้ซ้ำได้)<br>
+        • <b>สไลด์</b>: วางโค้ด JSON หรือ HTML — กด 🤖 Master Prompt ให้ AI เขียนโค้ดให้ แล้วกด 👁 ดูตัวอย่างแบบ PC / iPad / iPhone • ดาวน์โหลดเป็นไฟล์ .html เปิดนอกระบบได้<br>
+        • <b>รูปแบบสไลด์</b>: 🗂 <b>สไลด์รวม</b> เปิดครั้งเดียวก่อนสอบ หรือ ✂️ <b>สไลด์แยก</b> แสดงก่อนข้อ/ช่วงข้อที่กำหนด (ใส่ <code>"at": 5</code> หรือ <code>"at": "5-8"</code> หรือเลือกที่ 🧭 แผนการแสดงสไลด์)<br>
+        • <b>ข้อสอบ</b>: ดึงจากคลังหลัก / เพิ่มเอง / นำเข้า CSV — เก็บเป็นชุด “📖 ชื่อบทเรียน” ในคลังรวมให้อัตโนมัติ<br>
+        • <b>ในห้องเรียน</b>: ▶ เริ่มสอน → ฉาย QR → กด 📖 เริ่มสอน → นักเรียนเห็นสไลด์ตามครู (หรือปิด 🔗 ให้เลื่อนเอง) → 🎯 เริ่ม Quiz<br>
+        • ปุ่มลัด: ← → / Space / รีโมทพรีเซนต์ เลื่อนสไลด์ • F เต็มจอ • สไลด์ที่ใส่ <code>"reveal": true</code> ครูกดทีละขั้น นักเรียนเห็นพร้อมกัน</p>
+      <h3 style="margin-top:16px">🎛 ค่าเริ่มต้น &amp; ⭐ ห้องที่บันทึกไว้</h3>
+      <p class="muted">แท็บ <b>ตั้งค่า</b> → ตั้งค่าเริ่มต้นของห้องเกม / สอน&amp;ติว / มอบหมายงาน และแท็บที่เปิดเป็นอันดับแรก • แท็บสร้างห้องเกม กด <b>⭐ บันทึกห้องนี้ไว้ใช้ทีหลัง</b> เพื่อเก็บชุดข้อสอบ+การตั้งค่าที่ใช้บ่อย</p>
       <h3 style="margin-top:16px">🏳️ โหมดทีม</h3>
       <p class="muted">เลือก 2–4 ทีมตอนสร้างห้อง ระบบจัดทีมให้เท่ากันอัตโนมัติ (กด 🔀 สุ่มทีมใหม่ในห้องรอได้) • คะแนนทีม = คะแนนเฉลี่ยต่อคน (ทีมคนน้อยไม่เสียเปรียบ)
         • ทีมที่สมาชิกตอบถูกถึง 70% ได้ 🤝 โบนัสพร้อมใจ +200 ทุกคน • แกล้งได้เฉพาะคนต่างทีม • จบเกมมีฉายา 🤝 MVP ทีมชนะเลิศ และไฟล์ Excel มีชีตคะแนนทีม</p>
@@ -1147,6 +1572,8 @@ em.badge{font-style:normal}
         1 รอบเกม (60 คน × 15 ข้อ) ใช้ราว <b>1,100 writes / 4,500 reads</b> — โควตาฟรี 20,000 writes / 50,000 reads ต่อวัน เล่นได้ราว <b>10–11 รอบต่อวัน</b><br>
         ปัจจัยที่กินโควตามากที่สุดคือ จำนวนนักเรียน × จำนวนครั้งที่หน้าจอเปลี่ยน — ปิด “ช่วงกลั่นแกล้ง” หรือตั้งเป็นทุก 2–3 ข้อ จะเล่นได้มากขึ้นอีก</p>
     </div>
+  </div>
+    </main>
   </div>
 </section>
 
@@ -1221,6 +1648,111 @@ em.badge{font-style:normal}
   </div>
 </section>
 
+<!-- ========== 📖 LESSON EDITOR (สอน&ติว) ========== -->
+<section id="scLesson" class="screen">
+  <div class="pghead" style="margin-bottom:12px">
+    <div><h2 id="lsTitleH">📖 สร้างบทเรียนใหม่</h2><p class="muted">บันทึกแล้วใช้สอนซ้ำได้ทุกคาบ • ข้อสอบเก็บเข้าคลังรวมอัตโนมัติ</p></div>
+    <button class="btn-sm btn-ghost" id="btnLsBack">◀ กลับแผงควบคุม</button>
+  </div>
+  <div class="ls-grid">
+    <div class="ls-col">
+      <div class="card sect">
+        <div class="sect-h"><span class="si">🏷</span><div><b>ข้อมูลบทเรียน</b><small>ชื่อจะแสดงบนจอนักเรียน</small></div></div>
+        <div class="cfg-grid">
+          <div class="field span2"><label>ชื่อบทเรียน</label><input id="lsName" maxlength="90" placeholder="เช่น คำที่ประวิสรรชนีย์ ม.1"></div>
+          <div class="field span2"><label>คำอธิบาย (ไม่บังคับ)</label><input id="lsDesc" maxlength="160" placeholder="เช่น ทบทวนก่อนสอบกลางภาค หน่วยที่ 2"></div>
+          <div class="field"><label>ธีมสไลด์ (ใช้เมื่อโค้ดไม่ได้กำหนด)</label><select id="lsTheme"></select></div>
+          <div class="field"><label>รูปแบบการแสดงสไลด์</label>
+            <select id="lsMode">
+              <option value="all">🗂 สไลด์รวม — เปิดก่อนสอบครั้งเดียว</option>
+              <option value="seg">✂️ สไลด์แยก — แสดงก่อนข้อ/ช่วงข้อที่กำหนด</option>
+            </select></div>
+        </div>
+        <p class="hint" id="lsModeHint"></p>
+      </div>
+
+      <div class="card sect">
+        <div class="sect-h"><span class="si">🖼</span><div><b>โค้ดสไลด์</b><small>วาง JSON (แนะนำ) หรือ HTML ที่แบ่งสไลด์ด้วย &lt;section&gt;</small></div>
+          <span class="badge" id="lsCodeStat" style="margin-left:auto">—</span></div>
+        <div class="row" style="gap:6px;margin-bottom:8px">
+          <button class="btn-sm" id="btnLsPreview">👁 ดูตัวอย่าง</button>
+          <button class="btn-sm" id="btnLsSp" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">🤖 Master Prompt</button>
+          <button class="btn-sm btn-ghost" id="btnLsSample">📋 ใส่ตัวอย่าง</button>
+          <button class="btn-sm btn-ghost" id="btnLsFmt">{ } จัดรูปแบบ</button>
+          <button class="btn-sm btn-ghost" id="btnLsOpenFile">📂 เปิดไฟล์</button>
+          <button class="btn-sm btn-ghost" id="btnLsDlHtml">⬇ .html</button>
+          <button class="btn-sm btn-ghost" id="btnLsGuide">📘 ชนิดสไลด์</button>
+        </div>
+        <input type="file" id="fileLsCode" accept=".json,.html,.htm,.txt,application/json,text/html,text/plain" class="hide">
+        <textarea id="lsCode" class="codebox" spellcheck="false" placeholder='{"title":"ชื่อบทเรียน","theme":"paper","slides":[{"type":"title","title":"..."}]}'></textarea>
+        <p class="hint" id="lsCodeErr"></p>
+        <div class="slplan hide" id="lsPlanBox">
+          <div class="row between"><b>🧭 แผนการแสดงสไลด์</b><small class="muted">เลือก “แสดงก่อนข้อ” ของแต่ละสไลด์ได้ที่นี่ (เขียนค่า at ลงโค้ดให้)</small></div>
+          <div id="lsPlan"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ls-col">
+      <div class="card sect">
+        <div class="sect-h"><span class="si">🎯</span><div><b>ข้อสอบ Quiz</b><small id="lsQStat">0 ข้อ</small></div></div>
+        <div class="row" style="gap:6px">
+          <button class="btn-sm btn-ok" id="btnLsPick">📚 ดึงจากคลังหลัก</button>
+          <button class="btn-sm" id="btnLsEditQ">✏️ เพิ่ม/แก้ไขข้อ</button>
+          <button class="btn-sm btn-ghost" id="btnLsCsv">⬆ นำเข้า CSV</button>
+          <button class="btn-sm btn-ghost" id="btnLsQp">🤖 Prompt ข้อสอบ</button>
+        </div>
+        <input type="file" id="fileLsCsv" accept=".csv,text/csv" class="hide">
+        <div class="lsq" id="lsQList"></div>
+        <p class="hint">ข้อสอบของบทเรียนเก็บเป็นชุด “📖 ชื่อบทเรียน” ในคลังข้อสอบ — ใช้เล่นเป็นเกมปกติหรือมอบหมายงานได้ด้วย</p>
+      </div>
+
+      <div class="card sect">
+        <div class="sect-h"><span class="si">⚙️</span><div><b>ตั้งค่าห้องของบทเรียนนี้</b><small>บันทึกไว้กับบทเรียน — สร้างห้องครั้งต่อไปใช้ค่านี้ทันที</small></div></div>
+        <div class="cfg-grid" id="lsCfg"></div>
+        <button class="btn-sm btn-ghost" id="btnLsCfgDef" type="button" style="margin-top:4px">↺ ใช้ค่าเริ่มต้นสอน&amp;ติว</button>
+      </div>
+    </div>
+  </div>
+  <div class="ctabar">
+    <div class="cta-sum" id="lsSummary">—</div>
+    <button class="btn-ghost" id="btnLsSave">💾 บันทึกบทเรียน</button>
+    <button class="btn-ok" id="btnLsSaveStart">▶ บันทึก &amp; เริ่มสอน</button>
+  </div>
+</section>
+
+<!-- ========== 📖 HOST : TEACH ========== -->
+<section id="scHostTeach" class="screen">
+  <div class="tch-top">
+    <div class="tch-t"><b id="tchName">—</b><small id="tchSeg">ก่อนเริ่ม Quiz</small></div>
+    <div class="tch-r">
+      <button class="pinchip" id="tchPin" title="แสดง QR เต็มจอ">PIN ------</button>
+      <span class="badge ok">👥 <b id="tchCount">0</b></span>
+      <div class="toggle" id="tgFollow" title="ซิงก์สไลด์ของนักเรียนให้ตรงกับครู"><span class="sw"></span><span>🔗 เลื่อนตามครู</span></div>
+    </div>
+  </div>
+  <div id="tchDeck"></div>
+  <div class="tch-notes hide" id="tchNotes"></div>
+  <div class="row" style="margin-top:12px;gap:8px">
+    <button class="btn-ghost" id="btnTchQr">📱 QR</button>
+    <button class="btn-ghost" id="btnTchPlayers">👥 ผู้เล่น</button>
+    <button class="btn-no" id="btnTchClose">✕ ปิดห้อง</button>
+    <button class="btn-ok grow" id="btnTchGo">🎯 เริ่ม Quiz</button>
+  </div>
+  <p class="muted center" style="margin-top:8px">⌨️ ← → / Space / รีโมทพรีเซนต์ เลื่อนสไลด์ • F = เต็มจอ</p>
+</section>
+
+<!-- ========== 📖 PLAYER : LEARN ========== -->
+<section id="scLearn" class="screen">
+  <div class="scoreline">
+    <span id="lnMe">🙂 ผู้เล่น</span>
+    <span class="badge" id="lnMode">🔗 ตามครู</span>
+  </div>
+  <div class="lnhead"><b id="lnName">—</b><small id="lnSeg"></small></div>
+  <div id="lnDeck"></div>
+  <p class="muted center" id="lnHint" style="margin-top:10px">สไลด์จะเลื่อนตามครูอัตโนมัติ • แตะการ์ด/ปุ่มในสไลด์เพื่อโต้ตอบได้</p>
+</section>
+
 <!-- ========== HOST: LOBBY ========== -->
 <section id="scHostLobby" class="screen">
   <div class="row between" style="margin-bottom:12px">
@@ -1247,6 +1779,7 @@ em.badge{font-style:normal}
     <div class="players" id="hostPlayers"></div>
     <button class="btn-sm btn-ghost hide" id="btnShuffleTeams" style="margin-top:10px">🔀 สุ่มทีมใหม่</button>
   </div>
+  <button class="btn-lg lobby-teach hide" id="btnLobbyTeach" style="margin-top:14px">📖 เริ่มสอน</button>
   <button class="btn-lg btn-ok" id="btnStartGame" style="margin-top:14px">🚀 เริ่มเกม</button>
 </section>
 
@@ -1815,8 +2348,366 @@ em.badge{font-style:normal}
   </div></div>
 </div>
 
+<!-- ===== 📚 ดึงข้อสอบจากคลังหลัก ===== -->
+<div id="mBankPick" class="ovl"><div class="sheet" style="max-width:860px">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">📚 ดึงข้อสอบจากคลังหลัก</h2><button class="btn-sm btn-ghost" id="bpClose">✕ ปิด</button></div>
+  <div class="card">
+    <div class="cfg-grid">
+      <div class="field span2"><label>ชุดข้อสอบ</label><select id="bpSet"></select></div>
+      <div class="field"><label>ชนิดข้อ</label><select id="bpKind"><option value="all">ทุกชนิด</option><option value="mc">4 ตัวเลือก</option><option value="tf">ถูก/ผิด</option><option value="ord">เรียงลำดับ</option></select></div>
+      <div class="field"><label>ค้นหา</label><input id="bpQ" placeholder="🔎 คำในคำถาม"></div>
+    </div>
+    <div class="row between" style="margin:4px 0 8px">
+      <label class="chk" style="margin:0;padding:8px 12px"><input type="checkbox" id="bpAll"><span>เลือกทั้งหมดที่แสดง</span></label>
+      <span class="badge ok">เลือกแล้ว <b id="bpN">0</b> ข้อ</span>
+    </div>
+    <div class="bplist" id="bpList"></div>
+    <button class="btn-lg btn-ok" id="bpAdd" style="margin-top:12px">➕ เพิ่มข้อที่เลือกเข้าบทเรียน</button>
+  </div>
+</div></div>
+
+<!-- ===== 🖼 Master Prompt สไลด์ ===== -->
+<div id="mSlidePrompt" class="ovl"><div class="sheet">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">🖼 Master Prompt สร้างโค้ดสไลด์</h2><button class="btn-sm btn-ghost" id="spClose">✕ ปิด</button></div>
+  <div class="card">
+    <div class="field"><label>เนื้อหา / หัวข้อที่จะสอน</label>
+      <textarea id="spTopic" placeholder="เช่น หลักการประวิสรรชนีย์ ม.1 — ระบุขอบเขต สาระสำคัญ หรือวางเนื้อหาจากหนังสือเรียนได้เลย"></textarea></div>
+    <div class="cfg-grid">
+      <div class="field"><label>ผู้เรียน</label><input id="spAud" placeholder="เช่น นักเรียน ม.1"></div>
+      <div class="field"><label>จำนวนสไลด์</label><select id="spCount"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option></select></div>
+      <div class="field"><label>ธีม</label><select id="spTheme"></select></div>
+      <div class="field"><label>สไตล์การสอน</label><select id="spStyle">
+        <option value="สนุก มีกิจกรรมโต้ตอบ การ์ดพลิก คำถามชวนคิด">🎉 สนุก โต้ตอบเยอะ</option>
+        <option value="กระชับ ตรงประเด็น เน้นหลักการและตัวอย่าง">🎯 กระชับ เน้นหลักการ</option>
+        <option value="ติวเข้มก่อนสอบ เน้นจุดที่มักผิด เทคนิคจำ และตัวอย่างข้อสอบ">🔥 ติวเข้มก่อนสอบ</option>
+      </select></div>
+      <div class="field span2"><label>รูปแบบการแสดงสไลด์</label><select id="spMode">
+        <option value="all">🗂 สไลด์รวม — เปิดก่อนสอบครั้งเดียว</option>
+        <option value="seg">✂️ สไลด์แยก — แบ่งเป็นช่วง แสดงก่อนข้อ/ช่วงข้อของ Quiz</option>
+      </select></div>
+      <div class="field"><label>จำนวนข้อ Quiz (ใช้กับสไลด์แยก/ทำ CSV)</label><select id="spQn"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+      <div class="field"><label>ให้ AI ทำไฟล์ CSV ข้อสอบมาด้วย</label><select id="spCsv"><option value="1" selected>ทำด้วย (ไฟล์ที่ 2)</option><option value="0">ไม่ต้อง — เฉพาะสไลด์</option></select></div>
+    </div>
+    <div class="field"><label>ข้อกำหนดเพิ่มเติม (ไม่บังคับ)</label><input id="spExtra" placeholder="เช่น ใช้ตัวอย่างคำจากชีวิตประจำวัน, มีสไลด์วิดีโอ YouTube 1 สไลด์"></div>
+    <button class="btn-lg btn-ok" id="spGen">⚙️ Generate Master Prompt</button>
+  </div>
+  <div class="card hide" id="spRes">
+    <div class="row between"><h3 style="margin:0">📋 Master Prompt</h3><span class="badge ok" id="spLen">0</span></div>
+    <textarea class="ptxt" id="spOut" readonly style="margin-top:10px"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn-ok grow" id="spCopy">📋 คัดลอก Prompt</button><button class="btn-ghost" id="spDl">⬇ .txt</button></div>
+    <div class="ailinks">
+      <a href="https://claude.ai/new" target="_blank" rel="noopener">🟠 Claude</a>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener">🟢 ChatGPT</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">🔵 Gemini</a>
+    </div>
+    <p class="muted" style="margin-top:12px">ได้โค้ด JSON มาแล้ว → วางในช่อง “โค้ดสไลด์” ของบทเรียน → กด 👁 ดูตัวอย่าง • ได้ CSV → กด “⬆ นำเข้า CSV” ในส่วนข้อสอบ</p>
+  </div>
+</div></div>
+
+<!-- ===== 👁 ดูตัวอย่างสไลด์ ===== -->
+<div id="mPreview" class="ovl"><div class="sheet" style="max-width:1200px">
+  <div class="row between" style="margin-bottom:10px;align-items:center">
+    <h2 style="margin:0">👁 ตัวอย่างสไลด์</h2>
+    <div class="seg" id="pvDev"><button data-w="0" class="on">🖥 PC</button><button data-w="820">📱 iPad</button><button data-w="390">📱 iPhone</button></div>
+    <button class="btn-sm btn-ghost" id="pvClose">✕ ปิด</button>
+  </div>
+  <div class="pvframe" id="pvFrame"><div id="pvDeck"></div></div>
+  <p class="muted center" id="pvInfo" style="margin-top:8px"></p>
+</div></div>
+
+<!-- ===== 📘 คู่มือชนิดสไลด์ ===== -->
+<div id="mGuide" class="ovl"><div class="sheet" style="max-width:900px">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">📘 ชนิดสไลด์ที่ระบบรองรับ</h2><button class="btn-sm btn-ghost" id="gdClose">✕ ปิด</button></div>
+  <div class="card" id="gdBody"></div>
+</div></div>
+
+<!-- ===== 👥 ผู้เล่น (ระหว่างสอน) ===== -->
+<div id="mTchPl" class="ovl"><div class="sheet">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">👥 ผู้เล่นในห้อง <span class="badge ok" id="tplN">0</span></h2><button class="btn-sm btn-ghost" id="tplClose">✕ ปิด</button></div>
+  <div class="card"><div class="players" id="tchPlList"></div></div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 
+<script id="deckJs">
+/* ===== KQ Deck runtime — ใช้ร่วมกันทั้งระบบ KrunonQuizz และไฟล์สไลด์ .html ที่ดาวน์โหลด ===== */
+(function(){
+'use strict';
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+function fmt(s){
+  var h=esc(s);
+  h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark>$1</mark>')
+     .replace(/__(.+?)__/g,'<u>$1</u>').replace(/~~(.+?)~~/g,'<s>$1</s>')
+     .replace(/\^\^(.+?)\^\^/g,'<em class="ac">$1</em>').replace(/`(.+?)`/g,'<code>$1</code>')
+     .replace(/\n/g,'<br>');
+  return h;
+}
+var THEMES={paper:'📜 กระดาษครีม',violet:'💜 ม่วงสดใส',ocean:'🌊 ฟ้าทะเลลึก',mint:'🌿 เขียวมิ้นต์',sunset:'🌅 พระอาทิตย์ตก',night:'🌙 กลางคืน',chalk:'🟩 กระดานดำ'};
+var TYPES=['title','section','bullets','summary','cards','flip','compare','steps','timeline','examples','word','table','quote','image','video','reveal','check','fill','html'];
+var ALIAS={points:'bullets',list:'bullets',process:'steps',qa:'reveal',quiz:'check',mcq:'check',img:'image',youtube:'video',cover:'title',flashcards:'flip',vs:'compare',checklist:'summary'};
+
+/* ---- ช่วงที่สไลด์ไปแสดง: at = 0/ไม่ใส่ → ก่อนเริ่ม Quiz • at = 5 → ก่อนข้อ 5 • at = "5-8" → ก่อนช่วงข้อ 5–8 ---- */
+function parseAt(v){
+  if(v===undefined||v===null||v==='') return {q:0,label:''};
+  var m=String(v).match(/(\d+)(?:\s*[-–]\s*(\d+))?/);
+  if(!m) return {q:0,label:''};
+  var a=+m[1], b=m[2]?+m[2]:0;
+  if(a<=0) return {q:0,label:''};
+  return {q:a,label: b&&b>a ? ('ข้อ '+a+'–'+b) : ('ข้อ '+a)};
+}
+function segments(deck, mode){
+  var out={intro:[],byQ:{},labels:{}};
+  (deck&&deck.slides||[]).forEach(function(s,i){
+    var p = mode==='seg' ? parseAt(s.at) : {q:0,label:''};
+    if(!p.q){ out.intro.push(i); return; }
+    var k=p.q-1; (out.byQ[k]=out.byQ[k]||[]).push(i);
+    if(!out.labels[k] || p.label.length>out.labels[k].length) out.labels[k]=p.label;
+  });
+  return out;
+}
+function subDeck(deck, idx){ return {title:deck.title, theme:deck.theme, slides:idx.map(function(i){return deck.slides[i];})}; }
+
+function parse(code){
+  var t=String(code||'').trim();
+  if(!t) return {ok:false,err:'ยังไม่มีโค้ดสไลด์'};
+  t=t.replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'').trim();
+  if(t.charAt(0)==='<'){
+    var css=(t.match(/<style[\s\S]*?<\/style>/gi)||[]).join('');
+    var secs=[], re=/<section\b([^>]*)>([\s\S]*?)<\/section>/gi, m;
+    while((m=re.exec(t))){ secs.push(m); }
+    var slides=secs.length ? secs.map(function(m){
+      var at=(m[1].match(/data-at\s*=\s*["']?([\d\s\-–]+)/)||[])[1];
+      var tt=(m[1].match(/data-title\s*=\s*["']([^"']*)/)||[])[1];
+      return {type:'html',html:css+m[2],at:at||0,title:tt||''};
+    }) : [{type:'html',html:t}];
+    var ttl=(t.match(/<title>([^<]*)<\/title>/i)||[])[1]||'';
+    return {ok:true,kind:'html',deck:{title:ttl,theme:'',slides:slides}};
+  }
+  var d;
+  try{ d=JSON.parse(t); }
+  catch(e){
+    var i=t.indexOf('{'), j=t.lastIndexOf('}'), a=t.indexOf('['), b=t.lastIndexOf(']');
+    try{ d=JSON.parse(i>=0&&(a<0||i<a) ? t.slice(i,j+1) : t.slice(a,b+1)); }
+    catch(e2){ return {ok:false,err:'JSON ไม่ถูกต้อง — '+e.message}; }
+  }
+  if(Array.isArray(d)) d={slides:d};
+  if(!d || !Array.isArray(d.slides) || !d.slides.length) return {ok:false,err:'ไม่พบ "slides" (ต้องเป็นรายการสไลด์อย่างน้อย 1 สไลด์)'};
+  var bad=[];
+  d.slides=d.slides.filter(function(s){return s&&typeof s==='object';}).map(function(s,k){
+    var ty=String(s.type||'bullets').toLowerCase(); ty=ALIAS[ty]||ty;
+    if(TYPES.indexOf(ty)<0){ bad.push((k+1)+':'+ty); ty='bullets'; }
+    var o={}; for(var x in s) o[x]=s[x]; o.type=ty; return o;
+  });
+  return {ok:true,kind:'json',warn:bad.length?('ไม่รู้จักชนิดสไลด์ '+bad.join(', ')+' — แสดงเป็น bullets แทน'):'',
+    deck:{title:d.title||'',theme:THEMES[d.theme]?d.theme:'',slides:d.slides}};
+}
+
+function listOf(s){
+  switch(s.type){
+    case 'bullets': case 'summary': case 'examples': return s.items||[];
+    case 'cards': return s.cards||[];
+    case 'steps': return s.steps||[];
+    case 'timeline': return s.events||[];
+    case 'table': return s.rows||[];
+    case 'compare': return [1,1];
+    case 'word': return s.parts||[];
+    default: return null;
+  }
+}
+function steps(s){
+  if(!s) return 0;
+  if(s.type==='reveal'||s.type==='check') return 1;
+  if(s.type==='fill') return (String(s.text||'').match(/\[\[/g)||[]).length;
+  var L=listOf(s); return (s.reveal && L) ? L.length : 0;
+}
+function ytId(u){ u=String(u||''); var m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m?m[1]:(/^[\w-]{11}$/.test(u)?u:''); }
+var rvA=function(s,k){ return s.reveal ? ' rv" data-rv="'+k : ''; };
+var str=function(x){ return typeof x==='string'||typeof x==='number' ? {text:String(x)} : (x||{}); };
+
+function head(s){
+  return (s.title?'<h2 class="sh">'+(s.emoji?'<span class="emo">'+esc(s.emoji)+'</span>':'')+'<span>'+fmt(s.title)+'</span></h2>':'')
+       + (s.text&&['title','section','quote','reveal','check','fill','word'].indexOf(s.type)<0?'<p class="lead">'+fmt(s.text)+'</p>':'');
+}
+function body(s){
+  var h='', L;
+  switch(s.type){
+  case 'title': case 'section':
+    return '<i class="dc d1"></i><i class="dc d2"></i>'+
+      (s.type==='section'&&s.num!=null?'<div class="secn">'+esc(s.num)+'</div>':'')+
+      (s.emoji?'<div class="bigemo">'+esc(s.emoji)+'</div>':'')+
+      '<h1>'+fmt(s.title||'')+'</h1>'+(s.subtitle?'<p class="sub">'+fmt(s.subtitle)+'</p>':'')+
+      (s.text?'<p class="sub" style="font-size:1em">'+fmt(s.text)+'</p>':'')+(s.tag?'<span class="tagp">'+fmt(s.tag)+'</span>':'');
+  case 'bullets': case 'summary':
+    L=s.items||[];
+    return head(s)+'<ul class="pts'+(L.length>5?' many':'')+'">'+L.map(function(x,k){ x=str(x);
+      var ic = x.icon ? '<span class="ic e">'+esc(x.icon)+'</span>' : '<span class="ic">'+(s.type==='summary'?'✔':(s.numbered===false?'•':(k+1)))+'</span>';
+      return '<li class="'+rvA(s,k)+'">'+ic+'<div>'+fmt(x.text||x.title||'')+(x.sub?'<small>'+fmt(x.sub)+'</small>':'')+'</div></li>'; }).join('')+'</ul>';
+  case 'cards':
+    return head(s)+'<div class="cds">'+(s.cards||[]).map(function(c,k){ c=str(c);
+      return '<div class="cd'+rvA(s,k)+'">'+(c.img?'<img src="'+esc(c.img)+'" alt="" loading="lazy">':'')+(c.icon?'<div class="ci">'+esc(c.icon)+'</div>':'')+
+        (c.title?'<h3>'+fmt(c.title)+'</h3>':'')+(c.text?'<p>'+fmt(c.text)+'</p>':'')+'</div>'; }).join('')+'</div>';
+  case 'flip':
+    return head(s)+'<div class="fls">'+(s.cards||[]).map(function(c){ c=str(c);
+      return '<div class="fl" role="button" tabindex="0"><div class="fl-in"><div class="fl-f">'+(c.icon?esc(c.icon)+' ':'')+fmt(c.front||c.text||'')+'</div><div class="fl-b">'+fmt(c.back||'')+'</div></div></div>'; }).join('')+
+      '</div><p class="hint">👆 แตะการ์ดเพื่อพลิกดูคำตอบ</p>';
+  case 'compare':
+    var col=function(o,cls,k){ o=o||{}; return '<div class="cc '+cls+rvA(s,k)+'"><h3>'+(o.icon?esc(o.icon)+' ':'')+fmt(o.title||'')+'</h3>'+
+      (o.text?'<p style="margin:0 0 .3em">'+fmt(o.text)+'</p>':'')+((o.items&&o.items.length)?'<ul>'+o.items.map(function(x){return '<li>'+fmt(x)+'</li>';}).join('')+'</ul>':'')+'</div>'; };
+    return head(s)+'<div class="cmp">'+col(s.left,'a',0)+'<div class="vs">'+esc(s.vs||'VS')+'</div>'+col(s.right,'b',1)+'</div>';
+  case 'steps':
+    return head(s)+'<div class="flow">'+(s.steps||[]).map(function(x,k){ x=str(x);
+      return '<div class="st'+rvA(s,k)+'"><span class="n">'+(x.icon?esc(x.icon):(k+1))+'</span><h3>'+fmt(x.title||x.text||'')+'</h3>'+(x.title&&x.text?'<p>'+fmt(x.text)+'</p>':'')+'</div>'; }).join('')+'</div>';
+  case 'timeline':
+    return head(s)+'<div class="tl">'+(s.events||[]).map(function(x,k){ x=str(x);
+      return '<div class="ev'+rvA(s,k)+'">'+(x.time?'<span class="tm">'+fmt(x.time)+'</span>':'')+'<b>'+fmt(x.title||x.text||'')+'</b>'+(x.title&&x.text?'<small>'+fmt(x.text)+'</small>':'')+'</div>'; }).join('')+'</div>';
+  case 'examples':
+    return head(s)+'<div class="exs">'+(s.items||[]).map(function(x,k){ x=str(x); var w=x.word||x.text||'';
+      var st = x.ok===true?' ok':(x.ok===false?' no':'');
+      return '<div class="exm'+st+rvA(s,k)+'">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'')+(st?'<span class="mk">'+(x.ok?'✅':'❌')+'</span>':'')+
+        '<b>'+fmt(w)+'</b>'+(x.note?'<small>'+fmt(x.note)+'</small>':'')+'</div>'; }).join('')+'</div>';
+  case 'word':
+    L=s.parts||[];
+    return head(s)+'<div class="whole">'+fmt(s.word||'')+'</div>'+(L.length?'<div class="wd">'+L.map(function(p,k){ p=str(p);
+      return (k?'<span class="pl'+rvA(s,k)+'">+</span>':'')+'<span class="pt'+rvA(s,k)+'">'+fmt(p.text||'')+(p.sub?'<small>'+fmt(p.sub)+'</small>':'')+'</span>'; }).join('')+'</div>':'')+
+      (s.text?'<p class="lead" style="text-align:center;margin-top:.8em">'+fmt(s.text)+'</p>':'');
+  case 'table':
+    return head(s)+'<div class="ktw"><table class="kt">'+((s.head&&s.head.length)?'<thead><tr>'+s.head.map(function(c){return '<th>'+fmt(c)+'</th>';}).join('')+'</tr></thead>':'')+
+      '<tbody>'+(s.rows||[]).map(function(r,k){ return '<tr class="'+rvA(s,k)+'">'+(Array.isArray(r)?r:[r]).map(function(c){return '<td>'+fmt(c)+'</td>';}).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+  case 'quote':
+    return (s.emoji?'<div class="bigemo" style="font-size:2.4em">'+esc(s.emoji)+'</div>':'')+'<div class="qt">'+fmt(s.text||s.title||'')+'</div>'+(s.by?'<div class="by">— '+fmt(s.by)+'</div>':'');
+  case 'image':
+    var only=!(s.items&&s.items.length)&&!s.body;
+    return head(s)+'<div class="imw'+(only?' only':'')+'"><figure><img src="'+esc(s.src||'')+'" alt="'+esc(s.alt||s.caption||'')+'" loading="lazy">'+(s.caption?'<figcaption>'+fmt(s.caption)+'</figcaption>':'')+'</figure>'+
+      (only?'':'<div>'+(s.body?'<p>'+fmt(s.body)+'</p>':'')+((s.items&&s.items.length)?'<ul class="pts">'+s.items.map(function(x,k){return '<li><span class="ic">'+(k+1)+'</span><div>'+fmt(str(x).text)+'</div></li>';}).join('')+'</ul>':'')+'</div>')+'</div>';
+  case 'video':
+    var id=ytId(s.youtube||s.src);
+    return head(s)+'<div class="vd">'+(id?'<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+      :'<video src="'+esc(s.src||'')+'" controls playsinline></video>')+'</div>'+(s.caption?'<p class="hint">'+fmt(s.caption)+'</p>':'');
+  case 'reveal':
+    return head(s)+'<p class="qa-q">'+fmt(s.question||s.text||'')+'</p><div class="ansbox" data-rv="0" data-tap="1"><div class="ph">'+fmt(s.hint||'👆 แตะเพื่อดูคำตอบ')+'</div><div class="av">'+fmt(s.answer||'')+'</div>'+(s.explain?'<div class="ax">'+fmt(s.explain)+'</div>':'')+'</div>';
+  case 'check':
+    var ans=+s.answer||0;
+    return head(s)+'<div class="ck" data-rv="0" data-ans="'+ans+'"><p class="qa-q">'+fmt(s.question||s.text||'')+'</p><div class="chs">'+(s.choices||[]).map(function(c,k){
+      return '<button type="button" class="ch'+(k===ans?' right':'')+'" data-k="'+k+'"><span class="k">'+'กขคงจฉ'.charAt(k)+'</span><span>'+fmt(c)+'</span></button>'; }).join('')+
+      '</div>'+(s.explain?'<div class="xp">💡 '+fmt(s.explain)+'</div>':'')+'</div>';
+  case 'fill':
+    var n=0;
+    return head(s)+'<div class="fill">'+fmt(s.text||'').replace(/\[\[(.+?)\]\]/g,function(_,w){ return '<span class="blank" data-rv="'+(n++)+'" data-tap="1">'+w+'</span>'; })+'</div>'+
+      (s.explain?'<p class="hint">'+fmt(s.explain)+'</p>':'<p class="hint">👆 แตะช่องว่างเพื่อเฉลยทีละคำ</p>');
+  case 'html':
+    return '<iframe class="hf" sandbox="allow-scripts allow-popups allow-forms" referrerpolicy="no-referrer"></iframe>';
+  }
+  return head(s);
+}
+var BASE_HTML='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=Mitr:wght@400;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0;font-family:"Noto Sans Thai","Mitr",sans-serif}</style>';
+
+function render(stage, deck, i, step, o){
+  o=o||{};
+  var s=deck.slides[i]; if(!s){ stage.innerHTML=''; return; }
+  var th=THEMES[s.theme]?s.theme:(deck.theme||'paper');
+  stage.innerHTML='<div class="kqs th-'+th+' t-'+s.type+(o.anim?' enter'+(o.anim<0?' back':''):'')+'">'+
+    '<div class="kqs-in"><div class="kb">'+body(s)+'</div></div>'+
+    (o.pageNo===false?'':'<div class="pg">'+(i+1)+' / '+deck.slides.length+'</div>')+
+    (deck.title&&o.showTitle!==false&&s.type!=='html'?'<div class="dtl">'+esc(deck.title)+'</div>':'')+'</div>';
+  if(s.type==='html'){ var f=stage.querySelector('.hf'); f.srcdoc=BASE_HTML+String(s.html||''); }
+  stage.querySelectorAll('.fl').forEach(function(el){ el.onclick=function(){ el.classList.toggle('on'); }; });
+  stage.querySelectorAll('[data-tap]').forEach(function(el){ el.addEventListener('click',function(){ el._tapped=true; el.classList.add('on'); }); });
+  stage.querySelectorAll('.ck').forEach(function(ck){
+    ck.querySelectorAll('.ch').forEach(function(b){ b.onclick=function(){
+      if(ck.classList.contains('done')) return;
+      b.classList.add('pick'); ck.classList.add('done');
+    }; });
+  });
+  applyStep(stage, step);
+}
+function applyStep(stage, step){
+  stage.querySelectorAll('[data-rv]').forEach(function(el){ if(+el.dataset.rv < step) el.classList.add('on'); else if(!el.dataset.tap || !el._tapped) el.classList.remove('on'); });
+}
+
+function toggleFs(el){
+  var d=document;
+  if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); return; }
+  if(el.classList.contains('fs')){ el.classList.remove('fs'); document.documentElement.style.overflow=''; return; }
+  var req=el.requestFullscreen||el.webkitRequestFullscreen, fb=function(){ el.classList.add('fs'); document.documentElement.style.overflow='hidden'; };
+  if(!req) return fb();
+  try{ var p=req.call(el); if(p&&p.catch) p.catch(fb); }catch(e){ fb(); }
+}
+
+/* ---- viewer : แสดงผล + ปุ่มเลื่อน + คีย์บอร์ด + ปัดหน้าจอ ---- */
+function viewer(root, deck, o){
+  o=o||{}; var ctl=o.controls!==false;
+  root.classList.add('kqv'); root.classList.toggle('nonav',!ctl);
+  root.innerHTML='<div class="kqd"><div class="kqd-stage"></div><div class="kqd-badge"></div>'+
+    '<button type="button" class="kqd-fsb" title="เต็มจอ">⛶</button>'+
+    '<div class="kqd-fnav"><button type="button" data-a="prev">◀</button><button type="button" data-a="next">▶</button></div></div>'+
+    '<div class="kqv-bar"><button type="button" data-a="prev" title="ย้อนกลับ">◀</button>'+
+    '<div class="kqv-info"><span class="kqv-n"></span><div class="kqv-prog"><i></i></div></div>'+
+    '<button type="button" data-a="next" title="ถัดไป">ถัดไป ▶</button></div>';
+  var kqd=root.querySelector('.kqd'), stage=root.querySelector('.kqd-stage');
+  var st={i:-1,step:0}, nav=ctl;
+  function info(){
+    var n=deck.slides.length, s=deck.slides[st.i], ms=steps(s);
+    var t=root.querySelector('.kqv-n'); if(t) t.textContent='สไลด์ '+(st.i+1)+' / '+n+(ms?'  •  ขั้น '+st.step+'/'+ms:'');
+    var p=root.querySelector('.kqv-prog i'); if(p) p.style.width=(n?((st.i+(ms?st.step/(ms+1):1))/n*100):0)+'%';
+    var last=st.i>=n-1&&st.step>=ms;
+    root.querySelectorAll('[data-a=prev]').forEach(function(b){ b.disabled=!nav||(st.i<=0&&st.step<=0); });
+    root.querySelectorAll('[data-a=next]').forEach(function(b){ b.disabled=!nav||(last&&!o.onEnd); if(b.parentNode.className==='kqv-bar') b.textContent=last&&o.endLabel?o.endLabel:'ถัดไป ▶'; });
+  }
+  function go(i,step,silent){
+    var n=deck.slides.length; if(!n) return;
+    i=Math.max(0,Math.min(n-1,i|0)); step=Math.max(0,Math.min(steps(deck.slides[i]),step|0));
+    if(i!==st.i){ var dir=st.i<0?0:(i>st.i?1:-1); st.i=i; st.step=step; render(stage,deck,i,step,{anim:dir||1,showTitle:o.showTitle}); }
+    else if(step!==st.step){ st.step=step; applyStep(stage,step); }
+    info(); if(!silent && o.onChange) o.onChange(st.i,st.step,deck.slides[st.i]);
+  }
+  function next(){ var ms=steps(deck.slides[st.i]); if(st.step<ms) go(st.i,st.step+1); else if(st.i<deck.slides.length-1) go(st.i+1,0); else if(o.onEnd) o.onEnd(); }
+  function prev(){ if(st.step>0) go(st.i,st.step-1); else if(st.i>0){ var j=st.i-1; go(j,steps(deck.slides[j])); } }
+  root.querySelectorAll('[data-a]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); if(!nav) return; b.dataset.a==='next'?next():prev(); }; });
+  root.querySelector('.kqd-fsb').onclick=function(e){ e.stopPropagation(); toggleFs(kqd); };
+  var kh=function(e){
+    if(!nav || !root.isConnected || root.offsetParent===null && !kqd.classList.contains('fs') && !document.fullscreenElement) return;
+    var tg=e.target&&e.target.tagName; if(/INPUT|TEXTAREA|SELECT/.test(tg)) return;
+    var ov=document.querySelector('.ovl.on'); if(ov && !ov.contains(root)) return;
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){ e.preventDefault(); prev(); }
+    else if(e.key==='f'||e.key==='F'){ toggleFs(kqd); }
+    else if(e.key==='Escape' && kqd.classList.contains('fs')){ toggleFs(kqd); }
+  };
+  if(o.keys) document.addEventListener('keydown',kh);
+  var sx=0,sy=0;
+  kqd.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  kqd.addEventListener('touchend',function(e){ if(!nav) return; var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){ dx<0?next():prev(); } },{passive:true});
+  go(o.start||0,o.step||0,true);
+  return {
+    go:go, next:next, prev:prev, el:kqd,
+    state:function(){ return {i:st.i,step:st.step}; },
+    setNav:function(v){ nav=!!v; root.classList.toggle('nonav',!v); info(); },
+    setBadge:function(t){ root.querySelector('.kqd-badge').textContent=t||''; },
+    setDeck:function(d,i,step){ deck=d; st.i=-1; go(i||0,step||0,true); },
+    fs:function(){ toggleFs(kqd); },
+    destroy:function(){ document.removeEventListener('keydown',kh); root.innerHTML=''; }
+  };
+}
+
+function exportHtml(deck, title){
+  var css=(document.getElementById('deckCss')||{}).textContent||'';
+  var js=(document.getElementById('deckJs')||{}).textContent||'';
+  var data=JSON.stringify(deck).replace(/</g,'\\u003c');
+  var t=esc(title||deck.title||'สไลด์');
+  return '<!DOCTYPE html>\n<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+
+    '<title>'+t+'</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;900&family=Mitr:wght@400;500;600;700&display=swap" rel="stylesheet">'+
+    '<style>'+css+'\nhtml,body{margin:0;min-height:100%;background:linear-gradient(160deg,#1a0b3d,#3b1f7a);color:#fff;font-family:"Noto Sans Thai","Mitr",sans-serif}'+
+    '.ex{max-width:1240px;margin:0 auto;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}.ex h1{font:600 clamp(17px,2.6vw,22px)/1.4 "Mitr",sans-serif;margin:2px 4px 12px}'+
+    '.ex p{opacity:.6;font-size:13px;text-align:center;margin:14px 0 0}</style></head><body><div class="ex"><h1>📖 '+t+'</h1><div id="v"></div>'+
+    '<p>เลื่อนสไลด์: ปุ่ม ◀ ▶ • แป้น ← → / Space • ปัดหน้าจอ • กด F หรือ ⛶ เพื่อเต็มจอ</p></div>'+
+    '<script>'+js+'<\/script><script>KQD.viewer(document.getElementById("v"),'+data+',{keys:true});<\/script></body></html>';
+}
+
+window.KQD={parse:parse,render:render,applyStep:applyStep,steps:steps,viewer:viewer,segments:segments,subDeck:subDeck,parseAt:parseAt,
+  exportHtml:exportHtml,toggleFs:toggleFs,THEMES:THEMES,TYPES:TYPES,fmt:fmt};
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2191,6 +3082,7 @@ const ordSeq  = code => String(code??'').slice(1).split('').filter(x=>x!=='').ma
 
 function renderSets(){
   $('#setCount').textContent = SETS.length;
+  const ab=$('#admSetBadge'); if(ab) ab.textContent='📚 '+SETS.length+' ชุด';
   $('#setEmpty').style.display = SETS.length ? 'none' : 'block';
   $('#setList').innerHTML = SETS.map(s=>`
     <div class="setcard">
@@ -2240,8 +3132,8 @@ function updateSetInfo(){
     ? `ชุดนี้มี ${s.items.length} ข้อ — 4 ตัวเลือก ${countKind(s.items,'mc')} ข้อ, ถูก/ผิด ${countKind(s.items,'tf')} ข้อ, เรียงลำดับ ${countKind(s.items,'ord')} ข้อ`
     : 'ยังไม่มีชุดข้อสอบ — สร้างหรือนำเข้า CSV ที่แท็บคลังข้อสอบก่อน';
 }
-$('#cfgSet').onchange = updateSetInfo;
-$('#cfgKind').onchange = updateSetInfo;
+$('#cfgSet').addEventListener('change', updateSetInfo);
+$('#cfgKind').addEventListener('change', updateSetInfo);
 
 async function saveSet(id, name, desc, items){
   const payload = { name, desc:desc||'', items, count:items.length, updatedAt:Date.now() };
@@ -2479,7 +3371,10 @@ function openEditor(id){
   $('#edName').value=ED.name; $('#edDesc').value=ED.desc; $('#edSearch').value='';
   clearEdForm(); renderEd(); show('scEditor');
 }
-$('#btnEdBack').onclick = ()=>{ show('scHostMenu'); };
+$('#btnEdBack').onclick = ()=>{
+  if(ED.back==='lesson'){ LS.items=ED.items.map(q=>({...q})); if(ED.id) LS.setId=ED.id; renderLsQ(); renderPlan(); show('scLesson'); return; }
+  show('scHostMenu');
+};
 $('#edName').oninput = ()=>ED.name=$('#edName').value;
 $('#edDesc').oninput = ()=>ED.desc=$('#edDesc').value;
 $('#edSearch').oninput = renderEd;
@@ -2679,6 +3574,7 @@ $('#btnGoJoin').onclick = async ()=>{
     const s=await getDoc(doc(db,'rooms',pin));
     if(!s.exists()){ btn.disabled=false; return toast('ไม่พบห้องนี้ กรุณาตรวจสอบ PIN'); }
     if(s.data().status==='ended'){ btn.disabled=false; return toast('ห้องนี้จบเกมไปแล้ว'); }
+    if(s.data().status==='teachEnd'){ btn.disabled=false; return toast('ห้องนี้จบการสอนไปแล้ว'); }
     let kicked=false; try{ kicked=localStorage.getItem('kq_kick_'+pin)==='1'; }catch(e){}
     if(kicked || (s.data().banned||[]).includes(UID)){ btn.disabled=false; return toast('คุณถูกเชิญออกจากห้องนี้แล้ว ไม่สามารถเข้าซ้ำได้'); }
     P.pin=pin; P.roomStatus=s.data().status||'lobby';
@@ -2696,7 +3592,7 @@ $('#btnGoJoin').onclick = async ()=>{
       }catch(e){}
     }
     $('#joinPinTxt').textContent=pin;
-    $('#joinHint').style.display = P.roomStatus==='lobby' ? 'none' : 'block';
+    $('#joinHint').style.display = ['lobby','teach'].includes(P.roomStatus) ? 'none' : 'block';
     show('scJoin');
   }catch(e){ toast('เชื่อมต่อไม่สำเร็จ: '+e.message); }
   btn.disabled=false;
@@ -2711,7 +3607,7 @@ $('#btnJoin').onclick = async ()=>{
     P.name=name;
     let reused=false;
     // เกมเริ่มไปแล้ว: ถ้ามีชื่อนี้อยู่ในห้อง ให้กลับเข้าไปใช้ข้อมูลเดิม (กันคนหลุดแล้วเข้าใหม่ไม่ได้)
-    if(P.roomStatus!=='lobby'){
+    if(!['lobby','teach'].includes(P.roomStatus)){
       try{
         const ex=await getDocs(query(collection(db,'rooms',P.pin,'players'), where('name','==',name)));
         if(!ex.empty){
@@ -2777,12 +3673,16 @@ function listenRoom(){
     const rt = (P.roster.find(x=>x.id===P.id)||{}).t || (r.tmap||{})[P.id] || null;
     if(rt!==P.team || !P.teamShown){ P.team=rt; P.teamShown=true; renderMyTeam(); }
     P.teamBoard = r.teamBoard || null;
-    if(r.status==='lobby'){
+    if(r.status==='teach'){ renderLearn(r); }
+    else if(r.status==='teachEnd'){ learnEnd(); }
+    else if(r.status==='lobby'){
+      if(r.mode==='teach') $('#scWait .sub').textContent='คุณอยู่ในห้องแล้ว! รอครูเริ่มสอน… 📖';
       $('#waitCount').textContent = Math.max(r.playerCount||0, 1);
       if(P.lobbyL && P.lobbyL.length) playList(bgmEl(), P.lobbyL, P.mShuf);
       show('scWait');
     }
     else if(r.status==='question'){
+      if(PL.v){ PL.v.destroy(); PL.v=null; PL.seg=null; }
       if(r.qIndex!==P.qIndex) renderQuestion(r);
       else if(!$('#scPlay').classList.contains('on')) show('scPlay');
     }
@@ -3395,9 +4295,10 @@ $('#tgAuto').onclick=()=>{
 
 async function enterAdmin(){
   await loadSettings();
-  await Promise.all([loadSets(), loadTasks(), loadAlerts()]);
-  renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderTasks();
+  await Promise.all([loadSets(), loadTasks(), loadAlerts(), loadLessons(), loadTpl()]);
+  renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderTasks(); renderLessons(); renderTpl();
   show('scHostMenu');
+  applyDefaults(true);
   if(ALERTS.length) toast(`🚨 มีนักเรียนถูกยุติการสอบ ${ALERTS.length} รายการ — ดูที่แท็บ “มอบหมายงาน”`);
 }
 /* เครื่องนี้ยืนยันเป็นครูแล้วหรือยัง (มีเอกสาร admins/{uid}) */
@@ -3436,6 +4337,8 @@ $$('.tabs button[data-tab]').forEach(b=> b.onclick=()=>{
   $$('.tabs button[data-tab]').forEach(x=>x.classList.remove('on')); b.classList.add('on');
   if(b.dataset.tab==='tabSafe') refreshSafeTab();
   if(b.dataset.tab==='tabTask') loadAlerts();
+  if(b.dataset.tab==='tabTeach') renderLessons();
+  if(b.dataset.tab==='tabNew'){ renderTpl(); updateCfgSummary(); }
   $$('.tabpane').forEach(p=>p.classList.add('hide'));
   $('#'+b.dataset.tab).classList.remove('hide');
 });
@@ -3476,51 +4379,58 @@ async function genPin(){
   }
   return String(Date.now()).slice(-6);
 }
+function readGameCfg(prefix){ return cfgFromVals(readVals(prefix, GAME_KEYS)); }
 $('#btnCreateRoom').onclick = async ()=>{
   const set = SETS.find(s=>s.id===$('#cfgSet').value);
   if(!set) return toast('ยังไม่ได้เลือกชุดข้อสอบ');
   const btn=$('#btnCreateRoom'); btn.disabled=true; btn.textContent='กำลังสร้างห้อง…';
-  try{
-    const kind=$('#cfgKind').value, count=+$('#cfgCount').value, tl=+$('#cfgTime').value;
-    const sh=$('#cfgShuffle').value, pe=+$('#cfgPrank').value, au=+$('#cfgAuto').value;
-    const quiz = buildQuestions(set.items, { kind, count,
-      shuffleQ: sh==='both'||sh==='q', shuffleC: sh==='both'||sh==='c' });
-    if(!quiz.length) throw new Error('ไม่มีข้อสอบตามเงื่อนไขที่เลือก');
-    // การ์ดโชคชะตา: สุ่มข้อพิเศษ (ไม่ใช่ข้อแรก ไม่ติดกัน) — เก็บใน private จึงไม่มีใครรู้ล่วงหน้า
-    const bRate=+$('#cfgBonus').value;
-    if(bRate>0 && quiz.length>=3){
-      const want=Math.max(1, Math.round(quiz.length*bRate));
-      const idx=shuffle([...quiz.keys()].slice(1));
-      const picked=[];
-      for(const i of idx){ if(picked.length>=want) break; if(!picked.some(j=>Math.abs(j-i)<2)) picked.push(i); }
-      picked.forEach(i=>{ quiz[i].bonus = BONUSES[rnd(BONUSES.length)].id; });
-    }
-    H.awardsOn = $('#cfgAwards').value==='1';
-    H.swapN = +$('#cfgSwap').value || 0;
-    H.teamN = +$('#cfgTeams').value || 0;
-    H.teamOf = new Map();
-    H.autoPlay = au>0; H.autoDelay = au>0?au:6;
-    SND.vol=(SYS.vol||30)/100; SND.sfxOn=!!(+SYS.sfx);
-    H.itemHist=null; H.quiz=quiz; H.prankEvery=pe; H.prankOn=pe!==0; H.timeLimit=tl; H.qIndex=-1;
-    H.prevRank=new Map(); H.prevScore=new Map(); H.setName=set.name; H.bonusShown=-1; H.startTs=null;
-    H.pin = await genPin();
-    await setDoc(roomRef(), { status:'lobby', qTotal:quiz.length, qIndex:-1, timeLimit:tl,
-      prankOn:pe!==0, prankEvery:pe, awardsOn:H.awardsOn, swapN:H.swapN, banned:[],
-      teamN:H.teamN, teams:TEAMS.slice(0,H.teamN), tmap:{},
-      playerCount:0, roster:[], setName:set.name, createdAt:Date.now(),
-      brand:{ name:BRAND.name, sub:BRAND.sub, logo:BRAND.logo, favicon:BRAND.favicon, credit:BRAND.credit },
-      snd:{ bgm:bgmListOf(SYS)[0]||'', endm:SYS.endm||'', lobby:lobbyListOf(SYS)[0]||'', bgmL:bgmListOf(SYS), lobbyL:lobbyListOf(SYS), shuf:SYS.shuf?1:0, wheel:(SYS.wheel===undefined?DEF_WHEEL:SYS.wheel)||'',
-            vol:SYS.vol||30, sfx:+SYS.sfx } });
-    await setDoc(doc(db,'rooms',H.pin,'private','quiz'), { items:H.quiz, timeLimit:tl, prankEvery:pe });
-    ac(); initAudioUI(); $('#fixCtl').style.display='flex'; syncAutoUI();
-    const custom = quiz.filter(x=>+x.time>0).length;
-    $('#lobbySetInfo').textContent = `ชุด “${set.name}” • ${quiz.length} ข้อ • ข้อละ ${tl} วินาที`
-      + (custom?` (มี ${custom} ข้อที่ตั้งเวลาเฉพาะไว้)`:'')
-      + (H.teamN?` • โหมดทีม ${H.teamN} ทีม (ระบบจัดทีมให้อัตโนมัติ)`:'');
-    openLobby();
-  }catch(e){ console.error(e); toast('สร้างห้องไม่สำเร็จ: '+e.message); }
-  btn.disabled=false; btn.textContent='สร้างห้อง + แสดง QR Code';
+  try{ await createRoom(set.items, set.name, readGameCfg('cfg')); }
+  catch(e){ console.error(e); toast('สร้างห้องไม่สำเร็จ: '+e.message); }
+  btn.disabled=false; btn.textContent='🚀 สร้างห้อง + แสดง QR Code';
 };
+/* สร้างห้อง (ใช้ร่วม: ห้องเกม / ห้องที่บันทึก / สอน&ติว) */
+async function createRoom(items, setName, c, extra){
+  extra = extra || {};
+  const teach = extra.mode==='teach';
+  if(!teach){ T.deck=null; T.segs=null; T.lesson=null; }
+  const quiz = buildQuestions(items, { kind:c.kind, count:c.count,
+    shuffleQ: c.sh==='both'||c.sh==='q', shuffleC: c.sh==='both'||c.sh==='c' });
+  if(!quiz.length && !teach) throw new Error('ไม่มีข้อสอบตามเงื่อนไขที่เลือก');
+  // การ์ดโชคชะตา: สุ่มข้อพิเศษ (ไม่ใช่ข้อแรก ไม่ติดกัน) — เก็บใน private จึงไม่มีใครรู้ล่วงหน้า
+  const bRate=c.bRate, tl=c.tl, pe=c.pe, au=c.au;
+  if(bRate>0 && quiz.length>=3){
+    const want=Math.max(1, Math.round(quiz.length*bRate));
+    const idx=shuffle([...quiz.keys()].slice(1));
+    const picked=[];
+    for(const i of idx){ if(picked.length>=want) break; if(!picked.some(j=>Math.abs(j-i)<2)) picked.push(i); }
+    picked.forEach(i=>{ quiz[i].bonus = BONUSES[rnd(BONUSES.length)].id; });
+  }
+  H.mode = teach ? 'teach' : '';
+  H.awardsOn = !!c.awards;
+  H.swapN = c.swap || 0;
+  H.teamN = c.teams || 0;
+  H.teamOf = new Map();
+  H.autoPlay = au>0; H.autoDelay = au>0?au:6;
+  SND.vol=(SYS.vol||30)/100; SND.sfxOn=!!(+SYS.sfx);
+  H.itemHist=null; H.quiz=quiz; H.prankEvery=pe; H.prankOn=pe!==0; H.timeLimit=tl; H.qIndex=-1;
+  H.prevRank=new Map(); H.prevScore=new Map(); H.setName=setName; H.bonusShown=-1; H.startTs=null;
+  H.pin = await genPin();
+  await setDoc(roomRef(), { status:'lobby', qTotal:quiz.length, qIndex:-1, timeLimit:tl,
+    prankOn:pe!==0, prankEvery:pe, awardsOn:H.awardsOn, swapN:H.swapN, banned:[],
+    teamN:H.teamN, teams:TEAMS.slice(0,H.teamN), tmap:{},
+    playerCount:0, roster:[], setName, createdAt:Date.now(),
+    brand:{ name:BRAND.name, sub:BRAND.sub, logo:BRAND.logo, favicon:BRAND.favicon, credit:BRAND.credit },
+    snd:{ bgm:bgmListOf(SYS)[0]||'', endm:SYS.endm||'', lobby:lobbyListOf(SYS)[0]||'', bgmL:bgmListOf(SYS), lobbyL:lobbyListOf(SYS), shuf:SYS.shuf?1:0, wheel:(SYS.wheel===undefined?DEF_WHEEL:SYS.wheel)||'',
+          vol:SYS.vol||30, sfx:+SYS.sfx }, ...extra });
+  await setDoc(doc(db,'rooms',H.pin,'private','quiz'), { items:H.quiz, timeLimit:tl, prankEvery:pe });
+  ac(); initAudioUI(); $('#fixCtl').style.display='flex'; syncAutoUI();
+  const custom = quiz.filter(x=>+x.time>0).length;
+  $('#lobbySetInfo').textContent = (teach ? `📖 บทเรียน “${extra.lessonName}” • ${tSegIdx(-1).length} สไลด์ก่อนเริ่ม • ${modeTxt(extra.slideMode)} • Quiz ` : `ชุด “${setName}” • `)
+    + `${quiz.length} ข้อ • ข้อละ ${tl} วินาที`
+    + (custom?` (มี ${custom} ข้อที่ตั้งเวลาเฉพาะไว้)`:'')
+    + (H.teamN?` • โหมดทีม ${H.teamN} ทีม (ระบบจัดทีมให้อัตโนมัติ)`:'');
+  openLobby();
+}
 
 $('#btnResume').onclick = async ()=>{
   const pin=$('#inResumePin').value.trim();
@@ -3530,6 +4440,14 @@ $('#btnResume').onclick = async ()=>{
   catch(e){ return toast(isDenied(e)?'ไม่มีสิทธิ์ควบคุมห้องนี้ — ลองออกจากระบบแล้วเข้าใหม่':'เปิดห้องไม่สำเร็จ: '+e.message); }
   if(!r.exists()) return toast('ไม่พบห้องนี้');
   H.pin=pin; H.itemHist=null; const d=r.data();
+  H.mode = d.mode==='teach' ? 'teach' : '';
+  if(H.mode==='teach'){
+    const ls=await getDoc(doc(db,'bank',d.lessonId)).catch(()=>null);
+    prepTeach(ls&&ls.exists() ? { id:ls.id, ...ls.data() } : { id:d.lessonId, name:d.lessonName||'', code:'' }, d.slideMode||'all');
+    T.follow = d.follow==='free' ? 'free' : 'sync';
+    const upto = d.status==='teach' ? (d.seg??-1) : (d.qIndex??-1);
+    for(let k=-1;k<=upto;k++) T.segDone.add(k);
+  } else { T.deck=null; T.segs=null; }
   H.quiz = q.exists()? q.data().items : [];
   H.awardsOn = d.awardsOn!==false;
   H.swapN = d.swapN||0;
@@ -3550,6 +4468,7 @@ $('#btnResume').onclick = async ()=>{
   H.players.forEach(p=>{ const v=sv[p.id]; if(v) Object.assign(p, unpackState(v)); if(H.teamOf.has(p.id)) p.team=H.teamOf.get(p.id); });
   $('#lobbySetInfo').textContent = H.setName ? `ชุด “${H.setName}” • ${H.quiz.length} ข้อ` : '';
   if(d.status==='lobby') openLobby();
+  else if(d.status==='teach'){ openLobby(); await openTeach(d.seg??-1, { i:d.slide||0, step:d.step||0 }); toast('เข้าควบคุมห้องสอนเดิมแล้ว'); }
   else { renderHostQuestionUI(H.quiz[H.qIndex]); show('scHostGame'); refreshDash(); toast('เข้าควบคุมห้องเดิมแล้ว'); }
 };
 
@@ -3559,7 +4478,7 @@ function openLobby(){
   $('#siteUrl').textContent = base.replace(/^https?:\/\//,'');
   makeQR($('#qrBox'), joinUrl(H.pin), 200);
   $('#qrBox2').dataset.pin='';
-  H.players.clear(); renderHostPlayers();
+  H.players.clear(); renderHostPlayers(); lobbyTeachUI();
   if(lobbyListOf(SYS).length){ ac(); playList(bgmEl(), lobbyListOf(SYS), SYS.shuf); }
   H.unsubPlayers && H.unsubPlayers();
   H.unsubPlayers = onSnapshot(collection(db,'rooms',H.pin,'players'), snap=>{
@@ -3610,6 +4529,7 @@ function playerChip(p){
 }
 function renderHostPlayers(){
   $('#hostCount').textContent=H.players.size;
+  const tc=$('#tchCount'); if(tc) tc.textContent=H.players.size;
   $('#btnShuffleTeams').classList.toggle('hide', !H.teamN);
   if(H.teamN){
     const all=[...H.players.values()];
@@ -3699,6 +4619,7 @@ async function nextQuestion(){
 async function nextQuestionInner(){
   H.qIndex++;
   if(H.qIndex>=H.quiz.length) return endGame();
+  if(await teachBeforeQ()) return;
   const q=H.quiz[H.qIndex];
   H.revealed=false; H.answers.clear();
   const bd = bonusDef(q.bonus);
@@ -4195,7 +5116,9 @@ $('#qrBox').onclick=()=>openQrFull(H.pin);
 $('#qrBox2').onclick=()=>openQrFull(H.pin);
 $('#qrFull').onclick=()=>$('#qrFull').classList.remove('on');
 window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ $('#qrFull').classList.remove('on'); $('#promptModal').classList.remove('on'); }
+  if(e.key==='Escape'){ $('#qrFull').classList.remove('on'); $('#promptModal').classList.remove('on');
+    ['mBankPick','mSlidePrompt','mGuide','mTchPl'].forEach(id=>$('#'+id).classList.remove('on'));
+    if($('#mPreview').classList.contains('on') && !document.fullscreenElement && !document.querySelector('.kqd.fs')) $('#pvClose').click(); }
   if($('#introModal').classList.contains('on')){
     if(e.key==='ArrowRight') $('#iNext').click();
     if(e.key==='ArrowLeft')  $('#iPrev').click();
@@ -4441,7 +5364,7 @@ $('#btnSaveSys').onclick=async ()=>{
   const lobbyL=readMList('mlLobby'), bgmL=readMList('mlBgm');
   SYS={ bgm:bgmL[0]||'', bgmL, endm:$('#inEndm').value.trim(),
         lobby:lobbyL[0]||'', lobbyL, shuf:+$('#inShuf').value, wheel:$('#inWheel').value.trim(),
-        vol:+$('#inVol').value, sfx:+$('#inSfx').value };
+        vol:+$('#inVol').value, sfx:+$('#inSfx').value, ...(SYS.defs?{defs:SYS.defs}:{}) };
   SND.vol=SYS.vol/100; SND.sfxOn=!!SYS.sfx;
   try{ await setDoc(doc(db,'bank','settings'),{...SYS,updatedAt:Date.now()}); toast('บันทึกการตั้งค่าเรียบร้อย ✅'); }
   catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
@@ -4467,8 +5390,10 @@ const stamp = ()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0');
 async function buildBackup(){
   await loadSets();
   const [b,g]=await Promise.all([getDoc(doc(db,'bank','brand')), getDoc(doc(db,'bank','settings'))]);
+  await Promise.all([loadLessons(), loadTpl()]);
   return { app:'KrunonQuizz', format:2, exportedAt:new Date().toISOString(),
     sets: SETS.map(s=>({ id:s.id, name:s.name, desc:s.desc, items:s.items, updatedAt:s.updatedAt })),
+    lessons: LESSONS, savedRooms: TPL,
     brand: b.exists()? b.data() : null, settings: g.exists()? g.data() : null };
 }
 $('#btnBackup').onclick = async ()=>{
@@ -4497,20 +5422,34 @@ $('#fileRestore').onchange = async ev=>{
     // สำรองสถานะปัจจุบันก่อนเสมอ กันพลาด
     const before=await buildBackup();
     download(`KrunonQuizz-ก่อนกู้คืน-${stamp()}.json`, JSON.stringify(before,null,1), 'application/json');
-    let batch=writeBatch(db), n=0, done=0;
+    let batch=writeBatch(db), n=0, done=0; const idMap={};
     for(const s of sets){
       const payload={ name:String(s.name||'(ไม่มีชื่อ)')+(mode==='copy'?' (กู้คืน)':''), desc:String(s.desc||''),
         items:s.items, count:s.items.length, updatedAt:Date.now() };
       const ref = (mode==='merge' && s.id) ? doc(db,'quizsets',String(s.id)) : doc(collection(db,'quizsets'));
-      batch.set(ref, payload); n++; done++;
+      batch.set(ref, payload); n++; done++; if(s.id) idMap[s.id]=ref.id;
       if(n>=400){ await batch.commit(); batch=writeBatch(db); n=0; }
+    }
+    for(const l of (Array.isArray(data.lessons)?data.lessons:[])){
+      if(!l || !l.name) continue;
+      const { id:lid, ...rest } = l;
+      rest.kind='lesson'; rest.setId = idMap[rest.setId] || rest.setId || null; rest.updatedAt=Date.now();
+      if(mode==='copy') rest.name += ' (กู้คืน)';
+      batch.set(doc(db,'bank', (mode==='merge' && lid) ? String(lid) : newLessonId()), rest); n++;
+      if(n>=400){ await batch.commit(); batch=writeBatch(db); n=0; }
+    }
+    if(Array.isArray(data.savedRooms) && data.savedRooms.length){
+      await loadTpl();
+      const m=new Map(TPL.map(t=>[t.id,t]));
+      data.savedRooms.forEach(t=>{ if(t && t.id) m.set(t.id, { ...t, setId: idMap[t.setId]||t.setId }); });
+      batch.set(doc(db,'bank','savedrooms'), { list:[...m.values()], updatedAt:Date.now() }); n++;
     }
     if(withBrand){
       if(data.brand)    { batch.set(doc(db,'bank','brand'),    {...data.brand,    updatedAt:Date.now()}); n++; }
       if(data.settings) { batch.set(doc(db,'bank','settings'), {...data.settings, updatedAt:Date.now()}); n++; }
     }
     if(n) await batch.commit();
-    await loadSettings(); await loadSets(); renderSets(); fillSetSelect(); renderBrandForm(); renderSys();
+    await loadSettings(); await Promise.all([loadSets(), loadLessons(), loadTpl()]); renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderLessons(); renderTpl();
     $('#rsInfo').textContent=`กู้คืนสำเร็จ ${done} ชุด เมื่อ ${new Date().toLocaleString('th-TH')} (ดาวน์โหลดสำเนาก่อนกู้คืนไว้ให้แล้ว)`;
     toast('กู้คืนเรียบร้อย ✅');
   }catch(e){ toast('กู้คืนไม่สำเร็จ: '+e.message); }
@@ -5553,6 +6492,717 @@ $('#btnTkNextUser').onclick=async()=>{
   try{ await signOut(auth); }catch(e){}
   location.reload();
 };
+
+
+/* =======================================================================
+   🎛 ค่าเริ่มต้นแผงควบคุม • ⭐ ห้องที่บันทึกไว้ • 📖 สอน & ติว
+   - ค่าเริ่มต้น  : bank/settings.defs
+   - ห้องที่บันทึก : bank/savedrooms { list:[...] }
+   - บทเรียน     : bank/ls_xxx { kind:'lesson', name, code(สไลด์), setId(ชุดข้อสอบในคลังรวม), mode, cfg }
+     (bank อ่านได้ทุกคน เขียนได้เฉพาะครู → นักเรียนโหลดสไลด์ได้ 1 read • เฉลยอยู่ใน quizsets ที่ครูเท่านั้นอ่านได้)
+   ======================================================================= */
+const GAME_KEYS = ['Kind','Count','Time','Shuffle','Auto','Prank','Bonus','Swap','Awards','Teams'];
+const TEACH_KEYS = [...GAME_KEYS,'Follow'];
+const TASK_SEL = ['taKind','taCount','taTime','taShowLv'];
+const TASK_CHK = ['taTimerOn','taCheat','taShQ','taShC','taShow'];
+const FOLLOW_HTML = `<div class="field"><label>🔗 การเลื่อนสไลด์ของนักเรียน</label><select id="__ID__">
+  <option value="sync">เลื่อนตามครู (ซิงก์ทุกเครื่อง)</option><option value="free">ให้นักเรียนเลื่อนดูเองได้</option></select></div>`;
+const FACTORY = { start:'tabNew', game:{}, teach:{}, task:{} };
+GAME_KEYS.forEach(k=>FACTORY.game[k]=$('#cfg'+k).value);
+FACTORY.teach = { ...FACTORY.game, Time:'20', Shuffle:'c', Auto:'0', Prank:'0', Bonus:'0', Swap:'0', Follow:'sync' };
+TASK_SEL.forEach(id=>FACTORY.task[id]=$('#'+id).value);
+TASK_CHK.forEach(id=>FACTORY.task[id]=$('#'+id).checked);
+const getDefs = ()=>{ const d=SYS.defs||{};
+  return { start:d.start||FACTORY.start, game:{...FACTORY.game,...(d.game||{})},
+           teach:{...FACTORY.teach,...(d.teach||{})}, task:{...FACTORY.task,...(d.task||{})} }; };
+
+function cloneField(srcId, newId){
+  const s=$('#'+srcId), f=s.closest('.field'), box=document.createElement('div');
+  box.className='field';
+  const lb=f && f.querySelector('label');
+  if(lb){ const l=lb.cloneNode(true); box.appendChild(l); }
+  const c=s.cloneNode(true); c.id=newId; box.appendChild(c);
+  return box;
+}
+function buildCfgForm(box, prefix, keys){
+  box.innerHTML='';
+  keys.forEach(k=>{
+    if(k==='Follow'){ box.insertAdjacentHTML('beforeend', FOLLOW_HTML.replace('__ID__', prefix+'Follow')); return; }
+    box.appendChild(cloneField('cfg'+k, prefix+k));
+  });
+}
+function setVals(prefix, obj, keys){
+  keys.forEach(k=>{ const el=$('#'+prefix+k); if(!el || obj[k]===undefined) return;
+    if(el.type==='checkbox') el.checked=!!obj[k]; else if([...el.options].some(o=>o.value===String(obj[k]))) el.value=String(obj[k]); });
+}
+function readVals(prefix, keys){
+  const o={}; keys.forEach(k=>{ const el=$('#'+prefix+k); if(el) o[k]= el.type==='checkbox' ? el.checked : el.value; }); return o;
+}
+const cfgFromVals = v => ({ kind:v.Kind, count:+v.Count||0, tl:+v.Time||DEF_TIME, sh:v.Shuffle, pe:+v.Prank, au:+v.Auto||0,
+  bRate:+v.Bonus||0, awards:v.Awards!=='0', swap:+v.Swap||0, teams:+v.Teams||0 });
+const optText = (id)=>{ const el=$('#'+id); return el && el.selectedIndex>=0 ? el.options[el.selectedIndex].text : ''; };
+
+/* ---------- ฟอร์มค่าเริ่มต้น (แท็บตั้งค่า) ---------- */
+function buildDefForms(){
+  buildCfgForm($('#defG'), 'dg', GAME_KEYS);
+  buildCfgForm($('#defT'), 'dt', TEACH_KEYS);
+  const A=$('#defA'); A.innerHTML='<div class="cfg-grid" id="defASel"></div>';
+  TASK_SEL.forEach(id=>$('#defASel').appendChild(cloneField(id, 'da_'+id)));
+  TASK_CHK.forEach(id=>{ const lb=$('#'+id).closest('label').cloneNode(true); lb.querySelector('input').id='da_'+id; A.appendChild(lb); });
+  $('#doStart').innerHTML = $$('.adm-nav button[data-tab]').map(b=>`<option value="${b.dataset.tab}">${esc(b.textContent.replace(/ใหม่|\d+/g,'').trim())}</option>`).join('');
+  buildCfgForm($('#lsCfg'), 'tc', TEACH_KEYS);
+  $('#lsCfg').addEventListener('change', updLsSummary);
+}
+function fillDefForms(D){
+  setVals('dg', D.game, GAME_KEYS); setVals('dt', D.teach, TEACH_KEYS);
+  setVals('da_', D.task, [...TASK_SEL, ...TASK_CHK]);
+  $('#doStart').value = D.start;
+}
+function applyDefaults(switchTab){
+  const D=getDefs();
+  setVals('cfg', D.game, GAME_KEYS);
+  setVals('', D.task, [...TASK_SEL, ...TASK_CHK]);
+  ['taTimerOn','taShow'].forEach(id=>$('#'+id).dispatchEvent(new Event('change')));
+  fillDefForms(D);
+  updateCfgSummary();
+  if(switchTab){ const b=$(`.adm-nav button[data-tab="${D.start}"]`); if(b) b.click(); }
+}
+$$('#defSeg button').forEach(b=>b.onclick=()=>{
+  $$('#defSeg button').forEach(x=>x.classList.toggle('on', x===b));
+  $$('.defp').forEach(p=>p.classList.toggle('hide', p.id!=='def'+b.dataset.ds));
+});
+$('#btnSaveDefs').onclick = async ()=>{
+  const defs={ start:$('#doStart').value, game:readVals('dg',GAME_KEYS), teach:readVals('dt',TEACH_KEYS),
+               task:readVals('da_',[...TASK_SEL,...TASK_CHK]) };
+  const btn=$('#btnSaveDefs'); btn.disabled=true;
+  try{ await setDoc(doc(db,'bank','settings'), { defs, updatedAt:Date.now() }, { merge:true });
+       SYS.defs=defs; applyDefaults(false); toast('บันทึกค่าเริ่มต้นแล้ว ✅ ใช้กับทุกเครื่องที่เข้าระบบครู'); }
+  catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
+  btn.disabled=false;
+};
+$('#btnDefFactory').onclick = ()=>{ fillDefForms(FACTORY); toast('คืนค่าโรงงานในฟอร์มแล้ว — กด 💾 บันทึก เพื่อใช้จริง'); };
+
+/* ---------- presets + summary (แท็บสร้างห้องเกม) ---------- */
+const PRESETS = {
+  party:  { Prank:'1', Bonus:'0.35', Swap:'3', Awards:'1' },
+  serious:{ Prank:'0', Bonus:'0', Swap:'0', Awards:'1', Teams:'0', Auto:'0' },
+  auto:   { Auto:'6' }
+};
+$$('#cfgPresets [data-pre]').forEach(b=>b.onclick=()=>{
+  const p = b.dataset.pre==='mine' ? getDefs().game : PRESETS[b.dataset.pre];
+  setVals('cfg', p, GAME_KEYS); updateCfgSummary(); sfx('tap');
+  toast(b.textContent.trim()+' — ตั้งค่าแล้ว');
+});
+function updateCfgSummary(){
+  const s=SETS.find(x=>x.id===$('#cfgSet').value);
+  if(!s){ $('#cfgSummary').innerHTML='ยังไม่ได้เลือกชุดข้อสอบ'; return; }
+  const k=$('#cfgKind').value, c=+$('#cfgCount').value;
+  let n = s.items.filter(q=>q&&q.q&&(k==='all'||q.t===k)).length; if(c>0) n=Math.min(n,c);
+  const pr=$('#cfgPrank').value;
+  $('#cfgSummary').innerHTML = `<b>${esc(s.name)}</b> • <b>${n}</b> ข้อ • ⏱ <b>${$('#cfgTime').value}</b> วิ/ข้อ`
+    + ` • 😈 ${pr==='0'?'ปิด':esc(optText('cfgPrank'))} • 🃏 ${$('#cfgBonus').value==='0'?'ปิด':'เปิด'}`
+    + ` • 🔄 ${$('#cfgSwap').value==='0'?'ปิด':'เปิด'} • 🏳️ ${$('#cfgTeams').value==='0'?'เดี่ยว':$('#cfgTeams').value+' ทีม'}`
+    + ($('#cfgAuto').value!=='0'?' • 🤖 อัตโนมัติ':'');
+}
+['cfgSet',...GAME_KEYS.map(k=>'cfg'+k)].forEach(id=>$('#'+id).addEventListener('change', updateCfgSummary));
+document.addEventListener('click', e=>{
+  const t=e.target.closest && e.target.closest('.ifo');
+  $$('.ifo.on').forEach(x=>{ if(x!==t) x.classList.remove('on'); });
+  if(t){ e.preventDefault(); t.classList.toggle('on'); }
+});
+
+/* ---------- ⭐ ห้องที่บันทึกไว้ ---------- */
+let TPL = [];
+async function loadTpl(){ try{ const s=await getDoc(doc(db,'bank','savedrooms')); TPL = s.exists()? (s.data().list||[]) : []; }catch(e){ TPL=[]; } }
+async function saveTpl(){ await setDoc(doc(db,'bank','savedrooms'), { list:TPL, updatedAt:Date.now() }); }
+function tplTags(v){
+  return [`⏱ ${v.Time} วิ`, v.Count==='0'?'ทุกข้อ':v.Count+' ข้อ', v.Prank==='0'?'ไม่มีแกล้ง':'😈 แกล้ง', v.Bonus==='0'?'':'🃏 การ์ด',
+          v.Teams==='0'?'':'🏳️ '+v.Teams+' ทีม', v.Auto==='0'?'':'🤖 อัตโนมัติ'].filter(Boolean).map(t=>`<span class="ttag">${t}</span>`).join('');
+}
+function renderTpl(){
+  $('#tplEmpty').classList.toggle('hide', TPL.length>0);
+  $('#tplList').innerHTML = TPL.map(t=>{
+    const s=SETS.find(x=>x.id===t.setId);
+    return `<div class="setcard"><h4>⭐ ${esc(t.name)}</h4>
+      <div class="meta">${s?`📚 ${esc(s.name)} (${s.items.length} ข้อ)`:'⚠️ ไม่พบชุดข้อสอบเดิม'}<br>${tplTags(t.cfg||{})}</div>
+      <div class="row"><button class="btn-sm btn-ok" data-tgo="${t.id}" ${s?'':'disabled'}>🚀 สร้างห้อง</button>
+        <button class="btn-sm btn-ghost" data-tld="${t.id}">↧ ใช้ค่านี้</button>
+        <button class="btn-sm btn-no" data-tdl="${t.id}">🗑</button></div></div>`;
+  }).join('');
+  const use=id=>{ const t=TPL.find(x=>x.id===id); if(!t) return null;
+    if(SETS.some(s=>s.id===t.setId)){ $('#cfgSet').value=t.setId; updateSetInfo(); }
+    setVals('cfg', t.cfg||{}, GAME_KEYS); updateCfgSummary(); return t; };
+  $$('#tplList [data-tld]').forEach(b=>b.onclick=()=>{ if(use(b.dataset.tld)){ toast('โหลดการตั้งค่าแล้ว'); window.scrollTo({top:0,behavior:'smooth'}); } });
+  $$('#tplList [data-tgo]').forEach(b=>b.onclick=()=>{ if(use(b.dataset.tgo)) $('#btnCreateRoom').click(); });
+  $$('#tplList [data-tdl]').forEach(b=>b.onclick=async()=>{
+    const t=TPL.find(x=>x.id===b.dataset.tdl); if(!t || !confirm(`ลบห้องที่บันทึก “${t.name}”?`)) return;
+    TPL=TPL.filter(x=>x!==t); try{ await saveTpl(); renderTpl(); toast('ลบแล้ว'); }catch(e){ toast('ลบไม่สำเร็จ: '+e.message); }
+  });
+}
+$('#btnSaveRoomTpl').onclick = async ()=>{
+  const s=SETS.find(x=>x.id===$('#cfgSet').value); if(!s) return toast('เลือกชุดข้อสอบก่อน');
+  const name=prompt('ตั้งชื่อห้องที่บันทึก', s.name+' — '+optText('cfgPrank')); if(!name) return;
+  TPL.unshift({ id:Date.now().toString(36), name:name.slice(0,80), setId:s.id, setName:s.name, cfg:readVals('cfg',GAME_KEYS), at:Date.now() });
+  TPL=TPL.slice(0,40);
+  try{ await saveTpl(); renderTpl(); toast('บันทึกห้องแล้ว ⭐ ใช้ได้จาก “ห้องที่บันทึกไว้”'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
+};
+
+/* =======================================================================
+   📖 สอน & ติว — บทเรียน
+   ======================================================================= */
+let LESSONS = [];
+const THUMB = { paper:'linear-gradient(135deg,#fff7e6,#ede9fe)', violet:'linear-gradient(135deg,#6d28d9,#a21caf)', ocean:'linear-gradient(135deg,#082f49,#0e7490)',
+  mint:'linear-gradient(135deg,#ecfdf5,#a7f3d0)', sunset:'linear-gradient(135deg,#ffedd5,#fbcfe8)', night:'linear-gradient(135deg,#0f172a,#312e81)', chalk:'linear-gradient(135deg,#1e3a2f,#2f5a45)' };
+async function loadLessons(){
+  try{ const s=await getDocs(query(collection(db,'bank'), where('kind','==','lesson')));
+       LESSONS=s.docs.map(d=>({ id:d.id, ...d.data() })).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)); }
+  catch(e){ console.warn('loadLessons',e); }
+}
+function lessonDeck(L){
+  const p=KQD.parse((L&&L.code)||''); if(!p.ok) return null;
+  if(!p.deck.theme) p.deck.theme=(L&&L.theme)||'paper';
+  if(!p.deck.title) p.deck.title=(L&&L.name)||'';
+  return p.deck;
+}
+const modeTxt = m => m==='seg' ? '✂️ สไลด์แยกเป็นช่วง' : '🗂 สไลด์รวมก่อนสอบ';
+function renderLessons(){
+  const kw=($('#lsSearch').value||'').trim();
+  const list=LESSONS.filter(l=>!kw || (l.name||'').includes(kw) || (l.desc||'').includes(kw));
+  $('#lsCountTxt').textContent = `${LESSONS.length} บทเรียน — บันทึกไว้ใช้ซ้ำได้ทุกคาบ`;
+  $('#lsEmpty').classList.toggle('hide', list.length>0);
+  $('#lsList').innerHTML = list.map(l=>{
+    const set=SETS.find(s=>s.id===l.setId), qn=set?set.items.length:0;
+    const d=lessonDeck(l), em=(d && (d.slides.find(s=>s.emoji)||{}).emoji) || '📖', th=(d&&d.theme)||l.theme||'paper';
+    return `<div class="setcard lscard">
+      <div class="lsthumb" style="background:${THUMB[th]||THUMB.paper}">${esc(em)}<small>${d?d.slides.length+' สไลด์':'⚠️ โค้ดสไลด์ผิด'}</small></div>
+      <h4>${esc(l.name)}</h4>
+      <div class="meta">${l.desc?esc(l.desc)+'<br>':''}<span class="ttag">🎯 ${qn} ข้อ</span><span class="ttag">${modeTxt(l.mode)}</span>
+        <span class="ttag">${(l.cfg&&l.cfg.Follow)==='free'?'🔓 เลื่อนเอง':'🔗 ตามครู'}</span><br><small>แก้ไขล่าสุด ${fmtDT(l.updatedAt)}</small></div>
+      <div class="row"><button class="btn-sm btn-ok" data-lgo="${l.id}" ${d?'':'disabled'}>▶ เริ่มสอน</button>
+        <button class="btn-sm" data-led="${l.id}">✏️ แก้ไข</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn-sm btn-ghost" data-lhtml="${l.id}" ${d?'':'disabled'}>⬇ .html</button>
+        <button class="btn-sm btn-ghost" data-lcp="${l.id}">⧉ สำเนา</button>
+        <button class="btn-sm btn-no" data-ldl="${l.id}">🗑</button></div></div>`;
+  }).join('');
+  const L=id=>LESSONS.find(x=>x.id===id);
+  $$('#lsList [data-led]').forEach(b=>b.onclick=()=>openLesson(b.dataset.led));
+  $$('#lsList [data-lgo]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await startLesson(L(b.dataset.lgo)); }catch(e){ toast('สร้างห้องไม่สำเร็จ: '+e.message); } b.disabled=false; });
+  $$('#lsList [data-lhtml]').forEach(b=>b.onclick=()=>exportLessonHtml(L(b.dataset.lhtml)));
+  $$('#lsList [data-lcp]').forEach(b=>b.onclick=async()=>{
+    const l=L(b.dataset.lcp); if(!l) return;
+    const name=prompt('ตั้งชื่อบทเรียนสำเนา', l.name+' (สำเนา)'); if(!name) return;
+    try{
+      const set=SETS.find(s=>s.id===l.setId);
+      const setId = set ? await saveSet(null, '📖 '+name, set.desc, set.items.map(q=>({...q}))) : null;
+      const {id:_, ...rest}=l;
+      await setDoc(doc(db,'bank',newLessonId()), { ...rest, name, setId, updatedAt:Date.now() });
+      await loadLessons(); renderLessons(); toast('ทำสำเนาบทเรียนแล้ว ✅');
+    }catch(e){ toast('ทำสำเนาไม่สำเร็จ: '+e.message); }
+  });
+  $$('#lsList [data-ldl]').forEach(b=>b.onclick=async()=>{
+    const l=L(b.dataset.ldl); if(!l || !confirm(`ลบบทเรียน “${l.name}” ถาวร?\n(ระบบดาวน์โหลดไฟล์สำรองของบทเรียนนี้ให้ก่อน)`)) return;
+    download(`สำรองบทเรียน_${(l.name||'').replace(/[\\/:*?"<>|]/g,'_')}_${stamp()}.json`, JSON.stringify({ app:'KrunonQuizz', format:2, exportedAt:new Date().toISOString(),
+      sets:(SETS.filter(s=>s.id===l.setId)).map(s=>({id:s.id,name:s.name,desc:s.desc,items:s.items,updatedAt:s.updatedAt})), lessons:[l], brand:null, settings:null },null,1), 'application/json');
+    try{
+      await deleteDoc(doc(db,'bank',l.id));
+      const set=SETS.find(s=>s.id===l.setId);
+      if(set && confirm(`ลบชุดข้อสอบ “${set.name}” (${set.items.length} ข้อ) ในคลังด้วยหรือไม่?\nกด “ยกเลิก” = เก็บชุดข้อสอบไว้ในคลัง`)){
+        await deleteDoc(doc(db,'quizsets',set.id)); await loadSets(); renderSets(); fillSetSelect(); }
+      await loadLessons(); renderLessons(); toast('ลบบทเรียนแล้ว');
+    }catch(e){ toast('ลบไม่สำเร็จ: '+e.message); }
+  });
+}
+const newLessonId = ()=>'ls_'+Date.now().toString(36)+rnd(1e6).toString(36);
+function exportLessonHtml(l){
+  const d=lessonDeck(l); if(!d) return toast('โค้ดสไลด์ยังไม่ถูกต้อง');
+  download(((l.name||'สไลด์').replace(/[\\/:*?"<>|]/g,'_'))+'.html', KQD.exportHtml(d, l.name), 'text/html');
+  toast('ดาวน์โหลดสไลด์ .html แล้ว — เปิดได้ทุกเครื่อง แม้ไม่ได้เข้าระบบ');
+}
+$('#lsSearch').oninput = renderLessons;
+$('#btnLsReload').onclick = async ()=>{ await Promise.all([loadLessons(), loadSets()]); renderSets(); fillSetSelect(); renderLessons(); toast('โหลดบทเรียนใหม่แล้ว'); };
+$('#btnLsNew').onclick = ()=>openLesson(null);
+
+/* ---------- ตัวแก้ไขบทเรียน ---------- */
+let LS = { id:null, name:'', desc:'', theme:'paper', mode:'all', items:[], setId:null, parsed:null };
+$('#lsTheme').innerHTML = Object.entries(KQD.THEMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#spTheme').innerHTML = $('#lsTheme').innerHTML;
+function openLesson(id){
+  const L=id ? LESSONS.find(x=>x.id===id) : null;
+  const set=L && L.setId ? SETS.find(s=>s.id===L.setId) : null;
+  LS = { id:L?L.id:null, name:L?L.name:'', desc:L?(L.desc||''):'', theme:L?(L.theme||'paper'):'paper', mode:L?(L.mode||'all'):'all',
+         items:set?set.items.map(q=>({...q})):[], setId:set?set.id:(L?L.setId||null:null), parsed:null };
+  $('#lsTitleH').textContent = L ? '✏️ แก้ไขบทเรียน' : '📖 สร้างบทเรียนใหม่';
+  $('#lsName').value=LS.name; $('#lsDesc').value=LS.desc; $('#lsTheme').value=LS.theme; $('#lsMode').value=LS.mode;
+  $('#lsCode').value = L ? (L.code||'') : '';
+  setVals('tc', {...getDefs().teach, ...((L&&L.cfg)||{})}, TEACH_KEYS);
+  lsParse(); renderLsQ(); show('scLesson');
+}
+$('#btnLsBack').onclick = ()=>{ show('scHostMenu'); renderLessons(); };
+$('#lsMode').onchange = ()=>{ LS.mode=$('#lsMode').value; lsParse(); renderLsQ(); };
+$('#lsTheme').onchange = ()=>{ LS.theme=$('#lsTheme').value; updLsSummary(); };
+['lsName','lsDesc'].forEach(id=>$('#'+id).addEventListener('input', updLsSummary));
+let lsT=null;
+$('#lsCode').addEventListener('input', ()=>{ clearTimeout(lsT); lsT=setTimeout(()=>{ lsParse(); renderLsQ(); }, 350); });
+function lsDeckNow(){ const p=LS.parsed; if(!p||!p.ok) return null;
+  const d={...p.deck, slides:p.deck.slides}; if(!d.theme) d.theme=$('#lsTheme').value; if(!d.title) d.title=$('#lsName').value.trim(); return d; }
+function lsParse(){
+  const code=$('#lsCode').value.trim();
+  LS.mode=$('#lsMode').value;
+  $('#lsModeHint').innerHTML = LS.mode==='seg'
+    ? '✂️ ใส่ <code>"at": 5</code> ในสไลด์ = แสดงก่อนข้อ 5 • <code>"at": "5-8"</code> = แสดงก่อนช่วงข้อ 5–8 • สไลด์ที่ไม่มี at แสดงก่อนเริ่ม Quiz<br>โหมดนี้ข้อสอบจะเรียงตามลำดับในบทเรียน (ไม่สุ่มลำดับข้อ เพื่อให้สไลด์ตรงกับข้อ) • ตั้งได้ง่าย ๆ ที่ “🧭 แผนการแสดงสไลด์” ด้านล่างโค้ด'
+    : '🗂 สไลด์ทั้งหมดแสดงครั้งเดียวก่อนเริ่ม Quiz (ค่า <code>at</code> ในโค้ดจะไม่ถูกใช้)';
+  if(!code){ LS.parsed=null; $('#lsCodeStat').textContent='ยังไม่มีสไลด์'; $('#lsCodeStat').className='badge'; $('#lsCodeErr').textContent='ไม่มีสไลด์ก็ได้ — นักเรียนจะเข้าสู่ Quiz ทันที หรือกด 📋 ใส่ตัวอย่าง / 🤖 Master Prompt เพื่อเริ่ม'; $('#lsPlanBox').classList.add('hide'); updLsSummary(); return; }
+  const p=KQD.parse(code); LS.parsed=p;
+  if(p.ok){
+    $('#lsCodeStat').textContent=`✅ ${p.deck.slides.length} สไลด์ (${p.kind==='html'?'HTML':'JSON'})`; $('#lsCodeStat').className='badge ok';
+    $('#lsCodeErr').textContent = p.warn || '';
+  } else { $('#lsCodeStat').textContent='❌ โค้ดยังไม่ถูกต้อง'; $('#lsCodeStat').className='badge no'; $('#lsCodeErr').textContent=p.err; }
+  renderPlan(); updLsSummary();
+}
+function renderPlan(){
+  const p=LS.parsed, box=$('#lsPlanBox');
+  if(!p || !p.ok || LS.mode!=='seg'){ box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  const d=p.deck, nQ=Math.max(LS.items.length, ...d.slides.map(s=>KQD.parseAt(s.at).q), 1);
+  const segs=KQD.segments(d,'seg'), rng=a=>a.length>1?`${a[0]+1}–${a[a.length-1]+1}`:`${a[0]+1}`;
+  let grp = segs.intro.length ? `▶ ก่อนเริ่ม Quiz: สไลด์ ${rng(segs.intro)}` : '▶ ก่อนเริ่ม Quiz: (ไม่มีสไลด์ — เข้าสู่ข้อ 1 ทันที)';
+  Object.keys(segs.byQ).map(Number).sort((a,b)=>a-b).forEach(k=>{ grp += `<br>▶ ก่อน${esc(segs.labels[k])}: สไลด์ ${rng(segs.byQ[k])}`
+    + (k>=LS.items.length?' <span style="color:#fca5a5">(ยังไม่มีข้อนี้ในบทเรียน)</span>':''); });
+  const ro = p.kind!=='json';
+  $('#lsPlan').innerHTML = `<div class="grp">${grp}</div>` + d.slides.map((s,i)=>{
+    const raw = s.at===undefined||s.at===null ? '' : String(s.at), q=KQD.parseAt(raw).q;
+    const opts = ['<option value="">ก่อนเริ่ม Quiz</option>'].concat([...Array(nQ).keys()].map(k=>`<option value="${k+1}" ${q===k+1&&!/[-–]/.test(raw)?'selected':''}>ก่อนข้อ ${k+1}</option>`));
+    if(/[-–]/.test(raw)) opts.push(`<option value="${esc(raw)}" selected>ก่อนช่วงข้อ ${esc(raw)}</option>`);
+    return `<div class="pl"><span class="n">${i+1}</span><span class="t">${esc(s.title||s.question||s.word||s.text||s.type)} <small class="muted">${esc(s.type)}</small></span>
+      <select data-at="${i}" ${ro?'disabled title="สไลด์ HTML: ใส่ data-at=&quot;5&quot; ใน &lt;section&gt;"':''}>${opts.join('')}</select></div>`;
+  }).join('');
+  $$('#lsPlan [data-at]').forEach(sel=>sel.onchange=()=>{
+    let raw; try{ raw=JSON.parse($('#lsCode').value.trim().replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'')); }catch(e){ raw=null; }
+    if(!raw) raw={ title:p.deck.title, theme:p.deck.theme||undefined, slides:p.deck.slides };
+    const arr=Array.isArray(raw)?raw:raw.slides, i=+sel.dataset.at, v=sel.value;
+    if(!arr || !arr[i]) return;
+    if(v==='') delete arr[i].at; else arr[i].at = /^\d+$/.test(v) ? +v : v;
+    $('#lsCode').value = JSON.stringify(raw, null, 2); lsParse(); renderLsQ();
+  });
+}
+function renderLsQ(){
+  const segs = (LS.parsed&&LS.parsed.ok&&LS.mode==='seg') ? KQD.segments(LS.parsed.deck,'seg') : null;
+  const it=LS.items;
+  $('#lsQStat').textContent = `${it.length} ข้อ — 4 ตัวเลือก ${countKind(it,'mc')} • ถูก/ผิด ${countKind(it,'tf')} • เรียงลำดับ ${countKind(it,'ord')}`;
+  $('#lsQList').innerHTML = it.length ? it.map((q,i)=>{
+    const ans = q.t==='tf' ? tfLabels(q)[q.c] : q.t==='ord' ? (q.a||[]).join(' → ') : (q.a&&q.a[q.c])||'';
+    const sg = segs && segs.byQ[i] ? `<span class="sgt">🖼 ${segs.byQ[i].length} สไลด์ก่อนข้อนี้</span>` : '';
+    return `<div class="qi"><span class="n">${i+1}</span><div class="tx">${sg}<span class="badge ${q.t}" style="font-size:11px;padding:1px 7px">${KIND_TXT[q.t]||'4 ตัวเลือก'}</span> ${esc(q.q)}<small>✅ ${esc(ans)}</small></div>
+      <div class="qrow-actions" style="flex-direction:column;gap:4px"><button class="btn-ghost" data-qu="${i}">▲</button><button class="btn-no" data-qd="${i}">✕</button></div></div>`;
+  }).join('') : '<p class="muted center" style="margin:12px 0">ยังไม่มีข้อสอบ — ดึงจากคลังหลัก เพิ่มเอง หรือนำเข้า CSV</p>';
+  $$('#lsQList [data-qd]').forEach(b=>b.onclick=()=>{ LS.items.splice(+b.dataset.qd,1); renderLsQ(); renderPlan(); });
+  $$('#lsQList [data-qu]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.qu; if(i<=0) return; [LS.items[i-1],LS.items[i]]=[LS.items[i],LS.items[i-1]]; renderLsQ(); });
+  updLsSummary();
+}
+function updLsSummary(){
+  const d=lsDeckNow(), v=readVals('tc',TEACH_KEYS);
+  $('#lsSummary').innerHTML = `<b>${esc($('#lsName').value.trim()||'(ยังไม่ตั้งชื่อ)')}</b> • 🖼 <b>${d?d.slides.length:0}</b> สไลด์ • 🎯 <b>${LS.items.length}</b> ข้อ • ${modeTxt($('#lsMode').value)}`
+    + ` • ⏱ ${v.Time||'-'} วิ/ข้อ • ${v.Follow==='free'?'🔓 นักเรียนเลื่อนเอง':'🔗 เลื่อนตามครู'}`;
+}
+$('#btnLsCfgDef').onclick = ()=>{ setVals('tc', getDefs().teach, TEACH_KEYS); updLsSummary(); toast('ใช้ค่าเริ่มต้นสอน&ติวแล้ว'); };
+$('#btnLsFmt').onclick = ()=>{
+  const p=KQD.parse($('#lsCode').value); if(!p.ok) return toast(p.err||'โค้ดยังไม่ถูกต้อง');
+  if(p.kind!=='json') return toast('จัดรูปแบบได้เฉพาะ JSON');
+  try{ const raw=JSON.parse($('#lsCode').value.trim().replace(/^```[a-zA-Z]*\s*/,'').replace(/```\s*$/,'')); $('#lsCode').value=JSON.stringify(raw,null,2); }
+  catch(e){ $('#lsCode').value=JSON.stringify({ title:p.deck.title, theme:p.deck.theme||undefined, slides:p.deck.slides },null,2); }
+  lsParse(); toast('จัดรูปแบบแล้ว');
+};
+$('#btnLsSample').onclick = ()=>{
+  if($('#lsCode').value.trim() && !confirm('แทนที่โค้ดเดิมด้วยตัวอย่าง?')) return;
+  $('#lsCode').value = JSON.stringify(SAMPLE_DECK, null, 2); lsParse(); renderLsQ(); toast('ใส่ตัวอย่างแล้ว — กด 👁 ดูตัวอย่าง');
+};
+$('#btnLsOpenFile').onclick = ()=>$('#fileLsCode').click();
+$('#fileLsCode').onchange = async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  $('#lsCode').value=(await f.text()).replace(/^﻿/,''); lsParse(); renderLsQ(); toast('เปิดไฟล์ '+f.name+' แล้ว'); };
+$('#btnLsDlHtml').onclick = ()=>{ const d=lsDeckNow(); if(!d) return toast('โค้ดสไลด์ยังไม่ถูกต้อง');
+  download(($('#lsName').value.trim()||'สไลด์').replace(/[\\/:*?"<>|]/g,'_')+'.html', KQD.exportHtml(d, $('#lsName').value.trim()||d.title), 'text/html'); toast('ดาวน์โหลด .html แล้ว'); };
+$('#btnLsPreview').onclick = ()=>{ const d=lsDeckNow(); if(!d) return toast(LS.parsed?LS.parsed.err:'ยังไม่มีโค้ดสไลด์'); openPreview(d, LS.mode); };
+
+/* ---------- ข้อสอบในบทเรียน ---------- */
+$('#btnLsEditQ').onclick = ()=>{
+  const nm=$('#lsName').value.trim()||'บทเรียนใหม่';
+  ED = { id:LS.setId, name:'📖 '+nm, desc:'ข้อสอบของบทเรียนสอน&ติว: '+nm, items:LS.items.map(q=>({...q})), editIndex:-1, back:'lesson' };
+  $('#edName').value=ED.name; $('#edDesc').value=ED.desc; $('#edSearch').value='';
+  clearEdForm(); renderEd(); show('scEditor');
+  toast('แก้ไขเสร็จกด “◀ กลับ” — ระบบนำข้อกลับไปที่บทเรียนให้');
+};
+$('#btnLsCsv').onclick = ()=>$('#fileLsCsv').click();
+$('#fileLsCsv').onchange = async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const { items, errors } = csvToItems(await f.text());
+  if(!items.length) return alert('นำเข้าไม่สำเร็จ\n\n'+(errors.join('\n')||'ไม่พบข้อสอบในไฟล์'));
+  const add = !LS.items.length || confirm(`พบ ${items.length} ข้อ\n\nตกลง = เพิ่มต่อท้าย (${LS.items.length} ข้อเดิม)\nยกเลิก = แทนที่ข้อเดิมทั้งหมด`);
+  LS.items = add ? LS.items.concat(items) : items;
+  renderLsQ(); renderPlan(); toast(`นำเข้า ${items.length} ข้อแล้ว (กดบันทึกบทเรียนเพื่อเก็บเข้าคลัง)`);
+  if(errors.length) alert('มีบางบรรทัดถูกข้าม:\n\n'+errors.join('\n'));
+};
+const openQPrompt = (topic)=>{
+  if(topic) $('#pgTopic').value=topic;
+  if(!$('#pgTf').value) $('#pgTf').value=(BRAND.tfT||'ถูก')+' / '+(BRAND.tfF||'ผิด');
+  $('#promptModal').classList.add('on');
+};
+$('#btnLsQp').onclick = ()=>openQPrompt([$('#lsName').value.trim(), $('#lsDesc').value.trim()].filter(Boolean).join(' — '));
+$('#btnQpOpen').onclick = ()=>openQPrompt('');
+
+/* ---------- 📚 ดึงข้อสอบจากคลังหลัก ---------- */
+const BP = { sel:new Set() };
+function bpRender(){
+  const s=SETS.find(x=>x.id===$('#bpSet').value), k=$('#bpKind').value, kw=$('#bpQ').value.trim();
+  const rows = s ? s.items.map((q,i)=>({q,i})).filter(o=>o.q && (k==='all'||o.q.t===k) && (!kw || (o.q.q||'').includes(kw))) : [];
+  $('#bpList').innerHTML = rows.length ? rows.map(o=>`<label class="chk"><input type="checkbox" data-i="${o.i}" ${BP.sel.has(o.i)?'checked':''}>
+    <span><span class="badge ${o.q.t}" style="font-size:11px;padding:1px 7px">${KIND_TXT[o.q.t]||'4 ตัวเลือก'}</span> ${esc(o.q.q)}</span></label>`).join('')
+    : '<p class="muted center">ไม่พบข้อสอบ</p>';
+  $$('#bpList [data-i]').forEach(c=>c.onchange=()=>{ c.checked?BP.sel.add(+c.dataset.i):BP.sel.delete(+c.dataset.i); $('#bpN').textContent=BP.sel.size; });
+  $('#bpAll').checked = rows.length>0 && rows.every(o=>BP.sel.has(o.i));
+  $('#bpAll').onchange = ()=>{ rows.forEach(o=>$('#bpAll').checked?BP.sel.add(o.i):BP.sel.delete(o.i)); bpRender(); };
+  $('#bpN').textContent=BP.sel.size;
+}
+$('#btnLsPick').onclick = ()=>{
+  const sets=SETS.filter(s=>s.id!==LS.setId);
+  if(!sets.length) return toast('คลังหลักยังไม่มีชุดข้อสอบอื่น');
+  $('#bpSet').innerHTML = sets.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${s.items.length} ข้อ)</option>`).join('');
+  BP.sel=new Set(); $('#bpQ').value=''; $('#bpKind').value='all'; bpRender(); $('#mBankPick').classList.add('on');
+};
+$('#bpSet').onchange = ()=>{ BP.sel=new Set(); bpRender(); };
+$('#bpKind').onchange = bpRender; $('#bpQ').oninput = bpRender;
+$('#bpClose').onclick = ()=>$('#mBankPick').classList.remove('on');
+$('#bpAdd').onclick = ()=>{
+  const s=SETS.find(x=>x.id===$('#bpSet').value); if(!s || !BP.sel.size) return toast('ยังไม่ได้เลือกข้อ');
+  const have=new Set(LS.items.map(q=>q.t+'|'+q.q)); let n=0, dup=0;
+  [...BP.sel].sort((a,b)=>a-b).forEach(i=>{ const q=s.items[i]; if(!q) return; if(have.has(q.t+'|'+q.q)){ dup++; return; } LS.items.push({...q}); have.add(q.t+'|'+q.q); n++; });
+  $('#mBankPick').classList.remove('on'); renderLsQ(); renderPlan();
+  toast(`เพิ่ม ${n} ข้อแล้ว`+(dup?` (ข้ามข้อซ้ำ ${dup} ข้อ)`:'')+' — กดบันทึกบทเรียน');
+};
+
+/* ---------- บันทึกบทเรียน ---------- */
+async function saveLesson(){
+  const name=$('#lsName').value.trim();
+  if(!name) throw new Error('กรุณาตั้งชื่อบทเรียน');
+  const code=$('#lsCode').value.trim();
+  if(code && !(LS.parsed&&LS.parsed.ok)) throw new Error('โค้ดสไลด์ยังไม่ถูกต้อง: '+(LS.parsed?LS.parsed.err:''));
+  if(!code && !LS.items.length) throw new Error('บทเรียนต้องมีสไลด์หรือข้อสอบอย่างน้อย 1 อย่าง');
+  if(LS.items.length || LS.setId)
+    LS.setId = await saveSet(LS.setId, '📖 '+name, 'ข้อสอบของบทเรียนสอน&ติว: '+name, LS.items);
+  if(!LS.id) LS.id=newLessonId();
+  const d=lsDeckNow();
+  await setDoc(doc(db,'bank',LS.id), { kind:'lesson', name, desc:$('#lsDesc').value.trim(), theme:$('#lsTheme').value, mode:$('#lsMode').value,
+    code, setId:LS.setId||null, cfg:readVals('tc',TEACH_KEYS), slideCount:d?d.slides.length:0, qCount:LS.items.length, updatedAt:Date.now() });
+  await loadLessons(); renderLessons(); $('#lsTitleH').textContent='✏️ แก้ไขบทเรียน';
+  return LESSONS.find(x=>x.id===LS.id);
+}
+$('#btnLsSave').onclick = async ()=>{
+  const b=$('#btnLsSave'); b.disabled=true;
+  try{ await saveLesson(); toast('บันทึกบทเรียนแล้ว ✅'); }
+  catch(e){ toast(/exceeds|too large|maximum/i.test(e.message)?'โค้ดสไลด์ใหญ่เกิน 1 MB — ลดรูป base64 แล้วใช้ลิงก์รูปแทน':e.message); }
+  b.disabled=false;
+};
+$('#btnLsSaveStart').onclick = async ()=>{
+  const b=$('#btnLsSaveStart'); b.disabled=true;
+  try{ const L=await saveLesson(); await startLesson(L); }
+  catch(e){ toast(e.message); }
+  b.disabled=false;
+};
+
+/* ---------- 👁 ดูตัวอย่าง (PC / iPad / iPhone) ---------- */
+let PV=null;
+function openPreview(deck, mode){
+  const segs=KQD.segments(deck, mode||'all');
+  const lab=i=>{ if(mode!=='seg') return ''; const p=KQD.parseAt(deck.slides[i].at); return p.q?('🖼 แสดงก่อน'+p.label):'🖼 แสดงก่อนเริ่ม Quiz'; };
+  PV && PV.destroy();
+  $('#mPreview').classList.add('on');
+  PV = KQD.viewer($('#pvDeck'), deck, { keys:true, onChange:(i)=>PV && PV.setBadge(lab(i)) });
+  PV.setBadge(lab(0));
+  $('#pvInfo').textContent = `${deck.slides.length} สไลด์ • ${modeTxt(mode)}`+(mode==='seg'?` • ก่อนเริ่ม ${segs.intro.length} สไลด์ • แยก ${Object.keys(segs.byQ).length} ช่วง`:'')+' • ← → / Space เลื่อน • F เต็มจอ';
+}
+$$('#pvDev button').forEach(b=>b.onclick=()=>{
+  $$('#pvDev button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#pvDeck').style.width = +b.dataset.w ? b.dataset.w+'px' : '100%';
+  $('#pvDeck').style.maxWidth='100%';
+});
+$('#pvClose').onclick = ()=>{ $('#mPreview').classList.remove('on'); PV && PV.destroy(); PV=null; };
+
+/* ---------- 📘 คู่มือชนิดสไลด์ ---------- */
+const TYPE_DOC = [
+  ['title','หน้าปก','{"type":"title","emoji":"📚","title":"ชื่อเรื่อง","subtitle":"ชั้น / วิชา","tag":"ป้ายเล็ก"}'],
+  ['section','คั่นหัวข้อใหม่','{"type":"section","num":1,"title":"หัวข้อ","subtitle":"คำอธิบาย"}'],
+  ['bullets','รายการหัวข้อ (reveal = ขึ้นทีละข้อ)','{"type":"bullets","title":"...","reveal":true,"items":["ข้อความ",{"icon":"💡","text":"หัวข้อ","sub":"คำอธิบายย่อย"}]}'],
+  ['cards','การ์ดหลายใบ','{"type":"cards","title":"...","cards":[{"icon":"🔊","title":"...","text":"..."}]}'],
+  ['flip','การ์ดพลิก (นักเรียนแตะทายเอง)','{"type":"flip","title":"...","cards":[{"front":"คำถาม","back":"คำตอบ"}]}'],
+  ['compare','เปรียบเทียบ 2 ฝั่ง','{"type":"compare","title":"...","left":{"icon":"✅","title":"...","items":["..."]},"right":{"icon":"❌","title":"...","items":["..."]}}'],
+  ['steps','ขั้นตอน / กระบวนการ','{"type":"steps","title":"...","steps":[{"title":"...","text":"..."}]}'],
+  ['timeline','เส้นเวลา','{"type":"timeline","title":"...","events":[{"time":"พ.ศ. 2325","title":"...","text":"..."}]}'],
+  ['examples','ตัวอย่างคำ ถูก/ผิด','{"type":"examples","title":"...","items":[{"word":"สะอาด","ok":true,"note":"..."}]}'],
+  ['word','แยกส่วนคำ / พยางค์','{"type":"word","word":"กระดาษ","parts":[{"text":"กระ","sub":"..."},{"text":"ดาษ"}],"text":"..."}'],
+  ['table','ตาราง','{"type":"table","title":"...","head":["หัว1","หัว2"],"rows":[["...","..."]]}'],
+  ['quote','ข้อคิด / คำคม','{"type":"quote","emoji":"💡","text":"...","by":"..."}'],
+  ['image','รูปภาพ (URL จริงเท่านั้น)','{"type":"image","title":"...","src":"https://.../pic.png","caption":"...","items":["..."]}'],
+  ['video','วิดีโอ YouTube','{"type":"video","title":"...","youtube":"https://youtu.be/xxxxxxxxxxx"}'],
+  ['reveal','คำถามชวนคิด แตะดูเฉลย','{"type":"reveal","title":"...","question":"...","answer":"...","explain":"..."}'],
+  ['check','เช็กความเข้าใจ (ไม่เก็บคะแนน)','{"type":"check","title":"...","question":"...","choices":["ก","ข","ค","ง"],"answer":0,"explain":"..."}'],
+  ['fill','เติมคำในช่องว่าง','{"type":"fill","title":"...","text":"คำว่า [[กระดาษ]] ต้องประวิสรรชนีย์"}'],
+  ['summary','สรุปท้ายบท','{"type":"summary","title":"...","items":["...","..."]}'],
+  ['html','HTML อิสระ (แสดงใน iframe)','{"type":"html","html":"<div style=\\"padding:20px\\">...</div>"}']
+];
+$('#gdBody').innerHTML = `<p class="muted" style="margin-top:0">โครงสร้าง: <code>{"title":"...","theme":"paper","slides":[ ... ]}</code> • ธีม: ${Object.keys(KQD.THEMES).map(t=>'<code>'+t+'</code>').join(' ')}</p>
+  <p class="muted">ทุกสไลด์ใส่เพิ่มได้: <code>"emoji"</code> <code>"text"</code> (ข้อความนำ) <code>"reveal":true</code> (ขึ้นทีละรายการ — ครูกดถัดไป นักเรียนเห็นพร้อมกัน)
+    <code>"notes"</code> (โน้ตครู นักเรียนไม่เห็น) <code>"theme"</code> (เปลี่ยนธีมเฉพาะสไลด์) <code>"at"</code> (สไลด์แยก: <code>5</code> = ก่อนข้อ 5, <code>"5-8"</code> = ก่อนช่วงข้อ 5–8)</p>
+  <p class="muted">จัดรูปแบบข้อความ: <code>**ตัวหนา**</code> <code>==ไฮไลต์==</code> <code>^^สีเน้น^^</code> <code>__ขีดเส้นใต้__</code> <code>\\n</code> ขึ้นบรรทัดใหม่</p>
+  <p class="muted">หรือวางเป็น <b>HTML</b>: แต่ละสไลด์คือ <code>&lt;section data-at="5"&gt;...&lt;/section&gt;</code> (ใส่ &lt;style&gt; ด้านบนได้)</p>
+  <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>type</th><th>ใช้ทำ</th><th>ตัวอย่าง</th></tr></thead><tbody>
+  ${TYPE_DOC.map(t=>`<tr><td><code>${t[0]}</code></td><td>${t[1]}</td><td><code style="white-space:pre-wrap;word-break:break-all;font-size:12px">${esc(t[2])}</code></td></tr>`).join('')}</tbody></table></div>`;
+$('#btnLsGuide').onclick = ()=>$('#mGuide').classList.add('on');
+$('#gdClose').onclick = ()=>$('#mGuide').classList.remove('on');
+
+/* ---------- 🖼 Master Prompt สร้างโค้ดสไลด์ ---------- */
+function openSlidePrompt(){
+  if(!$('#spTopic').value.trim() && $('#scLesson').classList.contains('on'))
+    $('#spTopic').value=[$('#lsName').value.trim(), $('#lsDesc').value.trim()].filter(Boolean).join(' — ');
+  if($('#scLesson').classList.contains('on')){ $('#spMode').value=$('#lsMode').value; $('#spTheme').value=$('#lsTheme').value;
+    if(LS.items.length){ const o=[...$('#spQn').options].find(x=>+x.value>=LS.items.length); if(o) $('#spQn').value=o.value; } }
+  $('#mSlidePrompt').classList.add('on');
+}
+$('#btnSpOpen').onclick = openSlidePrompt;
+$('#btnLsSp').onclick = openSlidePrompt;
+$('#spClose').onclick = ()=>$('#mSlidePrompt').classList.remove('on');
+function buildSlidePrompt(){
+  const topic=$('#spTopic').value.trim(), aud=$('#spAud').value.trim()||'นักเรียนระดับมัธยมศึกษา';
+  const n=+$('#spCount').value, theme=$('#spTheme').value, style=$('#spStyle').value, seg=$('#spMode').value==='seg';
+  const qn=+$('#spQn').value, csv=$('#spCsv').value==='1', extra=$('#spExtra').value.trim();
+  const tf=(BRAND.tfT||'ถูก')+'" / "'+(BRAND.tfF||'ผิด');
+  return `บทบาท: คุณเป็นครูผู้เชี่ยวชาญการออกแบบสื่อการสอน และนักออกแบบสไลด์ Interactive ที่อธิบายเข้าใจง่าย
+
+# ภารกิจ
+สร้าง "โค้ดสไลด์" รูปแบบ JSON สำหรับระบบ KrunonQuizz (โหมดสอน & ติว) เพื่อสอน/ทบทวนก่อนให้นักเรียนทำ Quiz
+- เรื่อง: "${topic}"
+- ผู้เรียน: ${aud}
+- จำนวนสไลด์: ${n} สไลด์ (±2)
+- สไตล์: ${style}
+- ธีม: "${theme}"${extra?`\n- ข้อกำหนดเพิ่มเติม: ${extra}`:''}
+
+# ⚠️ ข้อกำหนดสำคัญที่สุด
+1. **ค้นอินเทอร์เน็ตตรวจสอบเนื้อหาทุกครั้ง** จากแหล่งที่เชื่อถือได้ (ตำราเรียน หน่วยงานราชการ ราชบัณฑิตยสภา สถาบันการศึกษา)
+2. **ห้ามแต่งข้อมูลขึ้นเอง** — ข้อมูลไหนไม่แน่ใจให้ตัดทิ้ง ห้ามสร้าง URL รูปภาพ/วิดีโอขึ้นเอง (ไม่มี URL จริง ให้ใช้ emoji แทน)
+3. ภาษาไทยถูกต้อง เหมาะกับวัย ข้อความบนสไลด์ **สั้น กระชับ** (รายการละไม่เกิน ~20 คำ, สไลด์ละไม่เกิน 6 รายการ)
+4. ใช้ชนิดสไลด์ **หลากหลาย** สลับกัน มีสไลด์โต้ตอบ (flip / reveal / check / fill) อย่างน้อย 3 สไลด์ เปิดด้วย title และปิดด้วย summary
+5. ใส่ "reveal": true ในสไลด์รายการที่ควรค่อย ๆ เปิดทีละข้อ และใส่ "notes" (โน้ตสำหรับครู) ในสไลด์สำคัญ
+
+# โครงสร้าง JSON
+{"title":"ชื่อบทเรียน","theme":"${theme}","slides":[ {สไลด์1}, {สไลด์2}, ... ]}
+
+# ชนิดสไลด์ ("type") ที่ใช้ได้ — ห้ามใช้ชนิดอื่น
+${TYPE_DOC.filter(t=>t[0]!=='html').map(t=>`- ${t[0]} : ${t[1]} → ${t[2]}`).join('\n')}
+
+# ฟิลด์เสริมใช้ได้ทุกสไลด์
+"emoji" ไอคอนหน้าหัวข้อ • "text" ข้อความนำใต้หัวข้อ • "reveal": true • "notes" โน้ตครู (นักเรียนไม่เห็น)${seg?' • "at" ช่วงที่แสดง (ดูด้านล่าง)':''}
+
+# การจัดรูปแบบข้อความในสไลด์
+**ตัวหนา**  ==ไฮไลต์==  ^^ตัวสีเน้น^^  __ขีดเส้นใต้__  ขึ้นบรรทัดใหม่ใช้ \\n
+${seg?`
+# ✂️ การแบ่งสไลด์เป็นช่วง (สำคัญมาก)
+Quiz มี ${qn} ข้อ เรียงตามลำดับเนื้อหา ให้แบ่งสไลด์เป็น 2–4 ช่วงที่สอดคล้องกับข้อสอบ โดยใส่ฟิลด์ "at" ในสไลด์:
+- ไม่ใส่ "at" = แสดงก่อนเริ่ม Quiz (ใช้กับสไลด์ปก/แนะนำ/เนื้อหาช่วงแรก)
+- "at": 4 = แสดงก่อนนักเรียนทำข้อที่ 4
+- "at": "4-7" = แสดงก่อนเริ่มช่วงข้อ 4–7 (สอนเนื้อหาที่ข้อ 4–7 จะถาม)
+ตัวอย่างลำดับ: [ปก, เนื้อหาช่วง 1 (ไม่ใส่ at)] → [เนื้อหาช่วง 2 "at":"4-7"] → [เนื้อหาช่วง 3 "at":"8-${qn}"] → summary ใส่ at เดียวกับช่วงสุดท้าย
+เนื้อหาแต่ละช่วงต้องสอนสิ่งที่ข้อในช่วงนั้นจะถามจริง
+`:''}
+# รูปแบบผลลัพธ์
+${csv?'## ไฟล์ที่ 1 — โค้ดสไลด์\n':''}ส่ง JSON ทั้งหมดใน code block \`\`\`json เดียว (ถ้าสร้างไฟล์แนบได้ ให้ตั้งชื่อ slides.json)
+- ต้องเป็น JSON ที่ถูกต้อง: ใช้ " เท่านั้น ห้ามมี comma เกินท้ายรายการ ห้ามมีคอมเมนต์ ห้ามมีข้อความอื่นปนใน code block
+- ค่า "answer" ในสไลด์ check เป็นเลขตำแหน่งตัวเลือกเริ่มที่ 0
+${csv?`
+## ไฟล์ที่ 2 — CSV ข้อสอบ ${qn} ข้อ (สำหรับ import เข้าระบบ)
+ส่งเป็นไฟล์ CSV UTF-8 ชื่อ quiz.csv (หรือ code block \`\`\`csv แยกต่างหาก)
+- บรรทัดแรกต้องเป็นหัวตารางนี้เป๊ะ: ประเภท,คำถาม,ตัวเลือก1,ตัวเลือก2,ตัวเลือก3,ตัวเลือก4,เฉลย,คำอธิบาย,เวลา
+- ประเภท: mc (4 ตัวเลือก — เฉลยใส่เลข 1–4) • tf (ถูก/ผิด — ตัวเลือก1 = "${tf}" = ตัวเลือก2, เฉลย 1 หรือ 2) • ord (เรียงลำดับ — กรอกตัวเลือก 1–4 ตามลำดับที่ถูก เว้นเฉลยว่าง)
+- ใช้ mc เป็นหลัก ผสม tf/ord ได้บ้าง • คำอธิบายเฉลย 1–2 บรรทัดทุกข้อ • คอลัมน์เวลา เว้นว่าง
+- ข้อความที่มี , ให้ครอบด้วย " " • ห้ามใส่เลขข้อ ห้ามบรรทัดว่าง
+- ข้อสอบต้องถามเฉพาะเนื้อหาที่สอนในสไลด์${seg?' และเรียงลำดับให้ตรงกับช่วง "at" ของสไลด์':''} มีคำตอบถูกเพียงข้อเดียว
+`:''}
+# ตรวจสอบก่อนส่ง
+- [ ] JSON parse ได้จริง จำนวนสไลด์ใกล้เคียง ${n}${seg?' และทุกช่วง "at" ไม่เกินข้อ '+qn:''}
+- [ ] ทุกข้อเท็จจริงมีแหล่งอ้างอิงจริง ไม่มี URL ที่แต่งขึ้น
+${csv?`- [ ] CSV มี ${qn} ข้อ หัวตาราง 9 คอลัมน์ถูกต้อง เฉลยตรงตำแหน่ง\n`:''}
+หลังจบ ให้แสดงรายการแหล่งอ้างอิง (URL) ที่ใช้จริงแยกไว้ท้ายสุด`;
+}
+$('#spGen').onclick = ()=>{
+  if(!$('#spTopic').value.trim()) return toast('กรุณากรอกเนื้อหา/หัวข้อก่อน');
+  const t=buildSlidePrompt(); $('#spOut').value=t; $('#spLen').textContent=t.length.toLocaleString()+' ตัวอักษร';
+  $('#spRes').classList.remove('hide'); $('#spRes').scrollIntoView({behavior:'smooth',block:'start'}); sfx('correct');
+};
+$('#spCopy').onclick = async ()=>{ const t=$('#spOut').value; if(!t) return;
+  try{ await navigator.clipboard.writeText(t); }catch(e){ $('#spOut').select(); document.execCommand('copy'); } toast('คัดลอก Prompt แล้ว ✅ นำไปวางใน AI ได้เลย'); };
+$('#spDl').onclick = ()=>{ if($('#spOut').value) download('master-prompt-slides.txt', $('#spOut').value); };
+
+/* =======================================================================
+   📖 ห้องสอน — จอครู
+   ======================================================================= */
+const T = { lesson:null, deck:null, mode:'all', segs:null, seg:-1, v:null, follow:'sync', segDone:new Set(), wT:null, last:null };
+function prepTeach(L, mode){
+  T.lesson=L; T.deck=lessonDeck(L) || { title:L.name, theme:'paper', slides:[] }; T.mode=mode||'all';
+  T.segs=KQD.segments(T.deck, T.mode); T.segDone=new Set(); T.seg=-1;
+}
+const tSegIdx = k => !T.segs ? [] : (k<0 ? T.segs.intro : (T.segs.byQ[k]||[]));
+const tSegLabel = (segs,k) => k<0 ? 'ก่อนเริ่ม Quiz' : `ก่อนทำ${(segs.labels[k]||('ข้อ '+(k+1)))}`;
+async function startLesson(L){
+  if(!L) return;
+  const set=L.setId ? SETS.find(s=>s.id===L.setId) : null;
+  const items=set ? set.items : [];
+  const d=lessonDeck(L);
+  if(L.code && !d) return toast('โค้ดสไลด์ยังไม่ถูกต้อง — แก้ไขบทเรียนก่อน');
+  if(!(d&&d.slides.length) && !items.length) return toast('บทเรียนนี้ยังไม่มีสไลด์และข้อสอบ');
+  const v={ ...getDefs().teach, ...(L.cfg||{}) }, c=cfgFromVals(v), mode=L.mode||'all';
+  if(mode==='seg'){ c.kind='all'; c.count=0; c.sh=(c.sh==='both'||c.sh==='c')?'c':'no'; }
+  prepTeach(L, mode); T.follow = v.Follow==='free' ? 'free' : 'sync';
+  await createRoom(items, '📖 '+L.name, c, { mode:'teach', lessonId:L.id, lessonName:L.name, slideMode:mode, follow:T.follow, seg:-1, slide:0, step:0 });
+}
+function lobbyTeachUI(){
+  const teach = H.mode==='teach';
+  $('#btnLobbyTeach').classList.toggle('hide', !(teach && tSegIdx(-1).length));
+  $('#btnStartGame').classList.toggle('hide', teach && !H.quiz.length);
+  $('#btnStartGame').textContent = teach ? (tSegIdx(-1).length ? `⏭ ข้ามสไลด์ — เริ่ม Quiz (${H.quiz.length} ข้อ)` : `🚀 เริ่ม Quiz (${H.quiz.length} ข้อ)`) : '🚀 เริ่มเกม';
+  if(teach){ $('#btnLobbyTeach').textContent = `📖 เริ่มสอน — ${tSegIdx(-1).length} สไลด์`; }
+}
+function pushSlide(i, step){
+  T.last={i,step};
+  clearTimeout(T.wT);
+  T.wT=setTimeout(()=>{ if(!H.pin) return; updateDoc(roomRef(), { status:'teach', seg:T.seg, slide:T.last.i, step:T.last.step, follow:T.follow }).catch(e=>console.warn(e)); }, 220);
+}
+function showNotes(s){ const n=s && s.notes; $('#tchNotes').classList.toggle('hide', !n); $('#tchNotes').textContent=n||''; }
+async function openTeach(k, at){
+  T.seg=k;
+  const idx=tSegIdx(k);
+  if(!idx.length){ if(k<0){ toast('บทเรียนนี้ไม่มีสไลด์ก่อนเริ่ม'); return; } return nextQuestion(); }
+  const sub=KQD.subDeck(T.deck, idx);
+  stopMusic(bgmEl());
+  $('#tchName').textContent = '📖 '+(T.lesson ? T.lesson.name : '');
+  $('#tchSeg').textContent = tSegLabel(T.segs,k)+` • ${idx.length} สไลด์`;
+  $('#tchPin').textContent = 'PIN '+String(H.pin).replace(/(\d{3})(\d{3})/,'$1 $2');
+  $('#tgFollow').classList.toggle('on', T.follow==='sync');
+  $('#btnTchGo').textContent = k<0 ? (H.quiz.length ? `🎯 เริ่ม Quiz (${H.quiz.length} ข้อ)` : '✓ จบการสอน') : `▶ ไปทำข้อ ${k+1}`;
+  T.v && T.v.destroy();
+  T.v = KQD.viewer($('#tchDeck'), sub, { keys:true, start:at?at.i:0, step:at?at.step:0, onChange:(i,step,s)=>{ showNotes(s); pushSlide(i,step); } });
+  const st=T.v.state(); showNotes(sub.slides[st.i]);
+  $('#tchCount').textContent=H.players.size;
+  show('scHostTeach');
+  try{ await updateDoc(roomRef(), { status:'teach', seg:k, slide:st.i, step:st.step, follow:T.follow }); }catch(e){ toast('ซิงก์สไลด์ไม่สำเร็จ: '+e.message); }
+}
+$('#btnLobbyTeach').onclick = ()=>openTeach(-1);
+$('#tgFollow').onclick = ()=>{
+  T.follow = T.follow==='sync' ? 'free' : 'sync';
+  $('#tgFollow').classList.toggle('on', T.follow==='sync');
+  updateDoc(roomRef(), { follow:T.follow, ...(T.last?{slide:T.last.i, step:T.last.step}:{}) }).catch(()=>{});
+  toast(T.follow==='sync' ? '🔗 นักเรียนเลื่อนตามครู' : '🔓 นักเรียนเลื่อนดูเองได้');
+};
+$('#tchPin').onclick = ()=>openQrFull(H.pin);
+$('#btnTchQr').onclick = ()=>openQrFull(H.pin);
+$('#btnTchPlayers').onclick = ()=>{
+  const all=[...H.players.values()];
+  $('#tplN').textContent=all.length;
+  $('#tchPlList').innerHTML = all.map(p=>`<span class="chip"><span class="e">${esc(p.emoji)}</span>${esc(p.name)}</span>`).join('') || '<p class="muted">ยังไม่มีผู้เล่น</p>';
+  $('#mTchPl').classList.add('on');
+};
+$('#tplClose').onclick = ()=>$('#mTchPl').classList.remove('on');
+$('#btnTchClose').onclick = async ()=>{
+  if(!confirm('ปิดห้องนี้และกลับแผงควบคุม?')) return;
+  T.v && T.v.destroy(); T.v=null;
+  if(H.qIndex<0){
+    cancelAuto(); stopMusic(bgmEl());
+    H.unsubPlayers && H.unsubPlayers(); clearTimeout(H.lobbyT); H.lobbyT=null;
+    try{ await updateDoc(roomRef(), { status:'teachEnd' }); }catch(e){}
+    H.pin=null; show('scHostMenu'); return;
+  }
+  endGame();
+};
+$('#btnTchGo').onclick = async ()=>{
+  if(T.seg<0){
+    if(!H.quiz.length){
+      try{ await updateDoc(roomRef(), { status:'teachEnd' }); }catch(e){}
+      T.v && T.v.destroy(); T.v=null; H.unsubPlayers && H.unsubPlayers();
+      toast('จบการสอนแล้ว ✅'); H.pin=null; show('scHostMenu'); return;
+    }
+    T.segDone.add(-1);
+    $('#btnStartGame').onclick();
+    return;
+  }
+  T.v && T.v.destroy(); T.v=null;
+  nextQuestion();
+};
+/* ระหว่างเล่น: ถึงข้อที่มีสไลด์กำกับ → พักเข้าหน้าสอนก่อน (คืนค่า true = เปิดหน้าสอนแล้ว) */
+async function teachBeforeQ(){
+  if(H.mode!=='teach' || T.mode!=='seg' || !T.segs) return false;
+  const k=H.qIndex;
+  if(T.segDone.has(k) || !tSegIdx(k).length) return false;
+  T.segDone.add(k); H.qIndex--;
+  cancelAuto(); clearInterval(H.prankT); H.prankT=null;
+  H.unsubItems && H.unsubItems(); H.unsubItems=null;
+  await openTeach(k);
+  return true;
+}
+
+/* =======================================================================
+   📖 ห้องสอน — จอนักเรียน
+   ======================================================================= */
+const PL = { lessonId:null, deck:null, segs:null, name:'', v:null, seg:null, loading:null };
+async function ensureLesson(r){
+  if(PL.deck && PL.lessonId===r.lessonId) return true;
+  if(PL.loading) return PL.loading;
+  PL.loading=(async()=>{
+    const s=await getDoc(doc(db,'bank',r.lessonId));
+    if(!s.exists()) return false;
+    const L={ id:s.id, ...s.data() };
+    PL.deck=lessonDeck(L) || { title:L.name, theme:'paper', slides:[] };
+    PL.segs=KQD.segments(PL.deck, r.slideMode||L.mode||'all'); PL.name=L.name||r.lessonName||''; PL.lessonId=r.lessonId;
+    return true;
+  })();
+  try{ return await PL.loading; }catch(e){ console.warn(e); return false; } finally{ PL.loading=null; }
+}
+async function renderLearn(r){
+  if(!r.lessonId) return;
+  if(!await ensureLesson(r)){ toast('โหลดสไลด์ไม่สำเร็จ'); return; }
+  if(P.roomStatus!=='teach') return;
+  const k = (r.seg===undefined||r.seg===null) ? -1 : r.seg;
+  const idx = k<0 ? PL.segs.intro : (PL.segs.byQ[k]||[]);
+  if(PL.seg!==k || !PL.v){
+    PL.seg=k; PL.v && PL.v.destroy();
+    PL.v = KQD.viewer($('#lnDeck'), KQD.subDeck(PL.deck, idx), { keys:true, showTitle:false });
+    $('#lnName').textContent='📖 '+PL.name; $('#lnSeg').textContent=tSegLabel(PL.segs,k);
+  }
+  const sync=(r.follow||'sync')==='sync';
+  PL.v.setNav(!sync);
+  $('#lnMode').textContent = sync ? '🔗 เลื่อนตามครู' : '🔓 เลื่อนดูเองได้';
+  $('#lnHint').textContent = sync ? 'สไลด์เลื่อนตามครูอัตโนมัติ • แตะการ์ด/ปุ่มในสไลด์เพื่อโต้ตอบได้' : 'เลื่อนดูสไลด์ได้เอง ◀ ▶ หรือปัดหน้าจอ • รอครูเริ่ม Quiz';
+  if(sync) PL.v.go(r.slide||0, r.step||0, true);
+  $('#lnMe').textContent=P.emoji+' '+P.name;
+  if(!$('#scLearn').classList.contains('on')){ stopMusic(bgmEl()); show('scLearn'); }
+}
+function learnEnd(){
+  PL.v && PL.v.destroy(); PL.v=null; PL.seg=null;
+  $('#lnDeck').innerHTML='<div class="card center"><div style="font-size:64px">🎉</div><h2>จบบทเรียนแล้ว</h2><p class="muted">ขอบคุณที่ตั้งใจเรียน</p></div>';
+  $('#lnSeg').textContent=''; $('#lnHint').textContent='';
+  show('scLearn');
+}
+
+/* ---------- ตัวอย่างสไลด์ (ปุ่ม 📋 ใส่ตัวอย่าง) ---------- */
+const SAMPLE_DECK = {
+  title:'คำที่ประวิสรรชนีย์', theme:'paper',
+  slides:[
+    {type:'title', emoji:'📚', title:'คำที่ประวิสรรชนีย์', subtitle:'ภาษาไทย ม.1 • ทบทวนก่อนทำ Quiz', tag:'ใช้เวลา 10 นาที', notes:'ทักทาย ชวนสังเกตคำว่า กระดาษ บนโต๊ะ'},
+    {type:'bullets', emoji:'🎯', title:'วันนี้เราจะเรียนรู้', reveal:true, items:['ความหมายของ **ประวิสรรชนีย์**',{text:'คำที่ ==ต้องประวิสรรชนีย์==',sub:'ออกเสียง อะ เต็มมาตรา'},'คำที่ ^^ไม่ต้อง^^ ประวิสรรชนีย์']},
+    {type:'word', title:'แยกพยางค์ให้เห็นชัด', word:'กระดาษ', reveal:true, parts:[{text:'กระ',sub:'ออกเสียง อะ เต็ม'},{text:'ดาษ'}], text:'พยางค์หน้าออกเสียง **อะ** ชัดเจน จึงเขียน ะ'},
+    {type:'compare', title:'ต้อง vs ไม่ต้อง', reveal:true, left:{icon:'✅',title:'ประวิสรรชนีย์',items:['กระดาษ','สะพาน','ตะวัน']}, right:{icon:'🚫',title:'ไม่ประวิสรรชนีย์',items:['ขนม','ฉลาด','สบาย']}},
+    {type:'flip', title:'การ์ดทายคำ', at:'4-6', cards:[{front:'ตะ-ปู',back:'**ตะปู** ✅'},{front:'ขะ-หนม',back:'**ขนม** (ไม่ใส่ ะ)'},{front:'สะ-ใภ้',back:'**สะใภ้** ✅'}]},
+    {type:'check', title:'เช็กความเข้าใจ', at:'4-6', question:'ข้อใดเขียนถูกต้อง', choices:['ขะหนม','สะพาน','ฉะลาด','สะบาย'], answer:1, explain:'“สะพาน” ออกเสียง อะ เต็ม'},
+    {type:'summary', title:'สรุปก่อนทำ Quiz', at:'4-6', items:['ออกเสียงเต็ม → ใส่ ะ','เสียงกึ่ง → ไม่ใส่','คำยืมบาลี-สันสกฤต → ส่วนใหญ่ไม่ใส่']}
+  ]
+};
+
+buildDefForms();
 
 function route(){
   const h=location.hash||'';
