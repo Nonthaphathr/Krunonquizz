@@ -614,6 +614,7 @@ body:has(#scHostMenu.on) .wrap,body:has(#scLesson.on) .wrap,body:has(#scHostTeac
 .chips button.on{background:linear-gradient(135deg,#16a34a,#4ade80)}
 .card.sect{padding:16px 18px}
 .sect-h{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.sect-h>div{flex:1 1 200px;min-width:0}
 .sect-h .si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.12);flex:none}
 .sect-h b{display:block;font-family:'Mitr';font-size:17px;font-weight:600;line-height:1.3}
 .sect-h small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
@@ -1755,6 +1756,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
   </div>
   <div class="ctabar">
     <div class="cta-sum" id="lsSummary">—</div>
+    <button class="btn-ghost" id="btnLsShare" type="button">🔗 แชร์ลิงก์</button>
     <button class="btn-ghost" id="btnLsSave">💾 บันทึกบทเรียน</button>
     <button class="btn-ok" id="btnLsSaveStart">▶ บันทึก &amp; เริ่มสอน</button>
   </div>
@@ -1780,6 +1782,23 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     <button class="btn-ok grow" id="btnTchGo">🎯 เริ่ม Quiz</button>
   </div>
   <p class="muted center" style="margin-top:8px">⌨️ ← → / Space / รีโมทพรีเซนต์ เลื่อนสไลด์ • F = เต็มจอ</p>
+</section>
+
+<!-- ========== 📖 PLAYER : เข้าห้องจากลิงก์บทเรียน ========== -->
+<section id="scLsJoin" class="screen">
+  <div class="brand"><div style="font-size:64px">📖</div>
+    <div class="logo" style="font-size:clamp(22px,6vw,36px)" id="ljName">กำลังโหลดบทเรียน…</div>
+    <div class="sub" id="ljSub"></div></div>
+  <div class="card center">
+    <div class="wait-dots" id="ljDots"><span></span><span></span><span></span></div>
+    <p id="ljMsg" style="margin:14px 0 4px">กำลังค้นหาห้องเรียน…</p>
+    <p class="muted" id="ljHint" style="margin:0"></p>
+  </div>
+  <div class="card">
+    <label>หรือกรอกรหัสห้อง (PIN) เอง</label>
+    <div class="row"><input class="grow" id="ljPin" inputmode="numeric" maxlength="6" placeholder="• • • • • •" style="text-align:center;font-family:'Mitr';font-size:24px;letter-spacing:.15em">
+      <button class="btn-ok" id="ljGo">เข้าห้อง</button></div>
+  </div>
 </section>
 
 <!-- ========== 📖 PLAYER : LEARN ========== -->
@@ -2466,6 +2485,25 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 <div id="mTchPl" class="ovl"><div class="sheet">
   <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">👥 ผู้เล่นในห้อง <span class="badge ok" id="tplN">0</span></h2><button class="btn-sm btn-ghost" id="tplClose">✕ ปิด</button></div>
   <div class="card"><div class="players" id="tchPlList"></div></div>
+</div></div>
+
+<!-- ===== 🔗 แชร์ลิงก์บทเรียน ===== -->
+<div id="mShare" class="ovl"><div class="sheet">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">🔗 แชร์ลิงก์บทเรียน</h2><button class="btn-sm btn-ghost" id="shClose">✕ ปิด</button></div>
+  <p class="muted" id="shName" style="margin:0 0 10px"></p>
+  <div class="card sect">
+    <div class="sect-h"><span class="si">👩‍🏫</span><div><b>ลิงก์ครู — เปิดห้อง + lobby ทันที</b><small>เปิดบนเครื่องที่เข้าระบบครูแล้ว ระบบสร้างห้องใหม่ด้วยการตั้งค่าของบทเรียนและฉาย QR ให้ทันที (เครื่องที่ยังไม่เข้าระบบจะถามรหัสก่อน)</small></div></div>
+    <input id="shTeach" readonly>
+    <div class="row" style="margin-top:8px"><button class="btn-ok grow" id="shTeachCopy">📋 คัดลอกลิงก์ครู</button><button class="btn-ghost" id="shTeachOpen">↗ เปิดเลย</button></div>
+    <p class="hint">⚠️ อย่าแชร์ลิงก์ครูให้นักเรียน — ใช้เก็บไว้เปิดเอง เช่น บุ๊กมาร์ก / ปักหมุดในไลน์กลุ่มครู</p>
+  </div>
+  <div class="card sect">
+    <div class="sect-h"><span class="si">👦</span><div><b>ลิงก์นักเรียน — กดแล้วเข้าห้อง</b><small>ใช้ได้ทุกคาบ: พาเข้าห้องล่าสุดที่ครูเปิดจากบทเรียนนี้ • ถ้าครูยังไม่เปิดห้อง หน้าจอจะรอและพาเข้าอัตโนมัติเมื่อครูเปิด</small></div></div>
+    <input id="shStu" readonly>
+    <div class="row" style="margin-top:8px"><button class="btn-ok grow" id="shStuCopy">📋 คัดลอกลิงก์นักเรียน</button><button class="btn-ghost" id="shStuQrBig">🔍 QR เต็มจอ</button></div>
+    <div class="center" style="margin-top:12px"><div id="shQr" style="display:inline-block;background:#fff;padding:10px;border-radius:14px;line-height:0"></div></div>
+    <p class="hint center" id="shLive"></p>
+  </div>
 </div></div>
 
 <!-- ===== 📋 วางข้อสอบแบบข้อความ CSV ===== -->
@@ -4375,6 +4413,14 @@ async function enterAdmin(){
   renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderTasks(); renderLessons(); renderTpl();
   show('scHostMenu');
   applyDefaults(true);
+  if(PENDING_TEACH){
+    const id=PENDING_TEACH; PENDING_TEACH=null;
+    try{ history.replaceState(null,'',location.pathname+location.search+'#host'); }catch(e){}
+    const L=LESSONS.find(x=>x.id===id);
+    if(!L) toast('ไม่พบบทเรียนจากลิงก์ (อาจถูกลบไปแล้ว)');
+    else { toast('📖 กำลังเปิดห้องบทเรียน “'+L.name+'”…'); try{ await startLesson(L); }catch(e){ toast('เปิดห้องไม่สำเร็จ: '+e.message); } }
+    return;
+  }
   if(ALERTS.length) toast(`🚨 มีนักเรียนถูกยุติการสอบ ${ALERTS.length} รายการ — ดูที่แท็บ “มอบหมายงาน”`);
 }
 /* เครื่องนี้ยืนยันเป็นครูแล้วหรือยัง (มีเอกสาร admins/{uid}) */
@@ -5193,7 +5239,7 @@ $('#qrBox2').onclick=()=>openQrFull(H.pin);
 $('#qrFull').onclick=()=>$('#qrFull').classList.remove('on');
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ $('#qrFull').classList.remove('on'); $('#promptModal').classList.remove('on');
-    ['mBankPick','mSlidePrompt','mGuide','mTchPl','mCsvPaste'].forEach(id=>$('#'+id).classList.remove('on'));
+    ['mBankPick','mSlidePrompt','mGuide','mTchPl','mCsvPaste','mShare'].forEach(id=>$('#'+id).classList.remove('on'));
     if($('#mPreview').classList.contains('on') && !document.fullscreenElement && !document.querySelector('.kqd.fs')) $('#pvClose').click(); }
   if($('#introModal').classList.contains('on')){
     if(e.key==='ArrowRight') $('#iNext').click();
@@ -6761,8 +6807,9 @@ function renderLessons(){
       <h4>${esc(l.name)}</h4>
       <div class="meta">${l.desc?esc(l.desc)+'<br>':''}<span class="ttag">🎯 ${qn} ข้อ</span><span class="ttag">${modeTxt(l.mode)}</span>
         <span class="ttag">${(l.cfg&&l.cfg.Follow)==='free'?'🔓 เลื่อนเอง':'🔗 ตามครู'}</span><br><small>แก้ไขล่าสุด ${fmtDT(l.updatedAt)}</small></div>
-      <div class="row"><button class="btn-sm btn-ok" data-lgo="${l.id}" ${d?'':'disabled'}>▶ เริ่มสอน</button>
+      <div class="row"><button class="btn-sm btn-ok" data-lgo="${l.id}" ${(l.code&&!d)?'disabled':''}>▶ เริ่มสอน</button>
         <button class="btn-sm" data-led="${l.id}">✏️ แก้ไข</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn-sm" data-lshare="${l.id}" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">🔗 แชร์ลิงก์ ครู / นักเรียน</button></div>
       <div class="row" style="margin-top:6px"><button class="btn-sm btn-ghost" data-lhtml="${l.id}" ${d?'':'disabled'}>⬇ .html</button>
         <button class="btn-sm btn-ghost" data-lcp="${l.id}">⧉ สำเนา</button>
         <button class="btn-sm btn-no" data-ldl="${l.id}">🗑</button></div></div>`;
@@ -6771,6 +6818,7 @@ function renderLessons(){
   $$('#lsList [data-led]').forEach(b=>b.onclick=()=>openLesson(b.dataset.led));
   $$('#lsList [data-lgo]').forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await startLesson(L(b.dataset.lgo)); }catch(e){ toast('สร้างห้องไม่สำเร็จ: '+e.message); } b.disabled=false; });
   $$('#lsList [data-lhtml]').forEach(b=>b.onclick=()=>exportLessonHtml(L(b.dataset.lhtml)));
+  $$('#lsList [data-lshare]').forEach(b=>b.onclick=()=>openShare(L(b.dataset.lshare)));
   $$('#lsList [data-lcp]').forEach(b=>b.onclick=async()=>{
     const l=L(b.dataset.lcp); if(!l) return;
     const name=prompt('ตั้งชื่อบทเรียนสำเนา', l.name+' (สำเนา)'); if(!name) return;
@@ -7148,6 +7196,8 @@ async function startLesson(L){
   if(mode==='seg'){ c.kind='all'; c.count=0; c.sh=(c.sh==='both'||c.sh==='c')?'c':'no'; }
   prepTeach(L, mode); T.follow = v.Follow==='free' ? 'free' : 'sync';
   await createRoom(items, '📖 '+L.name, c, { mode:'teach', lessonId:L.id, lessonName:L.name, slideMode:mode, follow:T.follow, seg:-1, slide:0, step:0 });
+  // ห้องล่าสุดของบทเรียน → ลิงก์นักเรียน (#lesson=) พาเข้าห้องนี้อัตโนมัติ
+  try{ await updateDoc(doc(db,'bank',L.id), { livePin:H.pin, liveAt:Date.now() }); L.livePin=H.pin; }catch(e){ console.warn('livePin',e); }
 }
 function lobbyTeachUI(){
   const teach = H.mode==='teach';
@@ -7457,10 +7507,89 @@ const gfTest = async ok=>{ const L=gifCfg()[ok?'ok':'no']; if(!L.length) return 
 $('#gfTestOk').onclick = ()=>gfTest(true);
 $('#gfTestNo').onclick = ()=>gfTest(false);
 
+/* =======================================================================
+   🔗 แชร์ลิงก์บทเรียน
+   - ลิงก์ครู      #teach=ls_xxx  → (เข้าระบบครู) สร้างห้อง + lobby ทันที
+   - ลิงก์นักเรียน #lesson=ls_xxx → อ่าน livePin ของบทเรียน (bank อ่านได้ทุกคน) แล้วพาเข้าห้อง
+     ยังไม่มีห้อง/ห้องจบแล้ว → รอฟังการเปลี่ยนแปลงของบทเรียน แล้วพาเข้าอัตโนมัติเมื่อครูเปิดห้องใหม่
+   ======================================================================= */
+let PENDING_TEACH = null;
+const baseUrl = ()=>location.origin+location.pathname;
+const teachLink = id => baseUrl()+'#teach='+id;
+const lessonLink = id => baseUrl()+'#lesson='+id;
+let SH=null;
+function openShare(L){
+  if(!L || !L.id) return toast('บันทึกบทเรียนก่อน จึงจะได้ลิงก์');
+  SH=L;
+  $('#shName').textContent='📖 '+L.name;
+  $('#shTeach').value=teachLink(L.id); $('#shStu').value=lessonLink(L.id);
+  makeQR($('#shQr'), lessonLink(L.id), 200);
+  $('#shLive').textContent = L.livePin ? `ห้องล่าสุดของบทเรียนนี้: PIN ${String(L.livePin).replace(/(\d{3})(\d{3})/,'$1 $2')} (${fmtDT(L.liveAt)})` : 'ยังไม่เคยเปิดห้องจากบทเรียนนี้';
+  $('#mShare').classList.add('on');
+}
+const copyTxt = async (t, msg)=>{ try{ await navigator.clipboard.writeText(t); }catch(e){ const i=document.createElement('textarea'); i.value=t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); } toast(msg); };
+$('#shClose').onclick = ()=>$('#mShare').classList.remove('on');
+$('#shTeachCopy').onclick = ()=>copyTxt($('#shTeach').value, 'คัดลอกลิงก์ครูแล้ว ✅');
+$('#shStuCopy').onclick = ()=>copyTxt($('#shStu').value, 'คัดลอกลิงก์นักเรียนแล้ว ✅ ส่งทาง LINE / Classroom ได้เลย');
+$('#shTeachOpen').onclick = async ()=>{ if(!SH) return; $('#mShare').classList.remove('on'); try{ await startLesson(SH); }catch(e){ toast('เปิดห้องไม่สำเร็จ: '+e.message); } };
+$('#shStuQrBig').onclick = ()=>{
+  if(!SH) return; const side=Math.round(Math.min(window.innerHeight*0.62, window.innerWidth*0.86));
+  makeQR($('#qrFullBox'), lessonLink(SH.id), Math.max(240, side));
+  $('#qrFullPin').textContent='📖 '+SH.name; $('#qrFullUrl').textContent='สแกนเพื่อเข้าห้องบทเรียน';
+  $('#qrFull').classList.add('on');
+};
+$('#btnLsShare').onclick = ()=>{ const L=LS.id && LESSONS.find(x=>x.id===LS.id); if(!L) return toast('กด 💾 บันทึกบทเรียนก่อน จึงจะได้ลิงก์'); openShare(L); };
+
+/* ---------- นักเรียน: เข้าห้องจากลิงก์บทเรียน ---------- */
+const LJ = { unsub:null, id:null, busy:false, tried:'' };
+function ljStop(){ LJ.unsub && LJ.unsub(); LJ.unsub=null; }
+function ljWait(msg, hint){ $('#ljMsg').textContent=msg; $('#ljHint').textContent=hint||''; $('#ljDots').classList.remove('hide'); }
+async function joinLesson(id){
+  LJ.id=id; LJ.tried=''; show('scLsJoin');
+  ljWait('กำลังค้นหาห้องเรียน…');
+  try{ await ensureAuth(); }catch(e){ ljWait('เชื่อมต่อไม่สำเร็จ', e.message); return; }
+  ljStop();
+  LJ.unsub = onSnapshot(doc(db,'bank',id), async s=>{
+    if(!s.exists()){ $('#ljName').textContent='ไม่พบบทเรียน'; $('#ljDots').classList.add('hide'); $('#ljMsg').textContent='ลิงก์นี้อาจไม่ถูกต้อง หรือครูลบบทเรียนไปแล้ว'; $('#ljHint').textContent=''; return; }
+    const L=s.data()||{};
+    $('#ljName').textContent=L.name||'บทเรียน'; $('#ljSub').textContent=L.desc||'';
+    const pin=L.livePin;
+    if(!pin){ ljWait('⏳ ครูยังไม่เปิดห้องเรียน', 'เปิดหน้านี้ค้างไว้ — ระบบจะพาเข้าห้องอัตโนมัติเมื่อครูเปิด'); return; }
+    if(LJ.busy || LJ.tried===pin) return;
+    LJ.busy=true;
+    try{
+      const r=await getDoc(doc(db,'rooms',pin));
+      const st=r.exists() ? (r.data().status||'lobby') : 'none';
+      if(!r.exists() || st==='ended' || st==='teachEnd'){
+        LJ.tried=pin;
+        ljWait('⏳ ยังไม่มีห้องที่เปิดอยู่', 'ห้องล่าสุดจบไปแล้ว — เปิดหน้านี้ค้างไว้ ระบบจะพาเข้าห้องใหม่อัตโนมัติเมื่อครูเปิด');
+      } else {
+        ljStop();
+        $('#ljMsg').textContent='✅ พบห้องแล้ว กำลังพาเข้าห้อง…';
+        $('#inPin').value=pin; show('scHome');
+        setTimeout(()=>$('#btnGoJoin').click(), 150);
+      }
+    }catch(e){ ljWait('อ่านข้อมูลห้องไม่สำเร็จ', e.message); }
+    LJ.busy=false;
+  }, e=>ljWait('เชื่อมต่อไม่สำเร็จ', e.message));
+}
+$('#ljGo').onclick = ()=>{ const p=$('#ljPin').value.trim(); if(!/^\d{6}$/.test(p)) return toast('กรอก PIN 6 หลัก'); ljStop(); $('#inPin').value=p; show('scHome'); $('#btnGoJoin').click(); };
+
+/* เปิดห้องจากลิงก์ครูโดยไม่ได้แตะจอ → เบราว์เซอร์อาจกันเสียง: แตะครั้งแรกเพื่อเล่นเพลงต่อ */
+document.addEventListener('pointerdown', ()=>{ [bgmEl(),endmEl()].forEach(el=>{ if(el && el._want && el.paused && !SND.muted){ try{ ac(); el.play().catch(()=>{}); }catch(e){} } }); }, { capture:true });
+
 buildDefForms();
 
 function route(){
   const h=location.hash||'';
+  const lt=h.match(/#teach=(ls_[A-Za-z0-9_]+)/);
+  if(lt){   // 👩‍🏫 ลิงก์ครู: เข้าระบบแล้วเปิดห้อง + lobby ของบทเรียนทันที
+    PENDING_TEACH=lt[1]; show('scHostLogin');
+    checkAdmin().then(ok=>{ if(ok && $('#scHostLogin').classList.contains('on')) enterAdmin(); });
+    return;
+  }
+  const ls=h.match(/#lesson=(ls_[A-Za-z0-9_]+)/);
+  if(ls){ joinLesson(ls[1]); return; }   // 👦 ลิงก์นักเรียน
   const tm=h.match(/#task=([A-Za-z0-9_-]{6,40})/);
   if(tm){ openTaskStudent(tm[1]); return; }
   const m=h.match(/#join=(\d{6})/);
