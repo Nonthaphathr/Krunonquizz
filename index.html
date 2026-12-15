@@ -395,8 +395,10 @@ body.fbok .card,body.fbno .card{background:rgba(0,0,0,.22);border-color:rgba(255
   border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 8px;text-align:center;
   animation:pop .28s cubic-bezier(.2,1.4,.4,1);transition:transform .1s,filter .15s}
 .tcard:active{transform:translateY(3px)}
+.tcard.leader{border-color:#fde047;background:linear-gradient(135deg,rgba(250,204,21,.28),rgba(217,70,239,.28));box-shadow:0 0 18px rgba(250,204,21,.25)}
 .tcard .e{font-size:34px;line-height:1}
 .tcard .nm{font-size:15px;font-weight:600;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcard .sc{font-size:11.5px;opacity:.85;font-family:'Mitr'}
 .tcard .hit{font-size:12px;color:#fde047;font-weight:600}
 
 /* ---------- การ์ดโชคชะตา / ข้อพิเศษ ---------- */
@@ -713,12 +715,35 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 .gp-card{width:min(90vw,480px);border-radius:26px;padding:10px 10px 6px;background:#fff;box-shadow:0 22px 60px rgba(0,0,0,.55);text-align:center;animation:gpin .55s cubic-bezier(.2,1.5,.4,1)}
 .gifpop.ok .gp-card{border:6px solid #22c55e}
 .gifpop.no .gp-card{border:6px solid #ef4444}
+.gifpop.pk .gp-card{border:6px solid #f59e0b}
 .gp-card img{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:17px;background:#f4f4f5}
 .gp-lab{font-family:'Mitr',sans-serif;font-weight:700;font-size:clamp(22px,6vw,30px);margin:6px 0 2px;color:#16a34a}
 .gifpop.no .gp-lab{color:#dc2626}
+.gifpop.pk .gp-lab{color:#d97706}
 @keyframes gpin{from{transform:scale(.35) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .gifhd{font-weight:700;margin:10px 0 2px;display:flex;align-items:center;gap:8px}
-.gifhd.ok{color:#86efac}.gifhd.no{color:#fca5a5}
+.gifhd.ok{color:#86efac}.gifhd.no{color:#fca5a5}.gifhd.pk{color:#fcd34d}
+/* ===== มีมโดนแกล้งลอยมุมบน (ไม่บังปุ่มตอบ) + เอฟเฟกต์แกล้งใหม่ ===== */
+.memefloat{position:fixed;left:50%;top:12px;transform:translate(-50%,-130%);z-index:88;pointer-events:none;opacity:0;
+  transition:transform .38s cubic-bezier(.2,1.4,.4,1),opacity .28s;width:min(86vw,320px)}
+.memefloat.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.mf-card{background:#1e0b42;border:3px solid #f59e0b;border-radius:18px;padding:7px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:center}
+.mf-card img{display:block;width:100%;max-height:28vh;object-fit:contain;border-radius:12px;background:#0f0524}
+.mf-cap{font-family:'Mitr';font-size:14px;color:#fde047;margin-top:5px;line-height:1.3}
+.pk-alert{display:none;margin-bottom:10px;padding:12px 16px;border-radius:16px;font-family:'Mitr';font-weight:700;font-size:clamp(16px,3.2vw,22px);
+  text-align:center;color:#fff;background:linear-gradient(135deg,#dc2626,#f97316);border:2px solid #fde047;box-shadow:0 10px 30px rgba(220,38,38,.45);animation:wob .5s infinite alternate}
+.pk-alert.on{display:block}
+#scPlay.quake-on{animation:kqQuake .14s infinite}
+@keyframes kqQuake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-6px,4px) rotate(-1.5deg)}50%{transform:translate(6px,-4px) rotate(1.5deg)}75%{transform:translate(-4px,-5px) rotate(-1deg)}100%{transform:translate(4px,3px) rotate(1deg)}}
+.bug-layer{position:fixed;inset:0;z-index:72;pointer-events:none;overflow:hidden}
+.flybug{position:absolute;pointer-events:auto;font-size:clamp(42px,11vw,58px);cursor:pointer;user-select:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:left .55s ease,top .55s ease,transform .2s;padding:8px}
+.flybug:active{transform:scale(1.35)}
+.fly-hint{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:73;background:rgba(220,38,38,.92);color:#fff;
+  font-family:'Mitr';font-size:15px;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.45);pointer-events:none}
+.flashmask{position:fixed;inset:0;z-index:71;pointer-events:none;
+  background:radial-gradient(circle 98px at var(--fx,50%) var(--fy,42%),transparent 0%,rgba(6,2,18,.96) 100%)}
+.ans.dodging{transition:transform .16s cubic-bezier(.2,1.6,.4,1)}
 .gifgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:8px 0 6px}
 .gift{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16)}
 .gift img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1503,7 +1528,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <div class="row" style="margin-top:10px"><button class="btn-ok grow" id="btnSaveDefs">💾 บันทึกค่าเริ่มต้น</button><button class="btn-ghost" id="btnDefFactory">↺ คืนค่าโรงงาน</button></div>
     </div>
     <div class="card sect">
-      <div class="sect-h"><span class="si">🎞</span><div><b>GIF เด้งหลังตอบ (จอนักเรียน)</b><small>เด้งบนจอนักเรียนทันทีที่เฉลย แล้วหายไปเผยหน้าสรุปคำตอบข้อนั้น • อัปได้ประเภทละ 5 ภาพ ระบบสุ่มให้แต่ละครั้ง</small></div></div>
+      <div class="sect-h"><span class="si">🎞</span><div><b>GIF เด้งหลังตอบ &amp; มีมฮา ๆ</b><small>เด้งบนจอนักเรียนตอนเฉลย/โดนแกล้ง และเด้งขึ้นจอโปรเจกเตอร์ครูเวลาเกิดดราม่า • อัปได้สูงสุดประเภทละ 5–8 ภาพ ระบบสุ่มให้แต่ละครั้ง</small></div></div>
       <div class="cfg-grid">
         <div class="field"><label>การแสดง GIF</label><select id="gfOn"><option value="1">เปิด</option><option value="0">ปิด</option></select></div>
         <div class="field"><label>แสดงนาน</label><select id="gfDur"><option value="1.5">1.5 วินาที</option><option value="2">2 วินาที</option><option value="2.5">2.5 วินาที</option><option value="3">3 วินาที</option><option value="4">4 วินาที</option><option value="5">5 วินาที</option></select></div>
@@ -1512,10 +1537,12 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <div class="gifgrid" id="gfOk"></div>
       <div class="gifhd no">❌ ตอบผิด / ตอบไม่ทัน <span class="badge" id="gfNoN">0/5</span></div>
       <div class="gifgrid" id="gfNo"></div>
+      <div class="gifhd pk">😈 มีมโดนแกล้ง / ป่วนห้องเรียน (เด้งตอนโดนแกล้ง &amp; จอครู) <span class="badge" id="gfPkN">0/8</span></div>
+      <div class="gifgrid" id="gfPk"></div>
       <input type="file" id="gfFile" accept="image/gif,image/webp,image/png,image/jpeg" multiple class="hide">
       <p class="hint">ไฟล์ .gif (หรือ .webp / .png / .jpg) ไม่เกิน 2 MB ต่อภาพ — แนะนำไม่เกิน 1 MB ให้มือถือนักเรียนโหลดเร็ว (ย่อได้ที่ ezgif.com) • หรือกด 🔗 วางลิงก์รูปแบบ direct link (เช่น GitHub uploadimg)<br>
         ระบบโหลด GIF ล่วงหน้าตอนเริ่มข้อ — ถ้าโหลดไม่ทัน จะแสดง ✅/❌ แบบเดิมแทน</p>
-      <div class="row"><button class="btn-sm btn-ghost" id="gfTestOk" type="button">👁 ทดลองเด้ง (ตอบถูก)</button><button class="btn-sm btn-ghost" id="gfTestNo" type="button">👁 ทดลองเด้ง (ตอบผิด)</button></div>
+      <div class="row"><button class="btn-sm btn-ghost" id="gfTestOk" type="button">👁 ทดลองเด้ง (ตอบถูก)</button><button class="btn-sm btn-ghost" id="gfTestNo" type="button">👁 ทดลองเด้ง (ตอบผิด)</button><button class="btn-sm btn-ghost" id="gfTestPk" type="button">😈 ทดลองเด้ง (มีมป่วน)</button></div>
     </div>
     <div class="card sect" id="fsQuotaCard">
       <div class="sect-h"><span class="si">📊</span><div><b>สถานะโควตา Firestore (แพ็กเกจฟรี Spark)</b><small id="fqReset">โควตารีเซ็ตทุกวันเวลาเที่ยงคืนตามเวลาแปซิฟิก (สหรัฐฯ)</small></div>
@@ -1908,6 +1935,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <span>ตอบแล้ว <b id="hAnsCount">0</b> / <span id="hPlayerCount">0</span> คน</span>
       <div class="row" style="gap:8px">
         <div class="toggle" id="tgAuto"><span class="sw"></span><span>เล่นอัตโนมัติ</span></div>
+        <button class="btn-sm btn-ghost" id="btnHostMeme" title="ยิง GIF มีมฮา ๆ ขึ้นจอโปรเจกเตอร์">🎞 มีม!</button>
         <button class="btn-sm btn-warn" id="btnSkip">⏭ เฉลยเลย</button>
         <button class="btn-sm btn-no" id="btnEndNow">⏹ จบเกม</button>
       </div>
@@ -2017,9 +2045,11 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     <p class="muted" style="margin-top:6px">ผู้ที่ได้รับไอเทมกำลังเลือกใช้ — ข้อถัดไปจะเริ่มพร้อมกันเมื่อหมดเวลา</p>
   </div>
   <div class="bigcount" id="pkRing"><span id="pkCount">25</span></div>
+  <div id="pkAlert" class="pk-alert"></div>
   <div class="card">
     <div class="row between"><h3 style="margin:0">🎁 ผู้ได้รับไอเทมรอบนี้</h3>
-      <span class="badge ok">ใช้แล้ว <b id="pkUsed">0</b> / <span id="pkTotal">0</span></span></div>
+      <div class="row" style="gap:8px"><button class="btn-sm btn-ghost" id="btnPrankMeme" type="button">🎞 ยิงมีม!</button>
+      <span class="badge ok">ใช้แล้ว <b id="pkUsed">0</b> / <span id="pkTotal">0</span></span></div></div>
     <div class="players" id="pkList"></div>
     <div class="lb" id="pkFeed"></div>
   </div>
@@ -2348,6 +2378,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 </div>
 <div id="flash"><div class="mark">✅</div><div class="word">ถูกต้อง!</div></div>
 <div id="gifPop" class="gifpop"><div class="gp-card"><img id="gpImg" alt=""><div class="gp-lab" id="gpLab">ถูกต้อง!</div></div></div>
+<div id="memeFloat" class="memefloat"><div class="mf-card"><img id="mfImg" alt=""><div class="mf-cap" id="mfCap">โดนแกล้งแล้วจ้า!</div></div></div>
 <div id="confetti"></div>
 <div class="fixctl" id="fixCtl">
   <button id="btnFs" title="เต็มหน้าจอ">⛶</button>
@@ -3110,6 +3141,10 @@ function sfx(name){
     case 'reveal':  slide(300,900,0,.25,'triangle',.14); break;
     case 'prank':   [660,520,660,520,780].forEach((f,i)=>tone(f,i*.07,.1,'square',.16)); break;
     case 'hex':     slide(900,200,0,.5,'sine',.2); break;
+    case 'siren':   [0,.22].forEach(t=>{ slide(620,960,t,.18,'sawtooth',.16); slide(960,580,t+.18,.18,'sawtooth',.14); }); break;
+    case 'slap':    slide(520,120,0,.09,'square',.22); tone(180,.02,.06,'triangle',.2); break;
+    case 'boing':   slide(240,680,0,.18,'sine',.2); slide(680,340,.14,.16,'sine',.14); break;
+    case 'meme':    tone(392,0,.18,'sawtooth',.15); tone(370,.19,.18,'sawtooth',.15); tone(349,.38,.18,'sawtooth',.15); slide(330,220,.57,.42,'sawtooth',.18); break;
     case 'podium':  [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.14,.45,'triangle',.26)); break;
   }
 }
@@ -3703,12 +3738,27 @@ function buildQuestions(items, opts){
 /* ---------------- emoji & pranks ---------------- */
 const EMOJIS = ["🦊","🐯","🐼","🐨","🦁","🐸","🐵","🐧","🐢","🦄","🐝","🦋","🐙","🦉","🐳","🦖","🐰","🐻","🐱","🐶","🦜","🦩","🐬","🦕","🍕","🍔","🍩","🍓","🍉","🌈","⚡","🔥","🌟","🎈","🎩","👑","🚀","⚽","🎸","🎯","🧃","🍿","🌻","🦈","🐞","🦥","🦦","🐲","🍀","💎"];
 const PRANKS = [
-  {id:'fog',   e:'🌫️', n:'หมอกบัง',  d:'คำถามเบลอ 4 วินาที'},
-  {id:'flip',  e:'🙃', n:'กลับหัว',   d:'จอพลิกกลับ 5 วินาที'},
-  {id:'mix',   e:'🎭', n:'สลับปุ่ม',  d:'สลับตำแหน่งตัวเลือก'},
-  {id:'rush',  e:'⏱️', n:'เร่งเวลา',  d:'เวลาหายไป 5 วินาที'},
-  {id:'cut',   e:'💸', n:'ตัดแต้ม',   d:`หักคะแนนเพื่อน -${CUT_POINTS}`}
+  {id:'fog',        e:'🌫️', n:'หมอกบัง',      d:'คำถามเบลอ 4 วินาที'},
+  {id:'flip',       e:'🙃', n:'กลับหัว',       d:'จอพลิกกลับ 5 วินาที'},
+  {id:'mix',        e:'🎭', n:'สลับปุ่ม',      d:'สลับตำแหน่งตัวเลือก'},
+  {id:'rush',       e:'⏱️', n:'เร่งเวลา',      d:'เวลาหายไป 5 วินาที'},
+  {id:'cut',        e:'💸', n:'ตัดแต้ม',       d:`หักคะแนนเพื่อน -${CUT_POINTS}`},
+  {id:'bugs',       e:'🪰', n:'แมลงวันบุก',   d:'ส่งฝูงแมลงวันบังจอ ต้องตบไล่ 5 ตัว'},
+  {id:'dodge',      e:'🏃', n:'ปุ่มซิ่งหนี',   d:'ปุ่มตัวเลือกกระเด้งหนีนิ้ว 2 ครั้งแรก'},
+  {id:'flashlight', e:'🔦', n:'ไฟฉายส่องกบ', d:'จอมืด 5 วิ ต้องลากนิ้วส่องหาโจทย์'},
+  {id:'quake',      e:'🫨', n:'แผ่นดินไหว',   d:'จอสั่นระรัว 5 วินาที'}
 ];
+const PRANK_QUIPS = {
+  fog:'หมอกลงจัด! เพ่งตาให้ดี 🌫️',
+  flip:'ตีลังกาอ่านโจทย์ไปเลย 🙃',
+  mix:'ปุ่มสลับที่แล้ว ระวังจิ้มผิด! 🎭',
+  rush:'เวลาโดนปล้นไป 5 วิ รีบกดด่วน! ⏱️',
+  cut:'โดนล้วงกระเป๋าแต้มไปแล้ว 💸',
+  bugs:'ตบแมลงวันให้หมดถึงจะอ่านสบาย! 🪰',
+  dodge:'ปุ่มมันกลัวนิ้วคุณ จับให้ทัน! 🏃',
+  flashlight:'ไฟดับทั้งห้อง ลากนิ้วส่องหาโจทย์! 🔦',
+  quake:'แผ่นดินไหวระดับ 9 ริกเตอร์! 🫨'
+};
 const SELF_ITEMS = [
   {id:'x2',    e:'⚡', n:'แต้ม x2',   d:'ข้อถัดไป ถ้าตอบถูกได้คะแนน 2 เท่า'},
   {id:'shield',e:'🛡️', n:'โล่กันแกล้ง', d:'ข้อถัดไป ไอเทมแกล้งจะไม่ทำงานกับคุณ'}
@@ -3807,7 +3857,7 @@ $('#btnJoin').onclick = async ()=>{
 function kickedOut(){
   P.unsubMe && P.unsubMe(); P.unsubMe=null;
   P.unsubRoom && P.unsubRoom(); P.unsubRoom=null;
-  clearInterval(P.timer); closePrankUI(); stopMusic(bgmEl());
+  clearInterval(P.timer); clearPrankFx(); closePrankUI(); stopMusic(bgmEl());
   try{ localStorage.removeItem('kq_'+P.pin); localStorage.setItem('kq_kick_'+P.pin,'1'); }catch(e){}
   P.me=null; P.id=null;
   show('scHome'); $('#btnJoin').disabled=false;
@@ -3870,8 +3920,61 @@ function listenRoom(){
   });
 }
 
+function clearPrankFx(){
+  const sc=$('#scPlay');
+  sc && sc.classList.remove('quake-on');
+  if(sc){ sc.style.transform=''; sc.style.transition=''; }
+  clearTimeout(P.fxT1); clearTimeout(P.fxT2); clearInterval(P.bugT);
+  $$('.bug-layer,.fly-hint,.flashmask').forEach(el=>el.remove());
+  if(P.flashMove){ window.removeEventListener('pointermove', P.flashMove); window.removeEventListener('touchmove', P.flashMove); P.flashMove=null; }
+}
+function spawnBugsFx(){
+  const layer=document.createElement('div'); layer.className='bug-layer';
+  const hint=document.createElement('div'); hint.className='fly-hint';
+  let left=5;
+  hint.textContent=`🪰 ตบแมลงวันให้หมด! (เหลือ ${left} ตัว)`;
+  document.body.append(layer, hint);
+  const bugs=[];
+  for(let i=0;i<5;i++){
+    const b=document.createElement('div'); b.className='flybug'; b.textContent=i%2?'🪰':'🦟';
+    b.style.left=(12+Math.random()*74)+'vw'; b.style.top=(20+Math.random()*58)+'vh';
+    b.onclick=ev=>{
+      ev.stopPropagation();
+      if(b.dataset.hit) return;
+      b.dataset.hit='1'; b.textContent='💥'; sfx('slap');
+      left--; hint.textContent = left>0 ? `🪰 ตบแมลงวันให้หมด! (เหลือ ${left} ตัว)` : '✨ ไล่หมดแล้ว!';
+      setTimeout(()=>b.remove(), 220);
+      if(left<=0){ clearInterval(P.bugT); setTimeout(()=>{ layer.remove(); hint.remove(); }, 450); }
+    };
+    layer.appendChild(b); bugs.push(b);
+  }
+  P.bugT=setInterval(()=>{
+    bugs.forEach(b=>{ if(!b.dataset.hit){ b.style.left=(10+Math.random()*76)+'vw'; b.style.top=(18+Math.random()*60)+'vh'; } });
+  }, 650);
+  P.fxT1=setTimeout(()=>{ clearInterval(P.bugT); layer.remove(); hint.remove(); }, 6000);
+}
+function spawnFlashlightFx(){
+  const m=document.createElement('div'); m.className='flashmask';
+  document.body.appendChild(m);
+  const move=e=>{
+    const pt=e.touches?e.touches[0]:e;
+    if(!pt) return;
+    m.style.setProperty('--fx', pt.clientX+'px');
+    m.style.setProperty('--fy', pt.clientY+'px');
+  };
+  P.flashMove=move;
+  window.addEventListener('pointermove', move, {passive:true});
+  window.addEventListener('touchmove', move, {passive:true});
+  P.fxT2=setTimeout(()=>{
+    m.remove();
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('touchmove', move);
+    P.flashMove=null;
+  }, 5500);
+}
 function renderQuestion(r){
   P.qIndex = r.qIndex; P.locked=false;
+  clearPrankFx();
   gifPrep();
   $('#swapModal').style.display='none';
   $('#playerBonus').classList.remove('on');
@@ -3886,7 +3989,7 @@ function renderQuestion(r){
   const box=$('#pAnswers');
   box.className='answers '+(two?'two':'four')+(q.type==='tf'?' tf':'');
   let order=[...q.choices.keys()];
-  let limit=(+q.time>0 ? +q.time : P.limit), fog=false, flip=false;
+  let limit=(+q.time>0 ? +q.time : P.limit), fog=false, flip=false, bugs=false, dodge=false, flash=false, quake=false;
 
   const truce = q.bonus==='truce';
   const shielded = (P.shieldQ===r.qIndex) || truce;
@@ -3904,6 +4007,10 @@ function renderQuestion(r){
     if(ts.has('rush')) limit=Math.max(5, limit-5);
     if(ts.has('fog'))  fog=true;
     if(ts.has('flip')) flip=true;
+    if(ts.has('bugs')) bugs=true;
+    if(ts.has('dodge')) dodge=true;
+    if(ts.has('flashlight')) flash=true;
+    if(ts.has('quake')) quake=true;
     showHex(hex); P.pendingHex=null;
   }
   P.order=order;
@@ -3911,19 +4018,49 @@ function renderQuestion(r){
   box.innerHTML = order.map((oi,pos)=>{
     const c=q.choices[oi];
     const k = (q.type==='tf'?oi:pos);
-    return `<button class="ans a${k}" data-i="${oi}"><span class="shape">${SHAPES[k]||''}</span><span class="txt">${esc(c.t)}</span></button>`;
+    return `<button class="ans a${k}${dodge?' dodging':''}" data-i="${oi}"><span class="shape">${SHAPES[k]||''}</span><span class="txt">${esc(c.t)}</span></button>`;
   }).join('');
-  box.querySelectorAll('.ans').forEach(b=> b.onclick=()=>answer(+b.dataset.i, b));
+  let dodgeLeft = dodge ? 2 : 0;
+  box.querySelectorAll('.ans').forEach(b=> b.onclick=()=>{
+    if(dodgeLeft>0 && !P.locked){
+      dodgeLeft--; sfx('boing');
+      const dx=Math.round((Math.random()-.5)*110), dy=Math.round((Math.random()-.5)*60);
+      b.style.transform=`translate(${dx}px,${dy}px)`;
+      toast(dodgeLeft>0 ? '🏃 ว้าย กดไม่โดน! ลองใหม่อีกที!' : '😅 ปุ่มเหนื่อยแล้ว กดได้เลย!');
+      setTimeout(()=>{ b.style.transform=''; }, 650);
+      return;
+    }
+    answer(+b.dataset.i, b);
+  });
   P.ord=null;
-  if(q.type==='ord') renderOrdPlayer(box, q, order);
+  if(q.type==='ord'){
+    renderOrdPlayer(box, q, order);
+    if(dodge){
+      let ordDodge=2;
+      box.querySelectorAll('.ans').forEach(b=>{
+        const orig=b.onclick;
+        b.onclick=()=>{
+          if(ordDodge>0){
+            ordDodge--; sfx('boing');
+            b.style.transform=`translate(${Math.round((Math.random()-.5)*90)}px,${Math.round((Math.random()-.5)*40)}px)`;
+            toast('🏃 ปุ่มหนีนิ้ว!'); setTimeout(()=>{ b.style.transform=''; }, 600); return;
+          }
+          orig && orig();
+        };
+      });
+    }
+  }
 
   const card=$('#pWord').parentElement;
   card.style.filter=''; card.style.transform='';
   if(fog){ card.style.filter='blur(14px)'; setTimeout(()=>card.style.transition='filter .5s',50); setTimeout(()=>card.style.filter='',4000); }
   if(flip){ const sc=$('#scPlay'); sc.style.transform='rotate(180deg)'; setTimeout(()=>{sc.style.transition='transform .6s';sc.style.transform='';},5000); }
+  if(quake){ $('#scPlay').classList.add('quake-on'); setTimeout(()=>$('#scPlay').classList.remove('quake-on'), 5000); }
+  if(bugs) spawnBugsFx();
+  if(flash) spawnFlashlightFx();
 
   show('scPlay'); requestAnimationFrame(fitPlayerQuestion);
-  hideFlash(); sfx(hex?'hex':'q');
+  hideFlash(); sfx(hex?'meme':'q');
   if(P.bgmL && P.bgmL.length) playList(bgmEl(), P.bgmL, P.mShuf);
   const elapsed = r.startAt ? Math.max(0, Date.now()-r.startAt) : 0;
   startTimer(limit, elapsed);
@@ -3955,12 +4092,15 @@ function confetti(n=44){
 }
 function showHex(list){
   list = Array.isArray(list) ? list : [list];
-  const ps = list.map(h=>PRANKS.find(x=>x.id===h.t)||PRANKS[0]); sfx('hex');
+  const ps = list.map(h=>PRANKS.find(x=>x.id===h.t)||PRANKS[0]); sfx('meme');
   $('#hexIcon').textContent=ps.map(p=>p.e).join(' ');
-  $('#hexTitle').textContent='โดนแกล้ง! '+[...new Set(ps.map(p=>p.n))].join(' + ');
-  $('#hexBy').textContent='จาก '+list.map(h=>(h.by||'เพื่อนลึกลับ')+' '+(h.e||'😈')).join(', ');
+  const titles=[...new Set(ps.map(p=>p.n))].join(' + ');
+  const quip = PRANK_QUIPS[ps[0].id] || '';
+  $('#hexTitle').textContent='โดนแกล้ง! '+titles;
+  $('#hexBy').textContent='จาก '+list.map(h=>(h.by||'เพื่อนลึกลับ')+' '+(h.e||'😈')).join(', ') + (quip?' • '+quip:'');
   const b=$('#hexBanner'); b.style.opacity='1'; b.style.transform='translate(-50%,-50%) scale(1)';
   setTimeout(()=>{ b.style.opacity='0'; b.style.transform='translate(-50%,-50%) scale(.4)'; }, 2600);
+  if(P.gifNext && P.gifNext.pk) showMemeFloat(P.gifNext.pk, `😈 โดน ${titles}!`, 2100);
 }
 
 function startTimer(limit, elapsed=0){
@@ -4046,7 +4186,7 @@ function lockOut(){
 }
 
 function renderReveal(r){
-  clearInterval(P.timer); closePrankUI();
+  clearInterval(P.timer); clearPrankFx(); closePrankUI();
   const L = (r.res && r.res[P.id] && r.resQ===r.qIndex) ? r.res[P.id] : null;
   const last = L ? { q:r.qIndex, ok:!!L.ok, pts:L.p||0, c:L.c, st:L.s||0, total:L.t||0, x2:!!L.x2, sh:!!L.sh,
                      cut:L.cut||null, bonus:(r.current&&r.current.bonus)||null, loss:L.l||0, tb:L.tb||0,
@@ -4117,7 +4257,7 @@ function renderReveal(r){
   if(canPrank){
     $('#prankWhy').textContent = (r.qIndex%2===0)
       ? 'คุณเป็น 1 ใน 3 คนที่ตอบถูกเร็วที่สุด! เลือกเพื่อน 1 คนที่จะแกล้งในข้อถัดไป'
-      : 'ระบบสุ่มคุณให้ได้รับไอเทม! เลือกเพื่อน 1 คนที่จะแกล้งในข้อถัดไป';
+      : '🎁 กล่องกู้ชีพ / สุ่มพิเศษ! เลือกเพื่อน 1 คนที่จะแกล้งในข้อถัดไป';
     $('#prankDone').style.display='none';
     $('#btnPrank').disabled=false;
     if(P.hexAnnounced!==r.qIndex){ P.hexAnnounced=r.qIndex; sfx('prank'); }
@@ -4214,7 +4354,7 @@ function renderTeamLine(el, board, final){
 }
 
 function renderEnd(r){
-  clearInterval(P.timer); closePrankUI(); hideFlash(); document.body.classList.remove('fbok','fbno');
+  clearInterval(P.timer); clearPrankFx(); closePrankUI(); hideFlash(); document.body.classList.remove('fbok','fbno');
   stopMusic(bgmEl());
   if(!P.endPlayed){ P.endPlayed=true; sfx('podium'); confetti(70); if(P.endUrl) playEndMusic(P.endUrl); }
   const top=r.top||[];
@@ -4274,7 +4414,8 @@ function checkLock(){
   P.lockUntil = (P.qStartAt||Date.now()) + dur;
   if(Date.now() >= P.lockUntil) return;
   $('#lockBy').textContent = lk.map(x=>`${x.e||''} ${x.by||'เพื่อน'}`).join(', ');
-  $('#lockOv').classList.add('on'); sfx('hex');
+  $('#lockOv').classList.add('on'); sfx('siren');
+  if(P.gifNext && P.gifNext.pk) showMemeFloat(P.gifNext.pk, '👊 โดนสวนสักหมัดเต็มจอ!', 2200);
   clearInterval(P.lockT);
   const tick=()=>{
     const left=Math.max(0, P.lockUntil-Date.now());
@@ -4382,17 +4523,27 @@ $('#btnReroll').onclick=()=>{ rollTargets(); sfx('tap'); };
 const prankable = ()=>P.roster.filter(x=>x.id!==P.id && !(P.team && x.t===P.team));
 function rollTargets(){
   const all=prankable();
-  P.targetPool = shuffle(all).slice(0, TARGET_SHOW);
+  const sc=id=>(P.scores&&P.scores[id]&&P.scores[id].t)||0;
+  const byScore=[...all].sort((a,b)=>sc(b.id)-sc(a.id));
+  const leaders=byScore.filter(x=>sc(x.id)>0).slice(0,2);
+  const leaderIds=new Set(leaders.map(x=>x.id));
+  const rest=shuffle(all.filter(x=>!leaderIds.has(x.id)));
+  P.targetPool = [...leaders, ...rest].slice(0, TARGET_SHOW).map(x=>({
+    ...x, sc:sc(x.id), rk:byScore.findIndex(y=>y.id===x.id)+1
+  }));
   renderTargets();
 }
 function renderTargets(){
   const list=P.targetPool||[];
   $('#btnReroll').style.display = (prankable().length>TARGET_SHOW) ? '' : 'none';
-  $('#prankTargets').innerHTML = list.length ? list.map(x=>`
-    <div class="tcard" data-t="${x.id}">
+  $('#prankTargets').innerHTML = list.length ? list.map(x=>{
+    const crown = x.sc>0 && x.rk===1 ? '👑 เต็ง 1' : (x.sc>0 && x.rk===2 ? '🥈 รอง 1' : '😈 แกล้งคนนี้');
+    return `<div class="tcard${x.sc>0&&x.rk===1?' leader':''}" data-t="${x.id}">
       <div class="e">${esc(x.e)}</div>
       <div class="nm">${esc(x.n)}</div>
-      <div class="hit">😈 แกล้งคนนี้</div></div>`).join('')
+      ${x.sc>0?`<div class="sc">${x.sc.toLocaleString()} คะแนน</div>`:''}
+      <div class="hit">${crown}</div></div>`;
+  }).join('')
     : '<p class="muted">ยังไม่มีเพื่อน (ทีมอื่น) ให้แกล้งในห้องนี้</p>';
   $('#prankTargets').querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>sendPrank(el.dataset.t));
 }
@@ -4926,6 +5077,8 @@ async function goNext(){
   $('#pkList').innerHTML=(H.lastWinners||[]).map(w=>`<span class="chip">${esc(w)}</span>`).join('');
   $('#pkTotal').textContent=(H.lastWinners||[]).length;
   $('#pkUsed').textContent='0'; $('#pkFeed').innerHTML='';
+  $('#pkAlert').className='pk-alert'; $('#pkAlert').textContent='';
+  H.gangWarned=new Set(); H.revMeme=new Set();
   show('scHostPrank'); sfx('prank');
   H.unsubItems && H.unsubItems();
   H.revGrant = new Map();   // target -> จำนวนครั้งสะสมที่ส่งสิทธิ์ไปแล้วในรอบนี้
@@ -4943,6 +5096,23 @@ async function goNext(){
     const lastRev=new Map();
     all.forEach(v=>{ if(v.t==='revenge') lastRev.set(v.from, Math.max(lastRev.get(v.from)??-1, v.q)); });
     const hitNow=new Set(cur.filter(isPrank).map(v=>v.to));       // ได้สิทธิ์เฉพาะรอบที่โดนแกล้งจนครบ
+    const hitCnt=new Map();
+    cur.filter(isPrank).forEach(v=>hitCnt.set(v.to,(hitCnt.get(v.to)||0)+1));
+    let gangBest=null;
+    hitCnt.forEach((cnt,tid)=>{ if(cnt>=2 && (!gangBest || cnt>gangBest.cnt)) gangBest={tid,cnt}; });
+    if(gangBest){
+      const vp=H.players.get(gangBest.tid), vn=vp?`${vp.emoji||''} ${vp.name}`:'เพื่อน';
+      $('#pkAlert').textContent=`🚨 ข่าวด่วน! ${vn} โดนรุมแกล้ง ${gangBest.cnt} เด้ง!`;
+      $('#pkAlert').classList.add('on');
+      if(!H.gangWarned.has(gangBest.tid+':'+gangBest.cnt)){
+        H.gangWarned.add(gangBest.tid+':'+gangBest.cnt);
+        sfx('siren'); showHostGifMeme(`🚨 ${vn} โดนรุม ${gangBest.cnt} เด้ง!`, 2500);
+      }
+    }
+    cur.filter(v=>v.t==='revenge').forEach(v=>{
+      const rk=v.from+':'+v.q;
+      if(!H.revMeme.has(rk)){ H.revMeme.add(rk); sfx('siren'); showHostGifMeme(`👊 ${v.by||'เพื่อน'} สวนสักหมัดแล้ว!`, 2400); }
+    });
     hitNow.forEach(tid=>{
       if(!H.players.has(tid) || lastRev.get(tid)===nq) return;
       const ev=all.filter(v=>isPrank(v) && v.to===tid && v.q>(lastRev.get(tid)??-1));
@@ -5088,7 +5258,7 @@ async function doReveal(){
     });
   }
   H.lastSwaps=swapLog;
-  if(swapLog.length) toast(swapLog.join(' • '));
+  if(swapLog.length){ toast(swapLog.join(' • ')); showHostGifMeme('🔄 '+swapLog[0], 2600); }
 
   const results=[], fastList=[];
   H.players.forEach(p=>{
@@ -5163,7 +5333,10 @@ async function doReveal(){
                 : ((H.qIndex+1) % ev === 0);
   if(roundOn && H.qIndex < H.quiz.length-1 && H.players.size>1){
     if(H.qIndex%2===0) winners = fastList.sort((a,b)=>a.ms-b.ms).slice(0,3).map(x=>x.id);
-    else               winners = shuffle([...H.players.keys()]).slice(0,3);
+    else if(sorted.length>=4){
+      const mid=Math.ceil(sorted.length/2), low=shuffle(sorted.slice(mid).map(p=>p.id)), any=shuffle(sorted.map(p=>p.id));
+      winners=[...new Set([...low.slice(0,2), ...any])].slice(0,3);
+    } else winners = shuffle([...H.players.keys()]).slice(0,3);
     if(!winners.length) winners = shuffle([...H.players.keys()]).slice(0,3);
   }
   const winSet=new Set(winners);
@@ -5393,11 +5566,13 @@ async function endGame(){
 /* ---------- ฉายาท้ายเกม ---------- */
 async function computeAwards(arr){
   if(!arr.length) return [];
-  const sent=new Map(), recv=new Map(), rev=new Map();
+  const sent=new Map(), recv=new Map(), rev=new Map(), selfUsed=new Map(), swVictim=new Map();
   const s=await getDocs(collection(db,'rooms',H.pin,'items'));
   s.forEach(d=>{ const v=d.data()||{};
     if(PRANKS.some(p=>p.id===v.t) && v.to && v.to!==v.from){
       sent.set(v.from,(sent.get(v.from)||0)+1); recv.set(v.to,(recv.get(v.to)||0)+1); }
+    if(SELF_ITEMS.some(x=>x.id===v.t)) selfUsed.set(v.from,(selfUsed.get(v.from)||0)+1);
+    if(v.t==='swap' && v.to) swVictim.set(v.to,(swVictim.get(v.to)||0)+1);
     if(v.t==='revenge') rev.set(v.from,(rev.get(v.from)||0)+1);
   });
   const rankNow=new Map(arr.map((p,i)=>[p.id,i+1]));
@@ -5407,13 +5582,18 @@ async function computeAwards(arr){
                v:p=>`ตอบถูก ${p.correct||0}/${nQ} ข้อ`},
     {k:'fast', ic:'⚡', tt:'มือไวที่สุด',      f:p=>(p.okN||0)>=Math.max(2,Math.ceil(nQ*0.3)) ? -(p.msSum/p.okN) : null,
                v:p=>`ตอบถูกเฉลี่ย ${(p.msSum/p.okN/1000).toFixed(2)} วินาที`},
+    {k:'slow', ic:'🐢', tt:'ช้าแต่ชัวร์',       f:p=>(p.okN||0)>=Math.max(2,Math.ceil(nQ*0.3)) ? (p.msSum/p.okN) : null,
+               v:p=>`ตอบถูกเฉลี่ย ${(p.msSum/p.okN/1000).toFixed(2)} วินาที`},
     {k:'fire', ic:'🔥', tt:'สตรีคร้อนแรง',     f:p=>(p.best||0)>=3 ? p.best : null,
                v:p=>`ตอบถูกติดกัน ${p.best} ข้อ`},
     {k:'rise', ic:'🚀', tt:'ดาวรุ่งพุ่งแรง',    f:p=>{ const d=(p.worst||0)-rankNow.get(p.id); return d>=2 ? d : null; },
                v:p=>`ไต่จากอันดับ ${p.worst} ขึ้นมาอันดับ ${rankNow.get(p.id)}`},
     {k:'imp',  ic:'😈', tt:'จอมป่วนประจำห้อง', f:p=>sent.get(p.id)||null, v:p=>`แกล้งเพื่อน ${sent.get(p.id)} ครั้ง`},
+    {k:'angel',ic:'🕊️', tt:'สายบุญประจำห้อง',  f:p=>(!sent.has(p.id) && (selfUsed.get(p.id)||0)>=1) ? selfUsed.get(p.id) : null,
+               v:p=>`ใช้ไอเทมตัวเอง ${selfUsed.get(p.id)} ครั้ง ไม่แกล้งใครเลย`},
     {k:'tank', ic:'🥊', tt:'นักสู้ใจแกร่ง',     f:p=>(recv.get(p.id)||0)>=2 ? recv.get(p.id) : null,
                v:p=>`โดนแกล้ง ${recv.get(p.id)} ครั้งแต่ยังสู้`},
+    {k:'swv',  ic:'💸', tt:'ผู้บริจาคคะแนน',   f:p=>swVictim.get(p.id)||null, v:p=>`โดนสลับคะแนนไป ${swVictim.get(p.id)} ครั้ง`},
     {k:'rev',  ic:'👊', tt:'นักล้างแค้น',       f:p=>rev.get(p.id)||null, v:p=>`สวนสักหมัด ${rev.get(p.id)} ครั้ง`}
   ];
   if(H.teamN){
@@ -7464,17 +7644,20 @@ $('#btnEdPaste').onclick  = ()=>openCsvPaste('ed');
 $('#btnLsPaste').onclick  = ()=>openCsvPaste('ls');
 
 /* =======================================================================
-   🎞 GIF เด้งหลังตอบ (จอนักเรียน)
-   - รายการ: bank/settings.gifs = { on, dur, ok:[...], no:[...] }  (สูงสุดประเภทละ 5)
+   🎞 GIF เด้งหลังตอบ & มีมฮา ๆ (จอนักเรียน + จอโปรเจกเตอร์ครู)
+   - รายการ: bank/settings.gifs = { on, dur, ok:[...], no:[...], pk:[...] }  (ok/no สูงสุด 5, pk สูงสุด 8)
      แต่ละภาพ = { src:'https://...' }  หรือ  { id, n } = ไฟล์ที่อัปโหลด เก็บเป็น data URL แบ่งก้อน bank/gif_{id}_{i}
    - นักเรียนโหลดเฉพาะภาพที่สุ่มได้ตอนเริ่มข้อ (เก็บแคชไว้ ไม่โหลดซ้ำ)
    ======================================================================= */
-const GIF_MAX = 5, GIF_MAX_BYTES = 2*1024*1024, GIF_CHUNK = 900000;
+const GIF_MAX = 5, GIF_MEME_MAX = 8, GIF_MAX_BYTES = 2*1024*1024, GIF_CHUNK = 900000;
+const gifMax = k => k==='pk' ? GIF_MEME_MAX : GIF_MAX;
+const gifBoxId = k => k==='ok' ? '#gfOk' : (k==='no' ? '#gfNo' : '#gfPk');
 const GIFC = new Map();
-const gifCfg = ()=>{ const g = SYS.gifs = SYS.gifs || { on:1, dur:2.5, ok:[], no:[] };
-  g.ok = Array.isArray(g.ok)?g.ok:[]; g.no = Array.isArray(g.no)?g.no:[]; if(g.on===undefined) g.on=1; if(!g.dur) g.dur=2.5; return g; };
+const gifCfg = ()=>{ const g = SYS.gifs = SYS.gifs || { on:1, dur:2.5, ok:[], no:[], pk:[] };
+  g.ok = Array.isArray(g.ok)?g.ok:[]; g.no = Array.isArray(g.no)?g.no:[]; g.pk = Array.isArray(g.pk)?g.pk:[];
+  if(g.on===undefined) g.on=1; if(!g.dur) g.dur=2.5; return g; };
 const gifRef = x => x.src ? { src:x.src } : { id:x.id, n:x.n||1 };
-function gifRoomCfg(){ const g=gifCfg(); return (+g.on && (g.ok.length||g.no.length)) ? { on:1, dur:+g.dur||2.5, ok:g.ok.map(gifRef), no:g.no.map(gifRef) } : null; }
+function gifRoomCfg(){ const g=gifCfg(); return (+g.on && (g.ok.length||g.no.length||g.pk.length)) ? { on:1, dur:+g.dur||2.5, ok:g.ok.map(gifRef), no:g.no.map(gifRef), pk:g.pk.map(gifRef) } : null; }
 async function gifSrc(it){
   if(!it) return '';
   if(it.src) return it.src;
@@ -7486,17 +7669,18 @@ async function gifSrc(it){
 }
 function preImg(u){ return new Promise(res=>{ if(!u) return res(''); const im=new Image(); im.onload=()=>res(u); im.onerror=()=>res(''); im.src=u; }); }
 function gifPrep(){
-  const g=P.gifCfg; P.gifNext={ ok:'', no:'' };
+  const g=P.gifCfg; P.gifNext={ ok:'', no:'', pk:'' };
   if(!g || !+g.on) return;
-  ['ok','no'].forEach(k=>{ const L=g[k]||[]; if(!L.length) return;
+  ['ok','no','pk'].forEach(k=>{ const L=g[k]||[]; if(!L.length) return;
     const it=L[rnd(L.length)]; gifSrc(it).then(preImg).then(u=>{ if(P.gifNext) P.gifNext[k]=u; }).catch(()=>{}); });
 }
-function showGifUrl(u, ok, dur){
+function showGifUrl(u, kind, dur, customLab){
   if(!u) return false;
-  const pop=$('#gifPop');
+  const pop=$('#gifPop'), cls = kind==='pk' ? 'pk' : (kind ? 'ok' : 'no');
   clearTimeout(pop._t); clearTimeout(pop._t2);
-  $('#gpImg').src=u; $('#gpLab').textContent = ok ? 'ถูกต้อง! 🎉' : 'ยังไม่ถูกนะ';
-  pop.className='gifpop on '+(ok?'ok':'no');
+  $('#gpImg').src=u;
+  $('#gpLab').textContent = customLab || (cls==='pk' ? 'ฮาสุดจัด! 😈' : (cls==='ok' ? 'ถูกต้อง! 🎉' : 'ยังไม่ถูกนะ'));
+  pop.className='gifpop on '+cls;
   const hide=()=>{ pop.classList.add('out'); pop._t2=setTimeout(()=>{ pop.className='gifpop'; }, 360); };
   pop.onclick=()=>{ clearTimeout(pop._t); hide(); };
   pop._t=setTimeout(hide, Math.max(1, +dur||2.5)*1000);
@@ -7506,6 +7690,29 @@ function showGifPop(ok){
   const g=P.gifCfg; if(!g || !+g.on || !P.gifNext) return false;
   return showGifUrl(P.gifNext[ok?'ok':'no'], ok, g.dur);
 }
+function showMemeFloat(u, cap, dur=2100){
+  if(!u) return false;
+  const el=$('#memeFloat'); if(!el) return false;
+  clearTimeout(el._t);
+  $('#mfImg').src=u; $('#mfCap').textContent=cap||'😈 โดนแกล้งแล้วจ้า!';
+  el.classList.add('on');
+  el.onclick=()=>{ clearTimeout(el._t); el.classList.remove('on'); };
+  el._t=setTimeout(()=>el.classList.remove('on'), dur);
+  return true;
+}
+async function showHostGifMeme(cap, dur, manual){
+  const g=gifCfg();
+  if(!manual && !+g.on) return false;
+  const pool = g.pk.length ? g.pk : (manual ? [...g.ok,...g.no] : []);
+  if(!pool.length){
+    if(manual) toast('ยังไม่มี GIF มีม — อัปโหลดได้ที่แท็บ ตั้งค่า → GIF เด้งหลังตอบ & มีมฮา ๆ');
+    return false;
+  }
+  const u=await preImg(await gifSrc(pool[rnd(pool.length)]));
+  if(!u){ if(manual) toast('โหลดภาพ GIF ไม่สำเร็จ'); return false; }
+  if(manual) sfx('meme');
+  return showGifUrl(u, 'pk', dur || g.dur || 2.5, cap || '😂 มีมประจำห้อง!');
+}
 
 /* ---------- ฝั่งครู: จัดการ GIF ---------- */
 async function saveGifs(){ await setDoc(doc(db,'bank','settings'), { gifs:gifCfg(), updatedAt:Date.now() }, { merge:true }); }
@@ -7514,20 +7721,20 @@ function renderGifs(){
   const g=gifCfg();
   if(!$('#gfOk')) return;
   $('#gfOn').value = String(+g.on?1:0); $('#gfDur').value = String(g.dur);
-  ['ok','no'].forEach(k=>{
-    const box=$(k==='ok'?'#gfOk':'#gfNo'), L=g[k];
-    $(k==='ok'?'#gfOkN':'#gfNoN').textContent = `${L.length}/${GIF_MAX}`;
+  ['ok','no','pk'].forEach(k=>{
+    const box=$(gifBoxId(k)), L=g[k], max=gifMax(k);
+    $(gifBoxId(k)+'N').textContent = `${L.length}/${max}`;
     box.innerHTML = L.map((x,i)=>`<div class="gift"><img data-gk="${k}" data-gi="${i}" alt="">
         <button class="btn-no del" data-gdel="${k}:${i}" title="ลบ">✕</button><small>${esc(x.name || (x.src?'ลิงก์':'ไฟล์'))}</small></div>`).join('')
-      + (L.length<GIF_MAX ? `<div class="gift add"><button class="btn-ok" data-gup="${k}">⬆ อัปโหลด</button><button class="btn-ghost" data-glink="${k}">🔗 วางลิงก์</button></div>` : '');
+      + (L.length<max ? `<div class="gift add"><button class="btn-ok" data-gup="${k}">⬆ อัปโหลด</button><button class="btn-ghost" data-glink="${k}">🔗 วางลิงก์</button></div>` : '');
     box.querySelectorAll('img[data-gk]').forEach(im=>{ gifSrc(L[+im.dataset.gi]).then(u=>{ if(u) im.src=u; }); });
   });
   $$('[data-gup]').forEach(b=>b.onclick=()=>{ GF_KIND=b.dataset.gup; $('#gfFile').click(); });
   $$('[data-glink]').forEach(b=>b.onclick=async()=>{
-    const k=b.dataset.glink, u=(prompt('วางลิงก์รูป GIF (direct link ขึ้นต้น https://)')||'').trim(); if(!u) return;
+    const k=b.dataset.glink, max=gifMax(k), u=(prompt('วางลิงก์รูป GIF (direct link ขึ้นต้น https://)')||'').trim(); if(!u) return;
     if(!/^https:\/\//i.test(u)) return toast('ลิงก์ต้องขึ้นต้นด้วย https://');
     const ok=await preImg(u); if(!ok && !confirm('โหลดรูปจากลิงก์นี้ไม่ได้ (อาจไม่ใช่ direct link) — บันทึกไว้อยู่ดีหรือไม่?')) return;
-    const G=gifCfg(); if(G[k].length>=GIF_MAX) return toast('ครบ 5 ภาพแล้ว');
+    const G=gifCfg(); if(G[k].length>=max) return toast(`ครบ ${max} ภาพแล้ว`);
     G[k].push({ src:u, name:u.split('/').pop().split('?')[0].slice(0,60) });
     try{ await saveGifs(); renderGifs(); toast('เพิ่ม GIF แล้ว ✅'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); }
   });
@@ -7542,10 +7749,10 @@ function renderGifs(){
 }
 const readDataUrl = f => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(f); });
 $('#gfFile').onchange = async e=>{
-  const k=GF_KIND, G=gifCfg(); let files=[...e.target.files]; e.target.value='';
-  const room=GIF_MAX-G[k].length; if(room<=0) return toast('ครบ 5 ภาพแล้ว — ลบภาพเดิมก่อน');
+  const k=GF_KIND, G=gifCfg(), max=gifMax(k); let files=[...e.target.files]; e.target.value='';
+  const room=max-G[k].length; if(room<=0) return toast(`ครบ ${max} ภาพแล้ว — ลบภาพเดิมก่อน`);
   if(files.length>room){ toast(`เพิ่มได้อีก ${room} ภาพ — ใช้ ${room} ไฟล์แรก`); files=files.slice(0,room); }
-  const add=$(k==='ok'?'#gfOk':'#gfNo').querySelector('.gift.add'); add && add.classList.add('busy');
+  const add=$(gifBoxId(k)).querySelector('.gift.add'); add && add.classList.add('busy');
   let n=0;
   for(const f of files){
     if(!/^image\//.test(f.type)){ toast(f.name+' ไม่ใช่ไฟล์รูป'); continue; }
@@ -7564,10 +7771,13 @@ $('#gfFile').onchange = async e=>{
 };
 $('#gfOn').onchange = async ()=>{ gifCfg().on=+$('#gfOn').value; try{ await saveGifs(); toast(+gifCfg().on?'เปิด GIF หลังตอบแล้ว':'ปิด GIF หลังตอบแล้ว'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); } };
 $('#gfDur').onchange = async ()=>{ gifCfg().dur=+$('#gfDur').value; try{ await saveGifs(); toast('ตั้งเวลาแสดง GIF แล้ว'); }catch(e){ toast('บันทึกไม่สำเร็จ: '+e.message); } };
-const gfTest = async ok=>{ const L=gifCfg()[ok?'ok':'no']; if(!L.length) return toast('ยังไม่มี GIF ประเภทนี้');
-  const u=await preImg(await gifSrc(L[rnd(L.length)])); if(!showGifUrl(u, ok, gifCfg().dur)) toast('โหลดภาพไม่สำเร็จ'); else if(ok) confetti(); };
+const gfTest = async kind=>{ const k = kind==='pk' ? 'pk' : (kind?'ok':'no'); const L=gifCfg()[k]; if(!L.length) return toast('ยังไม่มี GIF ประเภทนี้');
+  const u=await preImg(await gifSrc(L[rnd(L.length)])); if(!showGifUrl(u, kind, gifCfg().dur)) toast('โหลดภาพไม่สำเร็จ'); else if(kind===true) confetti(); };
 $('#gfTestOk').onclick = ()=>gfTest(true);
 $('#gfTestNo').onclick = ()=>gfTest(false);
+$('#gfTestPk').onclick = ()=>gfTest('pk');
+$('#btnHostMeme').onclick = ()=>showHostGifMeme('😂 มีมประจำห้อง!', null, true);
+$('#btnPrankMeme').onclick = ()=>showHostGifMeme('😈 ช่วงกลั่นแกล้งสุดป่วน!', null, true);
 
 /* =======================================================================
    🔗 แชร์ลิงก์บทเรียน
