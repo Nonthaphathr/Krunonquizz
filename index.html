@@ -744,6 +744,17 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
 .flashmask{position:fixed;inset:0;z-index:71;pointer-events:none;
   background:radial-gradient(circle 98px at var(--fx,50%) var(--fy,42%),transparent 0%,rgba(6,2,18,.96) 100%)}
 .ans.dodging{transition:transform .16s cubic-bezier(.2,1.6,.4,1)}
+.ver-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fde047;font-family:'Mitr',sans-serif;
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;box-shadow:none;
+  display:inline-flex;align-items:center;gap:4px;vertical-align:middle;transition:background .15s,transform .15s}
+.ver-btn:hover{background:rgba(250,204,21,.22);transform:translateY(-1px)}
+.ver-list{display:grid;gap:12px}
+.ver-item{background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}
+.ver-item.cur{border-color:#fde047;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(217,70,239,.14))}
+.ver-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ver-title{font-family:'Mitr';font-size:16px;font-weight:600;margin-top:6px;color:#fff}
+.ver-ul{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:14px;color:rgba(255,255,255,.9)}
+.ver-ul li+li{margin-top:3px}
 .gifgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:8px 0 6px}
 .gift{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16)}
 .gift img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1003,7 +1014,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     </div>
     <button class="btn-lg btn-ok" id="btnGoJoin">เข้าร่วมเกม</button>
   </div>
-  <div class="credit"><span class="bCredit">พัฒนาโดยครูนนทพัทธ์ หิรัญเรือง</span><br>
+  <div class="credit"><span class="bCredit">พัฒนาโดยครูนนทพัทธ์ หิรัญเรือง</span> • <button type="button" class="ver-btn" data-ver-open title="ดูรายละเอียดการอัปเดต"></button><br>
     <a href="#host" style="color:rgba(255,255,255,.55)">◀ กลับหน้าครู/ผู้ดูแลระบบ</a>
   </div>
 </section>
@@ -1214,6 +1225,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     <button class="btn-lg btn-ghost" id="btnAdminBack" style="margin-top:10px">👦 ฉันเป็นนักเรียน — เข้าร่วมเกม</button>
     <p class="muted center" style="margin-top:12px">🔒 รหัสผ่านถูกตรวจที่เซิร์ฟเวอร์ — เครื่องที่เข้าสำเร็จแล้วจะจำไว้จนกว่าจะกด “ออกจากระบบ”<br>
       ตั้ง/เปลี่ยนรหัสได้ที่แท็บ 💾 สำรอง &amp; ความปลอดภัย</p>
+    <div class="center" style="margin-top:10px"><button type="button" class="ver-btn" data-ver-open title="ดูรายละเอียดการอัปเดต"></button></div>
   </div>
 </section>
 
@@ -1223,6 +1235,7 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
     <div class="adm-brand"><span class="adm-logo">🎯</span>
       <div><b class="bName">KrunonQuizz</b><small>แผงควบคุมครู</small></div></div>
     <div class="adm-topr">
+      <button type="button" class="ver-btn" data-ver-open title="ดูรายละเอียดการอัปเดต"></button>
       <span class="badge" id="admSetBadge">📚 0 ชุด</span>
       <button class="btn-sm btn-no" id="btnLogout">🚪 ออกจากระบบ</button>
     </div>
@@ -2606,6 +2619,18 @@ body:has(#scHostMenu.on) .fixctl,body:has(#scLesson.on) .fixctl{display:none!imp
       <button class="btn-ghost" id="cpClip" type="button">📋 วางจากคลิปบอร์ด</button>
       <button class="btn-ok grow" id="cpGo" type="button">⬆ นำเข้าข้อสอบ</button>
     </div>
+  </div>
+</div></div>
+
+<!-- ===== 🆕 เวอร์ชันและรายละเอียดการอัปเดต ===== -->
+<div id="mVersion" class="ovl"><div class="sheet" style="max-width:680px">
+  <div class="row between" style="margin-bottom:10px">
+    <h2 style="margin:0">🆕 ประวัติการอัปเดต <span class="badge ok" id="verCurBadge">v4.2</span></h2>
+    <button class="btn-sm btn-ghost" id="verClose" type="button">✕ ปิด</button>
+  </div>
+  <div class="card">
+    <p class="muted" style="margin-top:0">รายละเอียดความสามารถใหม่และการปรับปรุงของ <b class="bName">KrunonQuizz</b></p>
+    <div class="ver-list" id="verBody"></div>
   </div>
 </div></div>
 
@@ -5474,7 +5499,7 @@ $('#qrBox2').onclick=()=>openQrFull(H.pin);
 $('#qrFull').onclick=()=>$('#qrFull').classList.remove('on');
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ $('#qrFull').classList.remove('on'); $('#promptModal').classList.remove('on');
-    ['mBankPick','mSlidePrompt','mGuide','mTchPl','mCsvPaste','mShare'].forEach(id=>$('#'+id).classList.remove('on'));
+    ['mBankPick','mSlidePrompt','mGuide','mTchPl','mCsvPaste','mShare','mVersion'].forEach(id=>$('#'+id).classList.remove('on'));
     if($('#mPreview').classList.contains('on') && !document.fullscreenElement && !document.querySelector('.kqd.fs')) $('#pvClose').click(); }
   if($('#introModal').classList.contains('on')){
     if(e.key==='ArrowRight') $('#iNext').click();
@@ -7962,6 +7987,76 @@ $('#fqCount').onclick = async ()=>{
 fqResetText(); setInterval(()=>{ if($('#tabSys') && !$('#tabSys').classList.contains('hide')) fqResetText(); }, 60000);
 
 buildDefForms();
+
+/* =======================================================================
+   🆕 ข้อมูลเวอร์ชัน & Modal ประวัติการอัปเดต
+   ======================================================================= */
+const APP_VER = 'v4.2';
+const APP_VER_DATE = '15 ธ.ค. 2569';
+const APP_UPDATES = [
+  {
+    ver: 'v4.2', date: '15 ธ.ค. 2569', tag: 'ล่าสุด',
+    title: 'โหมดแกล้งสายฮา & GIF มีมป่วนห้องเรียน',
+    items: [
+      '🪰 เพิ่มไอเทมแกล้งใหม่ 4 แบบ: แมลงวันบุก (ต้องตบไล่ 5 ตัว), ปุ่มซิ่งหนี, ไฟฉายส่องกบ และแผ่นดินไหว',
+      '😈 เพิ่มระบบอัปโหลด GIF มีมโดนแกล้ง (สูงสุด 8 ภาพ) เด้งลอยมุมบนจอนักเรียนและเด้งขึ้นจอโปรเจกเตอร์ครู',
+      '🎞 เพิ่มปุ่ม "มีม!" / "ยิงมีม!" บนจอครู พร้อมแจ้งเตือนข่าวด่วน + เสียงไซเรนเมื่อมีคนโดนรุมแกล้ง 2 เด้งขึ้นไป',
+      '👑 ล็อกเป้าเต็ง 1–2 ในหน้าเลือกเป้าหมาย พร้อมกล่องกู้ชีพคนท้ายตารางและฉายาท้ายเกมใหม่ (สายบุญประจำห้อง, ช้าแต่ชัวร์, ผู้บริจาคคะแนน)',
+      '🆕 เพิ่มป้ายเลขเวอร์ชันที่คลิกเปิดดูรายละเอียดการอัปเดตได้ทุกหน้าหลักและแผงควบคุมครู'
+    ]
+  },
+  {
+    ver: 'v4.1', date: '6 ธ.ค. 2569',
+    title: 'ติดตามโควตา Firestore & การ์ดพลิกตามครู',
+    items: [
+      '📊 เพิ่มการ์ดสถานะโควตา Firestore รายวัน กราฟรายชั่วโมง เวลารีเซ็ต และตัวนับจำนวนเอกสารในแต่ละคอลเล็กชัน',
+      '🃏 ปรับการ์ดพลิกในสไลด์ให้ขยายสูงพอดีข้อความไม่ตกขอบ และซิงก์จังหวะพลิกตามครูบนจอนักเรียน'
+    ]
+  },
+  {
+    ver: 'v4.0', date: '6 ธ.ค. 2569',
+    title: 'โหมดสอน & ติว + แชร์ลิงก์บทเรียน + GIF หลังตอบ',
+    items: [
+      '📖 เพิ่มโหมดสอน & ติว (สไลด์ Interactive + Quiz), ค่าเริ่มต้นแผงควบคุม และห้องที่บันทึกไว้',
+      '🔗 เพิ่มระบบแชร์ลิงก์ครู (#teach=) และลิงก์นักเรียน (#lesson=) พร้อมนำเข้าข้อสอบแบบวาง CSV/แท็บจาก Excel/Sheets',
+      '🎞 เพิ่มระบบ GIF เด้งหลังตอบ (ถูก/ผิด ประเภทละ 5 ภาพ) และปรับระบบเพลงประกอบบนหน้าสอนฝั่งครู'
+    ]
+  },
+  {
+    ver: 'v3.5', date: '13 พ.ย. 2569',
+    title: 'มอบหมายงานแบบทดสอบ & ตรวจกระดาษคำตอบ (OMR)',
+    items: [
+      '📝 เพิ่มโหมดมอบหมายงานทำข้อสอบผ่านลิงก์พร้อมระบบตรวจจับการสลับแท็บ',
+      '🧾 เพิ่มระบบพิมพ์กระดาษคำตอบ A4 และสแกนตรวจด้วยกล้องหรืออัปโหลด PDF/รูปภาพหลายแผ่นอัตโนมัติ'
+    ]
+  }
+];
+function renderVersionModal(){
+  const body=$('#verBody');
+  if(!body || body.dataset.ready) return;
+  body.innerHTML = APP_UPDATES.map((u,i)=>`
+    <div class="ver-item${i===0?' cur':''}">
+      <div class="ver-head">
+        <div><span class="badge ${i===0?'ok':''}">${esc(u.ver)}</span> ${u.tag?`<span class="badge newb">${esc(u.tag)}</span>`:''}</div>
+        <small class="muted">${esc(u.date)}</small>
+      </div>
+      <div class="ver-title">${esc(u.title)}</div>
+      <ul class="ver-ul">${u.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    </div>`).join('');
+  body.dataset.ready='1';
+}
+function openVersionModal(){
+  renderVersionModal();
+  if($('#verCurBadge')) $('#verCurBadge').textContent = `${APP_VER} • ${APP_VER_DATE}`;
+  $('#mVersion').classList.add('on');
+  sfx('tap');
+}
+$$('[data-ver-open]').forEach(btn=>{
+  btn.textContent = `🆕 ${APP_VER}`;
+  btn.onclick = openVersionModal;
+});
+$('#verClose').onclick = ()=>$('#mVersion').classList.remove('on');
+$('#mVersion').onclick = e=>{ if(e.target===$('#mVersion')) $('#mVersion').classList.remove('on'); };
 
 function route(){
   const h=location.hash||'';
