@@ -8439,7 +8439,7 @@ const APP_UPDATES = [
       '🪪 ผู้เล่นการ์ด QR ไม่ถูกเลือกเป็นเป้าแกล้งหน้าจอ (ยังโดน “ตัดแต้ม” ได้) เพื่อนจึงไม่เสียสิทธิ์ฟรี',
       '📱 ตั้งค่า → ตัวอย่างหน้าจอบนมือถือ: ดูหน้าจอผู้เล่นปกติ / 2 คน / เครื่องสแกน / หน้าตั้งชื่อ ทุกขั้นตอน และกดลองการแกล้งได้',
       '🎟️ พิมพ์ตั๋ว QR เข้าห้องแบบมีเลขกำกับ 12–24 ใบต่อ A4 พร้อมโลโก้ (ปุ่มอยู่ในห้องรอ)',
-      '🔒 ทุกฟีเจอร์ใช้กฎความปลอดภัยเดิม ไม่ต้องอัปเดต firestore.rules'
+      '🔒 firestore.rules v4.3: โหมด 2 คนแกล้ง/สวนเพื่อนคนเดียวกันในรอบเดียวกันได้ทั้ง 2 ฝั่ง (ถ้ายังไม่เผยแพร่กฎใหม่ ระบบยังทำงานได้ แต่นับเพียงครั้งเดียว)'
     ]
   },
   {
@@ -8928,6 +8928,13 @@ function duoPrankPanel(i, force, note){
     else { s.pick={kind:'swap'}; duoPrankPanel(i,true); } });
 }
 function duoDone(i, msg){ const s=MP.seats[i]; s.pick=null; s.panel='done'; s.doneMsg=msg; duoPrankPanel(i,true); }
+// ช่องเก็บการแกล้ง/การล็อกบนเอกสารเพื่อน: ฝั่งที่ 1 = <uid>, ฝั่งที่ 2 = <uid>_2 (ต้องใช้ firestore.rules v4.3)
+// ถ้ากฎบนเซิร์ฟเวอร์ยังเป็นรุ่นเก่า (ปฏิเสธ <uid>_2) จะลองใหม่ด้วยช่อง <uid> ให้อัตโนมัติ
+async function duoSlotWrite(i, fn){
+  if(i===0) return fn(UID);
+  try{ return await fn(UID+'_2'); }
+  catch(e){ if(!isDenied(e)) throw e; console.warn('rules v4.3 ยังไม่เผยแพร่ — ใช้ช่องเดิม'); return fn(UID); }
+}
 async function duoSelfItem(i, id){
   const s=MP.seats[i], r=MP.room||{}, nq=duoNq(r); if(!duoHasToken(s,r)) return;
   try{
@@ -8941,12 +8948,12 @@ async function duoSendPrank(i, t, x){
   const s=MP.seats[i], r=MP.room||{}, nq=duoNq(r); if(!duoHasToken(s,r)) return;
   sfx('prank');
   try{
-    if(!MP.demo){
+    if(!MP.demo) await duoSlotWrite(i, slot=>{
       const b=writeBatch(db);
       b.set(doc(db,'rooms',MP.pin,'items',`q${nq}_${s.id}_${t==='cut'?'cut':'prank'}`), { q:nq, t, to:x.id, from:s.id, by:s.name, uid:UID });
-      b.update(doc(db,'rooms',MP.pin,'players',x.id), { [`hexes.${UID}`]:{ t, by:s.name, e:s.emoji, q:nq, pid:s.id } });
-      await b.commit();
-    }
+      b.update(doc(db,'rooms',MP.pin,'players',x.id), { [`hexes.${slot}`]:{ t, by:s.name, e:s.emoji, q:nq, pid:s.id } });
+      return b.commit();
+    });
     s.hexUsed=r.tokenQ;
     duoDone(i, `แกล้ง ${x.n} แล้ว! ทำงานข้อถัดไป 😈`);
   }catch(e){ toast('ส่งไม่สำเร็จ: '+e.message); }
@@ -8962,13 +8969,13 @@ async function duoSwap(i, kind, x){
 async function duoRevenge(i){
   const s=MP.seats[i], rv=(s.me||{}).revenge; if(!rv || s.revUsed===rv.q) return;
   try{
-    if(!MP.demo){
+    if(!MP.demo) await duoSlotWrite(i, slot=>{
       const b=writeBatch(db);
-      (rv.from||[]).forEach(id=> b.update(doc(db,'rooms',MP.pin,'players',id), { [`locks.${UID}`]:{ q:rv.q, by:s.name, e:s.emoji, pid:s.id } }));
+      (rv.from||[]).forEach(id=> b.update(doc(db,'rooms',MP.pin,'players',id), { [`locks.${slot}`]:{ q:rv.q, by:s.name, e:s.emoji, pid:s.id } }));
       b.set(doc(db,'rooms',MP.pin,'items',`q${rv.q}_${s.id}_revenge`),
         { q:rv.q, t:'revenge', to:(rv.from||[])[0]||'', tos:rv.from||[], names:rv.names||[], from:s.id, by:s.name, uid:UID });
-      await b.commit();
-    }
+      return b.commit();
+    });
     s.revUsed=rv.q; sfx('hex'); duoNote(i,'👊 สวนสำเร็จ! คนแกล้งโดนล็อกจอข้อถัดไป');
     duoPrankPanel(i,true);
   }catch(e){ toast('ส่งไม่สำเร็จ: '+e.message); }
