@@ -1169,6 +1169,82 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
 .cd-prev .pc .bd b{font-size:24px;line-height:1} .cd-prev .pc .bd span{font-size:18px}
 .cd-prev .pc .mn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px}
 .cd-prev .pc img{width:66px;height:66px;image-rendering:pixelated}
+/* ---------- v4.3.1: เอฟเฟกต์แกล้ง/ไอเทมรายฝั่ง (โหมด 2 คน) ---------- */
+.dh-body{transform-origin:50% 50%}
+.dfx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.dfx-ban{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);z-index:3;text-align:center;
+  background:linear-gradient(135deg,#7c3aed,#db2777);border:2px solid #fde047;border-radius:18px;padding:12px 18px;
+  box-shadow:0 14px 36px rgba(0,0,0,.5);animation:pop .35s ease;transition:opacity .35s,transform .35s;max-width:86%}
+.dfx-ban .ic{font-size:clamp(30px,7vmin,50px);line-height:1}
+.dfx-ban b{display:block;font-family:'Mitr';font-size:clamp(15px,3.4vmin,22px)}
+.dfx-ban small{display:block;font-size:12.5px;opacity:.9}
+.dfx-ban.out{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.dfx-note{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);background:rgba(20,8,50,.92);border-radius:99px;
+  padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;animation:pop .25s ease}
+.dfx-hint{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:2;background:rgba(220,38,38,.92);
+  font-family:'Mitr';font-size:14px;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.dfx-bug{position:absolute;pointer-events:auto;font-size:clamp(34px,8vmin,52px);padding:6px;cursor:pointer;user-select:none;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:left .55s ease,top .55s ease;transform:translate(-50%,-50%)}
+.dfx-flash{position:absolute;inset:0;background:radial-gradient(circle 78px at var(--fx,50%) var(--fy,45%),transparent 0%,rgba(6,2,18,.96) 100%)}
+.dh.dq .dh-body{animation:kqQuake .14s infinite}
+.dh-plock{position:absolute;inset:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:rgba(127,29,29,.88);backdrop-filter:blur(4px);text-align:center;padding:12px}
+.dh-plock .ic{font-size:clamp(36px,9vmin,64px)} .dh-plock b{font-family:'Mitr';font-size:clamp(18px,4vmin,26px)}
+.dh-plock b.n{font-size:clamp(30px,8vmin,54px);color:#fde047}
+.dp{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.dp-cnt{align-self:center;font-size:13px;background:rgba(0,0,0,.3);padding:4px 12px;border-radius:99px}
+.dp-cnt b{color:#fde047;font-family:'Mitr'}
+.dp-h{font-family:'Mitr';font-weight:600;font-size:clamp(15px,3.2vmin,19px);text-align:center}
+.dp-sub{text-align:center;font-size:13px;color:var(--muted)}
+.dp-self{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dp-self button{padding:8px;border-radius:12px;font-size:14px;background:linear-gradient(135deg,#0d9488,#22c55e)}
+.dp-self button:last-child{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.dp-self small{display:block;font-size:11px;font-weight:400;opacity:.9}
+.dp-pk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dp-pk button{padding:7px 4px;border-radius:12px;font-size:12.5px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dp-pk button span{font-size:22px}
+.dp-pk .pk0{background:linear-gradient(135deg,#dc2626,#f87171)} .dp-pk .pk1{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.dp-pk .pk2{background:linear-gradient(135deg,#d97706,#fbbf24)} .dp-pk .pk3{background:linear-gradient(135deg,#16a34a,#4ade80)}
+.dp-rev{background:linear-gradient(135deg,#b91c1c,#f97316);border:2px solid #fde047;animation:wob .5s infinite alternate;font-size:16px}
+.dp-rev small{display:block;font-size:12px;font-weight:400}
+.dp-swap{background:linear-gradient(135deg,#d97706,#fbbf24);font-size:15px}
+.dp-tg{display:grid;gap:6px}
+.dp-tg button{display:flex;align-items:center;gap:8px;text-align:left;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);box-shadow:none;font-size:15px}
+.dp-tg .e{font-size:22px} .dp-tg .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-tg .n i{font-style:normal;font-size:12px;color:#fde047} .dp-tg .s{font-family:'Mitr';color:#fde047;font-size:13px}
+.dp-back{align-self:center}
+.dp-done{text-align:center;font-size:14px;background:rgba(34,197,94,.22);border:1px solid #4ade80;border-radius:12px;padding:7px 10px}
+body.kq-demo .fixctl{display:none!important}
+
+/* ---------- 📱 ตัวอย่างหน้าจอ (ตั้งค่า) ---------- */
+.dv-ctl{display:flex;flex-direction:column;gap:8px}
+.dv-ctl .row{gap:8px;flex-wrap:wrap;align-items:center}
+.dv-ctl .lb{font-size:13px;color:var(--muted);min-width:64px}
+.dv-stage{position:relative;width:100%;margin-top:12px;display:flex;justify-content:center;overflow:hidden}
+.dv-device{position:absolute;top:0;left:50%;margin-left:0;transform-origin:top center;translate:-50% 0;
+  background:#0b0618;border-radius:34px;padding:12px;box-shadow:0 0 0 2px #2b2240,0 24px 60px rgba(0,0,0,.55)}
+.dv-device.land{border-radius:28px}
+.dv-device iframe{display:block;border:0;border-radius:24px;background:#2e1065}
+.dv-fx{display:flex;flex-wrap:wrap;gap:6px}
+.dv-fx button{font-size:13px;padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.12);box-shadow:none}
+.dv-fx button:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- 🎟️ ตั๋ว QR เข้าห้อง (ตัวอย่างในหน้าต่าง) ---------- */
+.tk-prev{background:#e5e7eb;border-radius:14px;padding:14px;display:flex;justify-content:center;margin-top:10px}
+.tk-prev .tk{width:99mm;height:47mm;display:flex;background:#fff;color:#111;border-radius:6px;overflow:hidden;font-family:Sarabun,'Noto Sans Thai',sans-serif;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);transform-origin:top center}
+.tk-prev .stub{width:17mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(160deg,#7c3aed,#db2777);border-right:2px dashed #fff}
+.tk-prev .stub small{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg);margin-bottom:6px}
+.tk-prev .stub b{font-size:24px;font-family:Arial,sans-serif}
+.tk-prev .main{flex:1;min-width:0;padding:8px 11px;display:flex;flex-direction:column;gap:4px;background:radial-gradient(circle at 100% 0,rgba(124,58,237,.10),transparent 55%),#fff}
+.tk-prev .hd{display:flex;align-items:center;gap:7px} .tk-prev .lg{width:30px;height:30px;object-fit:contain;border-radius:7px}
+.tk-prev .lg.ph{display:grid;place-items:center;background:#f3e8ff;font-size:17px}
+.tk-prev .bn b{display:block;font-size:14px;color:#4c1d95;line-height:1.1} .tk-prev .bn small{display:block;font-size:10.5px;color:#6b7280}
+.tk-prev .bd{flex:1;display:flex;align-items:center;gap:8px;min-height:0} .tk-prev .tx{flex:1}
+.tk-prev .tx small{font-size:10px;color:#6b7280} .tk-prev .pin{font:700 26px Arial,sans-serif;letter-spacing:1px}
+.tk-prev .how{font-size:10px;color:#4b5563;line-height:1.35}
+.tk-prev .qr{height:100%;max-height:112px;aspect-ratio:1;image-rendering:pixelated}
+.tk-prev .tk.sm .how{display:none}
 </style>
 </head>
 <body>
@@ -1760,6 +1836,19 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
   <div id="tabSys" class="tabpane hide">
     <div class="pghead"><div><h2>⚙️ ตั้งค่า</h2><p class="muted">ค่าเริ่มต้นของแผงควบคุม และเสียง/เพลงประกอบ</p></div></div>
     <div class="card sect">
+      <div class="sect-h"><span class="si">📱</span><div><b>ตัวอย่างหน้าจอบนมือถือ</b><small>จำลองหน้าจอนักเรียนแต่ละแบบ ลองกดเล่นและทดลองการแกล้งได้ — ไม่บันทึกข้อมูลจริง</small></div></div>
+      <div class="dv-ctl">
+        <div class="row"><span class="lb">อุปกรณ์</span><div class="seg" id="dvDevSeg"><button type="button" data-v="phone" class="on">📱 มือถือแนวตั้ง</button><button type="button" data-v="phoneL">📱 แนวนอน</button><button type="button" data-v="tab">📲 แท็บเล็ต</button><button type="button" data-v="tabL">📲 แท็บเล็ตแนวนอน</button></div></div>
+        <div class="row"><span class="lb">หน้าจอ</span><div class="seg" id="dvScreenSeg"><button type="button" data-v="duo" class="on">👥 2 คนเครื่องเดียว</button><button type="button" data-v="solo">👤 ผู้เล่นปกติ</button><button type="button" data-v="scan">🪪 เครื่องสแกนการ์ด</button><button type="button" data-v="join">✏️ หน้าตั้งชื่อ</button></div></div>
+        <div class="row"><span class="lb">ขั้นตอน</span><div class="seg" id="dvStageSeg"><button type="button" data-v="lobby">ห้องรอ</button><button type="button" data-v="question" class="on">คำถาม</button><button type="button" data-v="reveal">เฉลย</button><button type="button" data-v="prank">ช่วงไอเทม</button><button type="button" data-v="ended">จบเกม</button></div></div>
+        <div class="row"><span class="lb">ชนิดข้อ</span><div class="seg" id="dvTypeSeg"><button type="button" data-v="mc" class="on">ปรนัย 4 ตัวเลือก</button><button type="button" data-v="tf">ถูก/ผิด</button><button type="button" data-v="ord">เรียงลำดับ</button></div></div>
+        <div id="dvFxRow"><div class="row"><span class="lb">ลองแกล้ง</span><div class="seg" id="dvSeat"><button type="button" data-v="0" class="on">ฝั่งผู้เล่น 1</button><button type="button" data-v="1">ฝั่งผู้เล่น 2</button></div>
+          <button type="button" class="btn-sm btn-ghost" id="dvReload">↻ รีเซ็ตตัวอย่าง</button></div>
+          <div class="dv-fx" id="dvFx" style="margin-top:8px"></div></div>
+      </div>
+      <div class="dv-stage" id="dvStage"><div class="dv-device" id="dvDevice"><iframe id="dvFrame" title="ตัวอย่างหน้าจอนักเรียน"></iframe></div></div>
+    </div>
+    <div class="card sect">
       <div class="sect-h"><span class="si">🎛</span><div><b>ค่าเริ่มต้นของแผงควบคุม</b><small>เปิดแผงควบคุมครั้งใด ระบบตั้งค่าเหล่านี้ให้อัตโนมัติ (ใช้กับทุกเครื่องที่เข้าระบบครู)</small></div></div>
       <div class="seg" id="defSeg"><button type="button" data-ds="G" class="on">🎮 ห้องเกม</button><button type="button" data-ds="T">📖 สอน&amp;ติว</button><button type="button" data-ds="A">📝 มอบหมายงาน</button><button type="button" data-ds="O">🏠 ทั่วไป</button></div>
       <div id="defG" class="defp cfg-grid"></div>
@@ -2188,6 +2277,7 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
       <div class="center" style="flex:0 0 auto">
         <div id="qrBox" title="คลิกเพื่อขยายเต็มจอ"></div>
         <div class="muted" style="margin-top:8px">สแกนเพื่อเข้าเล่น — <b>คลิกที่ QR เพื่อขยายเต็มจอ</b></div>
+        <button class="btn-sm btn-ghost" id="btnTickets" type="button" style="margin-top:8px">🎟️ พิมพ์ตั๋ว QR เข้าห้อง</button>
       </div>
     </div>
     <p class="muted center" id="lobbySetInfo" style="margin-top:10px"></p>
@@ -2949,6 +3039,24 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
     <div class="row" style="gap:8px"><input id="rsNo" inputmode="numeric" placeholder="เลขการ์ด เช่น 12" style="flex:1">
       <button class="btn-sm btn-ok" id="rsNoAdd" type="button">เพิ่ม</button></div>
     <div class="rs-grid" id="rsGrid"></div>
+  </div>
+</div></div>
+
+
+<!-- ===== 🎟️ ตั๋ว QR เข้าห้อง ===== -->
+<div id="mTicket" class="ovl"><div class="sheet" style="max-width:640px">
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">🎟️ พิมพ์ตั๋ว QR เข้าห้อง <span class="badge" id="tkPinTxt"></span></h2>
+    <button class="btn-sm btn-ghost" id="tkClose" type="button">✕ ปิด</button></div>
+  <div class="card">
+    <p class="muted" style="margin-top:0">ตั๋วมีเลขกำกับ แจกนักเรียนคนละใบ สแกนแล้วเข้าห้องนี้ได้ทันที (ใช้ได้เฉพาะห้องนี้) • โลโก้และชื่อระบบดึงจาก “แบรนด์ระบบ”</p>
+    <div class="cfg-grid">
+      <div class="field"><label>จำนวนตั๋ว</label><input id="tkCount" type="number" min="1" max="300" placeholder="30"></div>
+      <div class="field"><label>ข้อความใต้ชื่อระบบ</label><input id="tkTitle" maxlength="60" placeholder="เช่น ชุดข้อสอบ / ชั้น ม.1/2"></div>
+    </div>
+    <div class="field"><label>ขนาด/จำนวนต่อหน้า A4</label>
+      <div class="seg" id="tkLay"><button type="button" data-v="s12" class="on">12 ใบ/หน้า</button><button type="button" data-v="s16">16 ใบ/หน้า</button><button type="button" data-v="s24">24 ใบ/หน้า (เล็ก)</button></div></div>
+    <div class="tk-prev" id="tkPrev"></div>
+    <button class="btn-lg" id="tkPrint" type="button" style="margin-top:14px">🖨️ พิมพ์ตั๋ว</button>
   </div>
 </div></div>
 
@@ -4159,7 +4267,7 @@ $('#btnGoJoin').onclick = async ()=>{
         }
       }catch(e){}
     }
-    $('#joinPinTxt').textContent=pin;
+    $('#joinPinTxt').textContent = pin + (JOIN_TICKET ? ` • 🎟️ ตั๋วเลขที่ ${JOIN_TICKET}` : '');
     $('#joinHint').style.display = ['lobby','teach'].includes(P.roomStatus) ? 'none' : 'block';
     show('scJoin');
   }catch(e){ toast('เชื่อมต่อไม่สำเร็จ: '+e.message); }
@@ -4854,9 +4962,11 @@ function openItemModal(auto){
   $('#prankTypes').innerHTML = PRANKS.map((p,i)=>`<button class="ans a${i%4}" data-p="${p.id}">
     <span>${p.e} ${p.n}<small style="display:block;font-weight:400;font-size:13px">${p.d}</small></span></button>`).join('');
   $('#prankTypes').querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+    const wasCut = prankPick==='cut';
     prankPick=b.dataset.p;
     $('#prankTypes').querySelectorAll('.ans').forEach(x=>x.classList.remove('right'));
-    b.classList.add('right'); renderTargets();
+    b.classList.add('right');
+    if(wasCut !== (prankPick==='cut')) rollTargets(); else renderTargets();
   });
   rollTargets();
   $('#prankModal').style.display='block';
@@ -4866,7 +4976,8 @@ $('#btnPrank').onclick=()=>openItemModal(false);
 $('#prankClose').onclick=()=>{ $('#prankModal').style.display='none'; };
 $('#btnReroll').onclick=()=>{ rollTargets(); sfx('tap'); };
 
-const prankable = ()=>P.roster.filter(x=>x.id!==P.id && !(P.team && x.t===P.team));
+// 🪪 ผู้เล่นการ์ด QR ไม่มีจอให้แกล้ง → เลือกได้เฉพาะ "ตัดแต้ม"
+const prankable = ()=>P.roster.filter(x=>x.id!==P.id && !(P.team && x.t===P.team) && (prankPick==='cut' || !/🪪$/.test(x.n||'')));
 function rollTargets(){
   const all=prankable();
   const sc=id=>(P.scores&&P.scores[id]&&P.scores[id].t)||0;
@@ -5018,6 +5129,7 @@ $$('.tabs button[data-tab]').forEach(b=> b.onclick=()=>{
   if(b.dataset.tab==='tabSafe') refreshSafeTab();
   if(b.dataset.tab==='tabTask') loadAlerts();
   if(b.dataset.tab==='tabCards') cdLoad();
+  if(b.dataset.tab==='tabSys') setTimeout(dvOpen,30);
   if(b.dataset.tab==='tabTeach') renderLessons();
   if(b.dataset.tab==='tabSys'){ fqResetText(); if(FQ.token && Date.now()<FQ.exp) fqLoad(false); }
   if(b.dataset.tab==='tabNew'){ renderTpl(); updateCfgSummary(); }
@@ -8323,7 +8435,11 @@ const APP_UPDATES = [
       '👥 โหมด “2 คนเครื่องเดียว” — ตอนตั้งชื่อเลือกได้ จอแบ่งครึ่ง (แนวนอนซ้าย/ขวา • แนวตั้งบน/ล่าง หมุนฝั่งบนได้) ต่างคนต่างกดตอบเอง คะแนนตามความไวจริง',
       '🪪 การ์ด QR A▲ B◆ C● D■ — พิมพ์ A4 ครั้งเดียวใช้ซ้ำได้ทุกเกม (ขนาดมาตรฐาน/ใหญ่) พร้อมรายชื่อเจ้าของการ์ด',
       '📷 เครื่องสแกนการ์ดบนมือถือครู — ชูการ์ดเพื่อเข้าเกม สแกนคำตอบต่อเนื่อง แสดงใครส่งแล้ว/ยังไม่ส่ง และแตะชื่อเพื่อกรอกแทนได้',
-      '🔒 ทั้งสองโหมดใช้กฎความปลอดภัยเดิม ไม่ต้องอัปเดต firestore.rules'
+      '😈 โหมด 2 คน: โดนแกล้งได้และใช้ไอเทมได้ครบเหมือนเพื่อน (x2, โล่, แกล้ง 9 แบบ, สลับคะแนน, สวนสักหมัด) เอฟเฟกต์เกิดเฉพาะครึ่งจอของคนที่โดน',
+      '🪪 ผู้เล่นการ์ด QR ไม่ถูกเลือกเป็นเป้าแกล้งหน้าจอ (ยังโดน “ตัดแต้ม” ได้) เพื่อนจึงไม่เสียสิทธิ์ฟรี',
+      '📱 ตั้งค่า → ตัวอย่างหน้าจอบนมือถือ: ดูหน้าจอผู้เล่นปกติ / 2 คน / เครื่องสแกน / หน้าตั้งชื่อ ทุกขั้นตอน และกดลองการแกล้งได้',
+      '🎟️ พิมพ์ตั๋ว QR เข้าห้องแบบมีเลขกำกับ 12–24 ใบต่อ A4 พร้อมโลโก้ (ปุ่มอยู่ในห้องรอ)',
+      '🔒 ทุกฟีเจอร์ใช้กฎความปลอดภัยเดิม ไม่ต้องอัปเดต firestore.rules'
     ]
   },
   {
@@ -8397,12 +8513,13 @@ $('#mVersion').onclick = e=>{ if(e.target===$('#mVersion')) $('#mVersion').class
    ทั้งสองแบบ = "ผู้เล่นหลายคนบนเครื่องเดียว" สร้างเอกสารผู้เล่น/คำตอบตามกฎเดิมทุกข้อ
    → ไม่ต้องแก้ firestore.rules • คะแนน/ความเร็วคิดที่จอครูเหมือนผู้เล่นปกติ
    ===================================================================== */
-const MP = { pin:null, mode:null, seats:[], room:null, unsub:null, key:'', timer:null, wl:null };
+const MP = { pin:null, mode:null, seats:[], room:null, unsub:null, key:'', timer:null, wl:null, seatUnsub:[], demo:false };
 const mpLimit = r => { const q=(r&&r.current)||{}; return (+q.time>0 ? +q.time : ((r&&r.timeLimit)||DEF_TIME)); };
 const mpLeft  = r => Math.max(0, mpLimit(r)*1000 - (Date.now()-((r&&r.startAt)||Date.now())));
 const mpKey   = r => r.status==='question' ? 'q'+r.qIndex
                    : r.status==='reveal'   ? 'r'+r.qIndex+'_'+(r.resQ===r.qIndex?1:0)
                    : r.status==='bonus'    ? 'b'+(r.bonusFor??'')
+                   : r.status==='prank'    ? 'p'+(r.prankFor??r.qIndex)
                    : r.status;
 async function mpWake(){ try{ if('wakeLock' in navigator && !MP.wl) MP.wl=await navigator.wakeLock.request('screen'); MP.wl && MP.wl.addEventListener('release',()=>MP.wl=null); }catch(e){} }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && MP.pin) mpWake(); });
@@ -8425,6 +8542,7 @@ async function mpSeat(pin, name, emoji, status){
 async function mpAnswer(seat, c){
   const r=MP.room; if(!r || r.status!=='question' || seat.ansQ===r.qIndex) return 'late';
   const q=r.qIndex; seat.ansQ=q;
+  if(MP.demo) return true;   // โหมดตัวอย่าง (ตั้งค่า → ตัวอย่างหน้าจอ) ไม่บันทึกจริง
   try{
     await setDoc(doc(db,'rooms',MP.pin,'answers',`q${q}_${seat.id}`),
       { pid:seat.id, q, c, ms:Math.round(Math.max(0, Date.now()-(r.startAt||Date.now()))), uid:UID, at:serverTimestamp() });
@@ -8442,12 +8560,13 @@ function mpListen(onRoom){
 }
 function mpStop(){
   MP.unsub && MP.unsub(); MP.unsub=null; clearInterval(MP.timer); MP.timer=null;
+  (MP.seatUnsub||[]).forEach(u=>{ try{ u(); }catch(e){} }); MP.seatUnsub=[];
   try{ MP.wl && MP.wl.release(); }catch(e){} MP.wl=null;
   MP.pin=null; MP.mode=null; MP.seats=[]; MP.room=null; MP.key='';
 }
 
 /* ======================= 👥 เล่น 2 คนเครื่องเดียว ======================= */
-let JOIN_MODE='solo';
+let JOIN_MODE='solo', JOIN_TICKET=0;
 const DUOJ={ e:[EMOJIS[0], EMOJIS[2]] };
 function buildDuoEmo(){
   [0,1].forEach(i=>{
@@ -8496,24 +8615,37 @@ async function duoResume(pin){
   }catch(e){ console.warn(e); return false; }
 }
 let DUO_FLIP=false; try{ DUO_FLIP=localStorage.getItem('kq_duoflip')==='1'; }catch(e){}
+const isCardName = n => /🪪$/.test(String(n||''));
+const DUO_FX_SCREEN = ['fog','flip','mix','rush','bugs','dodge','flashlight','quake'];
+function duoNewSeat(s){ return { id:s.id, name:s.name, emoji:s.emoji, ansQ:-1, total:0, me:null, hexUsed:0, shieldQ:-1, boostQ:-1,
+  fxQ:-1, lockQ:-1, lockUntil:0, limitMs:0, order:null, dodge:0, fxT:[], pick:null, panel:'', revUsed:-1, swapSent:-1, swapTo:'' }; }
 function duoStart(pin, seats){
   mpStop();
-  MP.pin=pin; MP.mode='duo'; MP.seats=seats.map(s=>({ id:s.id, name:s.name, emoji:s.emoji, ansQ:-1, total:0 }));
+  MP.pin=pin; MP.mode='duo'; MP.seats=seats.map(duoNewSeat);
   try{ localStorage.setItem('kqd_'+pin, JSON.stringify(seats.map(({id,name,emoji})=>({id,name,emoji})))); }catch(e){}
-  ac(); mpWake();
-  $('#scDuo').classList.toggle('flip', DUO_FLIP);
-  MP.seats.forEach((s,i)=>{ const h=$('#dh'+i); h.querySelector('.dh-e').textContent=s.emoji; h.querySelector('.dh-n').textContent=s.name; });
+  ac(); mpWake(); duoSetup();
   duoWait('⏳','กำลังเชื่อมต่อห้อง…');
   show('scDuo'); mpListen(duoRender);
+  // เอกสารผู้เล่นของแต่ละฝั่ง: ไอเทมแกล้งที่โดน (hexes) • ถูกสวนสักหมัด (locks) • สิทธิ์สวนกลับ (revenge)
+  MP.seatUnsub = MP.seats.map((s,i)=> onSnapshot(doc(db,'rooms',pin,'players',s.id), d=>{
+    if(!d.exists()){ if(s.me){ toast(`${s.name} ถูกเชิญออกจากห้อง`); } return; }
+    s.me=d.data(); duoSeatDoc(i);
+  }, ()=>{}));
+}
+function duoSetup(){
+  $('#scDuo').classList.toggle('flip', DUO_FLIP);
+  MP.seats.forEach((s,i)=>{ const h=$('#dh'+i); h.querySelector('.dh-e').textContent=s.emoji; h.querySelector('.dh-n').textContent=s.name; });
 }
 $('#duoFlip').onclick=()=>{ DUO_FLIP=!DUO_FLIP; $('#scDuo').classList.toggle('flip', DUO_FLIP); try{ localStorage.setItem('kq_duoflip', DUO_FLIP?'1':'0'); }catch(e){} };
 $('#duoExit').onclick=()=>{
+  if(MP.demo) return;
   if(!confirm('ออกจากโหมด 2 คน?\n(กลับเข้าห้องเดิมได้ด้วย PIN เดิม คะแนนยังอยู่)')) return;
-  mpStop(); show('scHome');
+  MP.seats.forEach((s,i)=>duoClearFx(i)); mpStop(); show('scHome');
 };
 const duoBody = i => $('#dh'+i+' .dh-body');
-function duoHead(r){
-  MP.seats.forEach((s,i)=>{ const h=$('#dh'+i);
+const duoHalf = i => $('#dh'+i);
+function duoHead(){
+  MP.seats.forEach((s,i)=>{ const h=duoHalf(i);
     h.querySelector('.dh-sc').textContent=(s.total||0).toLocaleString();
     h.querySelector('.dh-rk').textContent = s.rk ? 'อันดับ '+s.rk : ''; });
 }
@@ -8522,78 +8654,327 @@ function duoWait(ic, msg, extra=''){
     <div class="dh-wt">${ic} ${msg}</div>${extra}<div class="wait-dots"><span></span><span></span><span></span></div></div>`; });
 }
 function duoRender(r){
-  duoHead(r);
+  duoHead();
   const k=mpKey(r);
-  if(k===MP.key){ $$('#scDuo .dh-cnt').forEach(e=>e.textContent=Math.max(r.playerCount||0,2)); return; }
+  if(k===MP.key){
+    $$('#scDuo .dh-cnt').forEach(e=>e.textContent=Math.max(r.playerCount||0,2));
+    if(r.status==='prank') MP.seats.forEach((s,i)=>duoPrankPanel(i));     // สิทธิ์ไอเทมอาจมาทีหลัง
+    return;
+  }
   MP.key=k; clearInterval(MP.timer);
+  MP.seats.forEach((s,i)=>{ duoClearFx(i); s.panel=''; s.pick=null; });
   if(r.status==='question') return duoQuestion(r);
   if(r.status==='reveal')   return duoReveal(r);
+  if(r.status==='prank')    return duoPrank(r);
   if(r.status==='ended')    return duoEnd(r);
   if(r.status==='lobby')    return duoWait('✅','พร้อมแล้ว! รอครูเริ่มเกม', `<div class="muted">ผู้เล่นในห้อง <b class="dh-cnt">${Math.max(r.playerCount||0,2)}</b> คน</div>`);
   if(r.status==='bonus'){ const bd=bonusDef(r.bonus); sfx('reveal'); return duoWait(bd?bd.e:'🎁', bd?`${esc(bd.n)} — ${esc(bd.d)}`:'การ์ดโชคชะตา!'); }
-  if(r.status==='prank')    return duoWait('😈','ช่วงไอเทมของเพื่อน ๆ — รอข้อถัดไป');
   if(r.status==='teach')    return duoWait('📖','ครูกำลังสอน — ดูที่จอหน้าห้อง');
   if(r.status==='teachEnd') return duoWait('📖','จบการสอนแล้ว');
   duoWait('⏳','รอสักครู่…');
 }
+
+/* ---------- คำถาม (แต่ละฝั่งมีเวลา/ลำดับปุ่ม/เอฟเฟกต์ของตัวเอง) ---------- */
 function duoQuestion(r){
-  const q=r.current||{}, two=(q.choices||[]).length<=2, bd=bonusDef(q.bonus);
+  const q=r.current||{}, bd=bonusDef(q.bonus), base=mpLimit(r)*1000;
   sfx('q');
   MP.seats.forEach((s,i)=>{
-    const body=duoBody(i); s.ord=null;
-    body.innerHTML = `<div class="dh-q"><span>ข้อ <b>${r.qIndex+1}</b>/${r.qTotal||'?'}</span><div class="dh-tm"><i></i></div><b class="dh-sec">0</b></div>
+    s.ord=null; s.order=[...(q.choices||[]).keys()]; s.dodge=0; s.limitMs=base;
+    duoBody(i).innerHTML = `<div class="dh-q"><span>ข้อ <b>${r.qIndex+1}</b>/${r.qTotal||'?'}</span><div class="dh-tm"><i></i></div><b class="dh-sec">0</b></div>
       ${bd?`<div class="dh-bonus">${bd.e} ${esc(bd.n)} — ${esc(bd.d)}</div>`:''}
       <div class="dh-card">${q.prompt?`<div class="dh-pr">${esc(q.prompt)}</div>`:''}<div class="dh-w">${esc(q.word)}</div></div>
-      <div class="dh-answ"><div class="answers ${two?'two':'four'}${q.type==='tf'?' tf':''}"></div>
+      <div class="dh-answ"><div class="answers"></div>
         <div class="dh-lock hide"><div class="dh-lk-e">✅</div><b>ส่งคำตอบแล้ว!</b><small>รอเพื่อน ๆ ตอบให้ครบ…</small></div></div>`;
-    const box=body.querySelector('.dh-answ>.answers');
-    if(q.type==='ord'){
-      s.ord = ordWidget(box, q.choices.map(c=>c.t), [...q.choices.keys()],
-        st=>{ const b=body.querySelector('.dh-ordsend'); if(b) b.disabled = !st.done() || s.ansQ===r.qIndex; });
-      const bar=document.createElement('div'); bar.className='ordbar';
-      bar.innerHTML='<button type="button" class="btn-ghost dh-ordreset">↺ เรียงใหม่</button><button type="button" class="btn-ok dh-ordsend" disabled>ส่ง ✔</button>';
-      box.appendChild(bar);
-      bar.querySelector('.dh-ordreset').onclick=()=>s.ord && s.ord.reset();
-      bar.querySelector('.dh-ordsend').onclick=()=>{ if(s.ord && s.ord.done()) duoTap(i, s.ord.code()); };
-    } else {
-      box.innerHTML = q.choices.map((c,k)=>`<button type="button" class="ans a${k}" data-i="${k}"><span class="shape">${SHAPES[k]||''}</span><span class="txt">${esc(c.t)}</span></button>`).join('');
-      box.querySelectorAll('.ans').forEach(b=> b.onclick=()=>duoTap(i, +b.dataset.i));
-    }
-    if(s.ansQ===r.qIndex) duoLock(i,'✅','ส่งคำตอบแล้ว!');   // กลับเข้ามากลางข้อ
+    duoSeatFx(i);          // ไอเทมที่เพื่อนแกล้งไว้ (ถ้ามี) — ต้องก่อนวาดปุ่ม เพราะ "สลับปุ่ม" เปลี่ยนลำดับ
+    duoButtons(i);
+    if(s.ansQ===r.qIndex) duoLock(i,'✅','ส่งคำตอบแล้ว!');
+    duoCheckLock(i);
   });
   let lastSec=-1;
   const tick=()=>{
     const rr=MP.room; if(!rr || rr.status!=='question'){ clearInterval(MP.timer); return; }
-    const lim=mpLimit(rr)*1000, left=mpLeft(rr), sec=Math.ceil(left/1000);
-    $$('#scDuo .dh-tm i').forEach(b=>{ b.style.width=(left/lim*100)+'%'; b.classList.toggle('low', sec<=5); });
-    $$('#scDuo .dh-sec').forEach(b=>b.textContent=sec);
-    const waiting = MP.seats.some(s=>s.ansQ!==rr.qIndex);
-    if(waiting && sec<=5 && sec>0 && sec!==lastSec){ lastSec=sec; sfx(sec===1?'tickend':'tick'); }
-    if(left<=0){ clearInterval(MP.timer);
-      MP.seats.forEach((s,i)=>{ if(s.ansQ!==rr.qIndex){
-        if(s.ord && s.ord.done()) duoTap(i, s.ord.code());
-        else { s.ansQ=rr.qIndex; duoLock(i,'⏰','หมดเวลา!'); } } }); }
+    const el=Date.now()-(rr.startAt||Date.now());
+    let minSec=99;
+    MP.seats.forEach((s,i)=>{
+      const left=Math.max(0, s.limitMs-el), sec=Math.ceil(left/1000), h=duoHalf(i);
+      const bar=h.querySelector('.dh-tm i'); if(bar){ bar.style.width=(left/s.limitMs*100)+'%'; bar.classList.toggle('low', sec<=5); }
+      const sb=h.querySelector('.dh-sec'); if(sb) sb.textContent=sec;
+      if(s.ansQ!==rr.qIndex){ minSec=Math.min(minSec,sec);
+        if(left<=0){ if(s.ord && s.ord.done()) duoTap(i, s.ord.code(), true); else { s.ansQ=rr.qIndex; duoLock(i,'⏰','หมดเวลา!'); } } }
+      if(s.lockQ===rr.qIndex){ const lk=h.querySelector('.dh-plock'); const lft=s.lockUntil-Date.now();
+        if(lk){ if(lft<=0){ lk.remove(); } else lk.querySelector('b.n').textContent=Math.ceil(lft/1000); } }
+    });
+    if(minSec<=5 && minSec>0 && minSec!==lastSec){ lastSec=minSec; sfx(minSec===1?'tickend':'tick'); }
+    if(MP.seats.every(s=>s.ansQ===rr.qIndex) && MP.seats.every(s=>s.lockQ!==rr.qIndex || Date.now()>s.lockUntil)) clearInterval(MP.timer);
   };
   tick(); MP.timer=setInterval(tick,150);
 }
+function duoButtons(i){
+  const s=MP.seats[i], r=MP.room||{}, q=r.current||{}, body=duoBody(i);
+  const box=body && body.querySelector('.dh-answ>.answers'); if(!box) return;
+  const two=(q.choices||[]).length<=2;
+  box.className='answers '+(two?'two':'four')+(q.type==='tf'?' tf':'');
+  if(q.type==='ord'){
+    s.ord = ordWidget(box, q.choices.map(c=>c.t), s.order,
+      st=>{ const b=body.querySelector('.dh-ordsend'); if(b) b.disabled = !st.done() || s.ansQ===r.qIndex; });
+    const bar=document.createElement('div'); bar.className='ordbar';
+    bar.innerHTML='<button type="button" class="btn-ghost dh-ordreset">↺ เรียงใหม่</button><button type="button" class="btn-ok dh-ordsend" disabled>ส่ง ✔</button>';
+    box.appendChild(bar);
+    bar.querySelector('.dh-ordreset').onclick=()=>s.ord && s.ord.reset();
+    bar.querySelector('.dh-ordsend').onclick=()=>{ if(s.ord && s.ord.done()) duoTap(i, s.ord.code()); };
+    if(s.dodge>0) box.querySelectorAll('.ans').forEach(b=>{ const orig=b.onclick; b.onclick=()=>{ if(duoDodge(i,b)) return; orig && orig(); }; });
+    return;
+  }
+  box.innerHTML = s.order.map((oi,pos)=>{ const k=(q.type==='tf'?oi:pos);
+    return `<button type="button" class="ans a${k}${s.dodge?' dodging':''}" data-i="${oi}"><span class="shape">${SHAPES[k]||''}</span><span class="txt">${esc(q.choices[oi].t)}</span></button>`; }).join('');
+  box.querySelectorAll('.ans').forEach(b=> b.onclick=()=>{ if(duoDodge(i,b)) return; duoTap(i, +b.dataset.i); });
+}
+function duoDodge(i, b){
+  const s=MP.seats[i]; if(!(s.dodge>0) || s.ansQ===(MP.room||{}).qIndex) return false;
+  s.dodge--; sfx('boing');
+  b.style.transform=`translate(${Math.round((Math.random()-.5)*70)}px,${Math.round((Math.random()-.5)*36)}px)`;
+  duoNote(i, s.dodge>0 ? '🏃 ว้าย กดไม่โดน! ลองใหม่' : '😅 ปุ่มเหนื่อยแล้ว กดได้เลย!');
+  setTimeout(()=>{ b.style.transform=''; }, 600);
+  return true;
+}
 // ล็อกฝั่งเดียว — ทุกปุ่มจางเท่ากัน (ไม่ไฮไลต์ปุ่มที่เลือก กันอีกฝั่งแอบดู)
 function duoLock(i, ic, txt, on=true){
-  const h=$('#dh'+i), s=MP.seats[i];
+  const h=duoHalf(i), s=MP.seats[i];
   h.querySelectorAll('.dh-answ .ans, .dh-answ .ordbar button').forEach(b=>b.disabled=on);
   if(s && s.ord) s.ord.locked=on;
   const lk=h.querySelector('.dh-lock'); if(!lk) return;
   lk.querySelector('.dh-lk-e').textContent=ic; lk.querySelector('b').textContent=txt;
   lk.classList.toggle('hide', !on);
 }
-async function duoTap(i, c){
+async function duoTap(i, c, auto){
   const s=MP.seats[i], r=MP.room;
   if(!s || !r || r.status!=='question' || s.ansQ===r.qIndex) return;
-  sfx('tap'); try{ navigator.vibrate && navigator.vibrate(25); }catch(e){}
+  if(s.lockQ===r.qIndex && Date.now()<s.lockUntil) return duoNote(i,'🔒 จอยังถูกล็อกอยู่');
+  if(!auto){ sfx('tap'); try{ navigator.vibrate && navigator.vibrate(25); }catch(e){} }
   duoLock(i,'✅','ส่งคำตอบแล้ว!');
   const res=await mpAnswer(s, c);
   if(res==='late') duoLock(i,'⏰','ส่งไม่ทัน — ข้อนี้ปิดแล้ว');
   else if(res===false){ duoLock(i,'','',false); toast(`ส่งคำตอบของ ${s.name} ไม่สำเร็จ — กดใหม่อีกครั้ง`); }
 }
+
+/* ---------- 😈 เอฟเฟกต์แกล้ง — ทำงานเฉพาะครึ่งจอของคนที่โดน ---------- */
+function duoLayer(i){
+  const h=duoHalf(i); let L=h.querySelector('.dfx');
+  if(!L){ L=document.createElement('div'); L.className='dfx'; h.appendChild(L); }
+  return L;
+}
+function duoNote(i, t){
+  const L=duoLayer(i), n=document.createElement('div'); n.className='dfx-note'; n.textContent=t; L.appendChild(n);
+  setTimeout(()=>n.remove(), 1800);
+}
+function duoClearFx(i){
+  const s=MP.seats[i]; if(!s) return;
+  (s.fxT||[]).forEach(t=>{ clearTimeout(t); clearInterval(t); }); s.fxT=[];
+  const h=duoHalf(i); if(!h) return;
+  h.querySelectorAll('.dfx').forEach(x=>x.remove());
+  h.classList.remove('dq');
+  const b=h.querySelector('.dh-body'); if(b){ b.style.transform=''; b.style.transition=''; }
+  if(s.flashOff){ s.flashOff(); s.flashOff=null; }
+}
+function duoHexes(s, qi){
+  const me=s.me||{};
+  const hx=Object.values(me.hexes||{}).filter(h=>h && h.q===qi);
+  if(me.hex && me.hex.q===qi) hx.push(me.hex);
+  return hx;
+}
+function duoSeatDoc(i){
+  const r=MP.room||{};
+  if(r.status==='question'){
+    const s=MP.seats[i];
+    if(s.fxQ!==r.qIndex && duoHexes(s, r.qIndex).length){ duoSeatFx(i); if(s.ansQ!==r.qIndex) duoButtons(i); }
+    duoCheckLock(i);
+  }
+  if(r.status==='prank') duoPrankPanel(i);
+}
+function duoSeatFx(i){
+  const s=MP.seats[i], r=MP.room||{}, q=r.current||{}, qi=r.qIndex;
+  const hx=duoHexes(s, qi); if(!hx.length || s.fxQ===qi) return;
+  s.fxQ=qi;
+  if(q.bonus==='truce' || s.shieldQ===qi){
+    duoBanner(i,'🛡️', q.bonus==='truce'?'ข้อสงบศึก! ไอเทมแกล้งถูกยกเลิก':'โล่กันแกล้งทำงาน!', ''); return; }
+  const ts=new Set(hx.map(h=>h.t)), ps=hx.map(h=>PRANKS.find(p=>p.id===h.t)).filter(Boolean);
+  if(!ps.some(p=>DUO_FX_SCREEN.includes(p.id))) return;   // เช่น "ตัดแต้ม" — คิดที่จอครู ไม่มีผลกับหน้าจอ
+  sfx('meme');
+  duoBanner(i, ps.map(p=>p.e).join(' '), 'โดนแกล้ง! '+[...new Set(ps.map(p=>p.n))].join(' + '),
+    'จาก '+hx.map(h=>`${h.by||'เพื่อนลึกลับ'} ${h.e||'😈'}`).join(', '));
+  const h=duoHalf(i), body=h.querySelector('.dh-body');
+  if(ts.has('mix'))  s.order=shuffle(s.order);
+  if(ts.has('rush')) s.limitMs=Math.max(5000, s.limitMs-5000);
+  if(ts.has('dodge')) s.dodge=2;
+  if(ts.has('fog')){ const c=h.querySelector('.dh-card'); if(c){ c.style.transition=''; c.style.filter='blur(12px)';
+    s.fxT.push(setTimeout(()=>{ c.style.transition='filter .5s'; c.style.filter=''; },4000)); } }
+  if(ts.has('flip')){ body.style.transition=''; body.style.transform='rotate(180deg)';
+    s.fxT.push(setTimeout(()=>{ body.style.transition='transform .6s'; body.style.transform=''; },5000)); }
+  if(ts.has('quake')){ h.classList.add('dq'); s.fxT.push(setTimeout(()=>h.classList.remove('dq'),5000)); }
+  if(ts.has('bugs')) duoBugs(i);
+  if(ts.has('flashlight')) duoFlash(i);
+}
+function duoBanner(i, ic, t, by){
+  const L=duoLayer(i), b=document.createElement('div'); b.className='dfx-ban';
+  b.innerHTML=`<div class="ic">${ic}</div><b>${esc(t)}</b>${by?`<small>${esc(by)}</small>`:''}`;
+  L.appendChild(b); setTimeout(()=>b.classList.add('out'),2300); setTimeout(()=>b.remove(),2700);
+}
+function duoBugs(i){
+  const s=MP.seats[i], L=duoLayer(i);
+  const hint=document.createElement('div'); hint.className='dfx-hint'; L.appendChild(hint);
+  let left=5; const upd=()=>hint.textContent = left>0 ? `🪰 ตบแมลงวันให้หมด! (เหลือ ${left})` : '✨ ไล่หมดแล้ว!';
+  upd();
+  const bugs=[];
+  const place=b=>{ b.style.left=(8+Math.random()*76)+'%'; b.style.top=(18+Math.random()*64)+'%'; };
+  for(let k=0;k<5;k++){
+    const b=document.createElement('div'); b.className='dfx-bug'; b.textContent=k%2?'🪰':'🦟'; place(b);
+    b.onclick=ev=>{ ev.stopPropagation(); if(b.dataset.hit) return; b.dataset.hit='1'; b.textContent='💥'; sfx('slap');
+      left--; upd(); setTimeout(()=>b.remove(),220);
+      if(left<=0) setTimeout(()=>hint.remove(),450); };
+    L.appendChild(b); bugs.push(b);
+  }
+  const iv=setInterval(()=>bugs.forEach(b=>{ if(!b.dataset.hit) place(b); }),650);
+  s.fxT.push(iv, setTimeout(()=>{ clearInterval(iv); bugs.forEach(b=>b.remove()); hint.remove(); },6000));
+}
+function duoFlash(i){
+  const s=MP.seats[i], h=duoHalf(i), L=duoLayer(i);
+  const m=document.createElement('div'); m.className='dfx-flash'; L.appendChild(m);
+  const move=e=>{ const pt=e.touches?[...e.touches].find(t=>h.contains(t.target))||null:e; if(!pt) return;
+    const rc=h.getBoundingClientRect();
+    // ฝั่งที่หมุน 180° (นั่งตรงข้าม) ต้องกลับพิกัดด้วย
+    const rot=getComputedStyle(h).transform; const flipped = rot && rot!=='none' && /matrix\(-1/.test(rot);
+    let x=pt.clientX-rc.left, y=pt.clientY-rc.top; if(flipped){ x=rc.width-x; y=rc.height-y; }
+    m.style.setProperty('--fx', x+'px'); m.style.setProperty('--fy', y+'px'); };
+  h.addEventListener('pointermove', move, {passive:true}); h.addEventListener('pointerdown', move, {passive:true});
+  h.addEventListener('touchmove', move, {passive:true});
+  s.flashOff=()=>{ h.removeEventListener('pointermove',move); h.removeEventListener('pointerdown',move); h.removeEventListener('touchmove',move); m.remove(); };
+  s.fxT.push(setTimeout(()=>{ if(s.flashOff){ s.flashOff(); s.flashOff=null; } },5500));
+}
+// 👊 ถูกสวนสักหมัด: ล็อกฝั่งนั้น 3/4 ของเวลาข้อ
+function duoCheckLock(i){
+  const s=MP.seats[i], r=MP.room||{}; if(r.status!=='question' || s.lockQ===r.qIndex) return;
+  const lk=Object.values((s.me||{}).locks||{}).filter(x=>x && x.q===r.qIndex); if(!lk.length) return;
+  s.lockQ=r.qIndex; s.lockUntil=(r.startAt||Date.now()) + Math.round(s.limitMs*LOCK_RATIO);
+  if(Date.now()>=s.lockUntil) return;
+  sfx('siren');
+  const el=document.createElement('div'); el.className='dh-plock';
+  el.innerHTML=`<div class="ic">🔒</div><b>โดนสวนสักหมัด!</b><small>โดย ${esc(lk.map(x=>`${x.e||''} ${x.by||'เพื่อน'}`).join(', '))}</small><b class="n">0</b>`;
+  duoLayer(i).appendChild(el);
+}
+
+/* ---------- 🎁 ช่วงไอเทม — แต่ละฝั่งเลือกใช้ไอเทม/แกล้ง/สลับคะแนน/สวนกลับ ได้เอง ---------- */
+const duoNq = r => (r.prankFor!==undefined && r.prankFor!==null) ? r.prankFor : (r.qIndex+1);
+function duoHasToken(s, r){ return Array.isArray(r.tokens) && r.tokens.includes(s.id) && r.tokenQ===duoNq(r) && s.hexUsed<r.tokenQ; }
+function duoPrank(r){
+  sfx('prank');
+  MP.seats.forEach((s,i)=>duoPrankPanel(i, true));
+  const end=r.prankEnd || (Date.now()+PRANK_SECS*1000);
+  const tick=()=>{ const left=Math.max(0,end-Date.now()); $$('#scDuo .dh-pcount').forEach(e=>e.textContent=Math.ceil(left/1000));
+    if(left<=0){ clearInterval(MP.timer); MP.seats.forEach((s,i)=>{ if(s.panel!=='done'){ s.panel='done'; duoPrankPanel(i,true,'หมดเวลาเลือกไอเทม'); } }); } };
+  tick(); MP.timer=setInterval(tick,200);
+}
+function duoTargets(s, kind){
+  const r=MP.room||{}, mine=new Set(MP.seats.map(x=>x.id));
+  const sc=id=>(r.res&&r.res[id]&&r.res[id].t)||0;
+  const team=((r.roster||[]).find(x=>x.id===s.id)||{}).t;
+  return (r.roster||[]).filter(x=>x.id!==s.id && !(team && x.t===team) && (kind==='cut' || kind==='swap' || !isCardName(x.n)))
+    .map(x=>({...x, sc:sc(x.id), pal:mine.has(x.id)})).sort((a,b)=>b.sc-a.sc);
+}
+function duoPrankPanel(i, force, note){
+  const s=MP.seats[i], r=MP.room||{}; if(r.status!=='prank') return;
+  const nq=duoNq(r), can=duoHasToken(s,r);
+  const rv=(s.me||{}).revenge, canRev = rv && rv.q===nq && s.revUsed!==rv.q;
+  const L=(r.res&&r.res[s.id])||{}, canSwap = (r.swapN && nq<(r.qTotal||0)) && s.swapSent!==nq && (+L.sw>0 || L.bt);
+  const sig=[can,canRev,canSwap,s.pick,s.panel,note||''].join('|');
+  if(!force && s.sig===sig) return; s.sig=sig;
+  const body=duoBody(i);
+  const cnt=`<div class="dp-cnt">⏳ เหลือ <b class="dh-pcount">${Math.ceil(Math.max(0,(r.prankEnd||Date.now())-Date.now())/1000)}</b> วิ</div>`;
+  // หน้าเลือกเป้าหมาย (แกล้ง / สลับคะแนน)
+  if(s.pick){
+    const kind=s.pick.kind==='swap'?'swap':s.pick.t, list=duoTargets(s, kind);
+    const p=PRANKS.find(x=>x.id===s.pick.t);
+    body.innerHTML = `<div class="dp">${cnt}<div class="dp-h">${s.pick.kind==='swap'?'🔄 เลือกเพื่อนที่จะสลับคะแนนรวมด้วย':`${p?p.e:''} ${esc(p?p.n:'')} — แกล้งใครดี?`}</div>
+      <div class="dp-tg">${list.length?list.map(x=>`<button type="button" data-t="${esc(x.id)}"><span class="e">${esc(x.e||'')}</span><span class="n">${esc(x.n||'')}${x.pal?' <i>(คู่ดวล)</i>':''}</span><span class="s">${x.sc?x.sc.toLocaleString():''}</span></button>`).join('')
+        :'<p class="muted center">ยังไม่มีเพื่อนที่เลือกได้</p>'}</div>
+      <button type="button" class="btn-sm btn-ghost dp-back">← ย้อนกลับ</button></div>`;
+    body.querySelector('.dp-back').onclick=()=>{ s.pick=null; duoPrankPanel(i,true); };
+    body.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ const x=list.find(y=>y.id===b.dataset.t); if(!x) return;
+      s.pick.kind==='swap' ? duoSwap(i,'swap',x) : duoSendPrank(i, s.pick.t, x); });
+    return;
+  }
+  const blocks=[];
+  if(canRev) blocks.push(`<button type="button" class="dp-rev">👊 สวนสักหมัด! <small>คุณโดนแกล้ง ${rv.n||(rv.from||[]).length} ครั้ง — ล็อกจอคนแกล้งข้อถัดไป</small></button>`);
+  if(can){
+    blocks.push(`<div class="dp-h">🎁 ได้สิทธิ์ใช้ไอเทม 1 อย่าง</div>
+      <div class="dp-self">${SELF_ITEMS.map(p=>`<button type="button" data-self="${p.id}"><b>${p.e} ${p.n}</b><small>${p.d}</small></button>`).join('')}</div>
+      <div class="dp-sub">หรือแกล้งเพื่อน</div>
+      <div class="dp-pk">${PRANKS.map((p,k)=>`<button type="button" class="pk${k%4}" data-pk="${p.id}" title="${esc(p.d)}"><span>${p.e}</span>${p.n}</button>`).join('')}</div>`);
+  }
+  if(canSwap) blocks.push(L.bt ? `<button type="button" class="dp-swap" data-swb="1">↩️ สลับคะแนนคืนกับ ${esc(L.bt.e||'')} ${esc(L.bt.n||'')}</button>`
+                               : `<button type="button" class="dp-swap">🔄 ใช้สิทธิ์สลับคะแนน × ${+L.sw}</button>`);
+  if(!blocks.length){
+    const msg = note || (s.panel==='done' ? (s.doneMsg||'ใช้สิทธิ์แล้ว — รอข้อถัดไป') : 'ข้อถัดไปจะเริ่มพร้อมกันเมื่อหมดเวลา');
+    body.innerHTML = `<div class="dh-wait"><div class="dh-big">${s.panel==='done'?'✅':'😈'}</div><div class="dh-wt">${esc(msg)}</div>${cnt}</div>`;
+    return;
+  }
+  const doneLine = s.panel==='done' && s.doneMsg ? `<div class="dp-done">✅ ${esc(s.doneMsg)}</div>` : '';
+  body.innerHTML = `<div class="dp">${cnt}${doneLine}${blocks.join('')}</div>`;
+  const q=sel=>body.querySelector(sel);
+  q('.dp-rev') && (q('.dp-rev').onclick=()=>duoRevenge(i));
+  body.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>duoSelfItem(i,b.dataset.self));
+  body.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{ s.pick={kind:'prank', t:b.dataset.pk}; sfx('tap'); duoPrankPanel(i,true); });
+  q('.dp-swap') && (q('.dp-swap').onclick=()=>{
+    if(q('.dp-swap').dataset.swb){ const t=L.bt; duoSwap(i,'swapback',{id:t.id,n:t.n,e:t.e}); }
+    else { s.pick={kind:'swap'}; duoPrankPanel(i,true); } });
+}
+function duoDone(i, msg){ const s=MP.seats[i]; s.pick=null; s.panel='done'; s.doneMsg=msg; duoPrankPanel(i,true); }
+async function duoSelfItem(i, id){
+  const s=MP.seats[i], r=MP.room||{}, nq=duoNq(r); if(!duoHasToken(s,r)) return;
+  try{
+    if(!MP.demo) await setDoc(doc(db,'rooms',MP.pin,'items',`q${nq}_${s.id}_self`), { q:nq, t:id, to:s.id, from:s.id, by:s.name, uid:UID });
+    s.hexUsed=r.tokenQ; if(id==='shield') s.shieldQ=nq; if(id==='x2') s.boostQ=nq;
+    const it=SELF_ITEMS.find(x=>x.id===id)||{}; sfx('correct');
+    duoDone(i, `ใช้ ${it.e||''} ${it.n||''} แล้ว — ทำงานข้อถัดไป`);
+  }catch(e){ toast('ใช้ไอเทมไม่สำเร็จ: '+e.message); }
+}
+async function duoSendPrank(i, t, x){
+  const s=MP.seats[i], r=MP.room||{}, nq=duoNq(r); if(!duoHasToken(s,r)) return;
+  sfx('prank');
+  try{
+    if(!MP.demo){
+      const b=writeBatch(db);
+      b.set(doc(db,'rooms',MP.pin,'items',`q${nq}_${s.id}_${t==='cut'?'cut':'prank'}`), { q:nq, t, to:x.id, from:s.id, by:s.name, uid:UID });
+      b.update(doc(db,'rooms',MP.pin,'players',x.id), { [`hexes.${UID}`]:{ t, by:s.name, e:s.emoji, q:nq, pid:s.id } });
+      await b.commit();
+    }
+    s.hexUsed=r.tokenQ;
+    duoDone(i, `แกล้ง ${x.n} แล้ว! ทำงานข้อถัดไป 😈`);
+  }catch(e){ toast('ส่งไม่สำเร็จ: '+e.message); }
+}
+async function duoSwap(i, kind, x){
+  const s=MP.seats[i], r=MP.room||{}, nq=duoNq(r);
+  try{
+    if(!MP.demo) await setDoc(doc(db,'rooms',MP.pin,'items',`q${nq}_${s.id}_swap`), { q:nq, t:kind, to:x.id, from:s.id, by:s.name, e:s.emoji, uid:UID, at:Date.now() });
+    s.swapSent=nq; s.swapTo=x.n; sfx('prank');
+    duoDone(i, `${kind==='swap'?'🔄 ขอสลับคะแนน':'↩️ ขอสลับคืน'}กับ ${x.n} แล้ว — สลับตอนเฉลยข้อถัดไป`);
+  }catch(e){ toast(isDenied(e)?'สลับไม่สำเร็จ — ใช้สิทธิ์ไปแล้ว':'สลับไม่สำเร็จ: '+e.message); }
+}
+async function duoRevenge(i){
+  const s=MP.seats[i], rv=(s.me||{}).revenge; if(!rv || s.revUsed===rv.q) return;
+  try{
+    if(!MP.demo){
+      const b=writeBatch(db);
+      (rv.from||[]).forEach(id=> b.update(doc(db,'rooms',MP.pin,'players',id), { [`locks.${UID}`]:{ q:rv.q, by:s.name, e:s.emoji, pid:s.id } }));
+      b.set(doc(db,'rooms',MP.pin,'items',`q${rv.q}_${s.id}_revenge`),
+        { q:rv.q, t:'revenge', to:(rv.from||[])[0]||'', tos:rv.from||[], names:rv.names||[], from:s.id, by:s.name, uid:UID });
+      await b.commit();
+    }
+    s.revUsed=rv.q; sfx('hex'); duoNote(i,'👊 สวนสำเร็จ! คนแกล้งโดนล็อกจอข้อถัดไป');
+    duoPrankPanel(i,true);
+  }catch(e){ toast('ส่งไม่สำเร็จ: '+e.message); }
+}
+
+/* ---------- เฉลย / จบเกม ---------- */
 function duoReveal(r){
   const q=r.current||{}; let anyOk=false;
   MP.seats.forEach((s,i)=>{
@@ -8601,11 +8982,17 @@ function duoReveal(r){
     const ok=!!(L&&L.ok), to=!L || L.c===-1, pts=(L&&L.p)||0;
     anyOk = anyOk || ok;
     const hasC = q.type!=='ord' && r.correct!=null && q.choices && q.choices[r.correct];
+    const notes=[];
+    if(L&&L.x2) notes.push('⚡ แต้ม x2 ทำงาน');
+    if(L&&L.sh) notes.push('🛡️ โล่บล็อกไอเทมเพื่อน');
+    if(L&&L.cut) notes.push(`💸 ถูก ${L.cut.by||'เพื่อน'} ตัดแต้ม −${(L.cut.amt||0).toLocaleString()}`);
+    if(L&&L.tb) notes.push(`🤝 ทีมพร้อมใจ +${L.tb}`);
     duoBody(i).innerHTML = `<div class="dh-rv ${ok?'ok':'no'}">
       <div class="dh-ic">${ok?'🎉':(to?'⏰':'❌')}</div>
       <div class="dh-tx">${ok?'ถูกต้อง!':(to?'หมดเวลา!':'ยังไม่ถูก')}</div>
       ${L?`<div class="dh-pts">${pts>0?'+':''}${pts.toLocaleString()}</div>`:''}
       ${ok && L.s>1 ? `<div class="dh-st">🔥 ถูกติดกัน ${L.s} ข้อ</div>` : ''}
+      ${notes.map(n=>`<div class="dh-st">${esc(n)}</div>`).join('')}
       <div class="dh-tot">รวม <b>${(s.total||0).toLocaleString()}</b>${s.rk?` • อันดับ <b>${s.rk}</b>`:''}</div>
       ${hasC?`<div class="dh-cor">เฉลย <span class="answers ${q.type==='tf'?'tf':''}"><span class="ans a${r.correct}">${SHAPES[r.correct]||''} ${esc(q.choices[r.correct].t)}</span></span></div>`:''}
     </div>`;
@@ -8623,7 +9010,7 @@ function duoEnd(r){
       <div class="dh-tx">อันดับ ${f.r}</div><div class="dh-pts">${f.s.toLocaleString()} คะแนน</div>
       <div class="dh-tot">ตอบถูก ${f.c} จาก ${r.qTotal||'-'} ข้อ</div>
       ${win===i?'<div class="dh-crown">👑 ชนะคู่ดวล!</div>':(win===-1?'<div class="dh-crown">🤝 เสมอกัน!</div>':'')}</div>`; });
-  try{ localStorage.removeItem('kqd_'+MP.pin); }catch(e){}
+  if(!MP.demo) try{ localStorage.removeItem('kqd_'+MP.pin); }catch(e){}
 }
 
 /* ======================= 🪪 การ์ด QR ======================= */
@@ -8734,7 +9121,7 @@ $('#scanOpenHere').onclick=()=>H.pin && window.open(scanUrl(H.pin),'_blank');
 const SCN = { pin:null, names:[], map:{}, joining:{}, seen:{}, stream:null, det:null, loop:null, busy:false, cv:null, unsubMine:null };
 const scnName = no => ((SCN.names[no-1]||'').trim() || ('การ์ด '+no)) + CARD_TAG;
 const scnShow = n => String(n||'').replace(CARD_TAG,'');
-function scnSave(){ try{ localStorage.setItem('kqs_'+SCN.pin, JSON.stringify(SCN.map)); }catch(e){} }
+function scnSave(){ if(MP.demo) return; try{ localStorage.setItem('kqs_'+SCN.pin, JSON.stringify(SCN.map)); }catch(e){} }
 
 async function openScanner(pin){
   show('scScan');
@@ -8825,7 +9212,7 @@ async function scnJoin(no){
   if(SCN.map[no]) return SCN.map[no];
   if(SCN.joining[no]) return SCN.joining[no];
   SCN.joining[no] = (async()=>{
-    const seat=await mpSeat(SCN.pin, scnName(no), cardEmoji(no), (MP.room||{}).status||'lobby');
+    const seat=MP.demo ? { id:'c'+no, name:scnName(no), emoji:cardEmoji(no) } : await mpSeat(SCN.pin, scnName(no), cardEmoji(no), (MP.room||{}).status||'lobby');
     const s={ no, ...seat, ansQ:-1, total:0 };
     SCN.map[no]=s; MP.seats=Object.values(SCN.map); scnSave(); scnGrid(); return s;
   })();
@@ -8898,6 +9285,7 @@ $('#rsNoAdd').onclick=async()=>{
 // กล้อง: ใช้ BarcodeDetector (Android/Chrome อ่านได้หลายใบพร้อมกัน) ถ้าไม่มีใช้ jsQR (iPhone)
 async function camStart(){
   const cam=$('#scnCam');
+  if(MP.demo){ cam.classList.add('paused'); scnMsg('📷 ตัวอย่างหน้าจอ — กล้องจะเปิดเมื่อใช้งานจริง'); return; }
   if(SCN.stream){ cam.classList.remove('paused'); if(!SCN.loop) SCN.loop=setInterval(scnTick,130); return; }
   if(SCN.camBusy) return; SCN.camBusy=true; scnMsg('⏳ กำลังเปิดกล้อง…');
   try{
@@ -8947,8 +9335,204 @@ async function scnTick(){
   SCN.busy=false;
 }
 
+/* =====================================================================
+   📱 ตัวอย่างหน้าจอนักเรียน (ตั้งค่า → ตัวอย่างหน้าจอบนมือถือ)
+   หน้านี้เปิดตัวเองใน iframe ด้วย #demo — จำลองห้องเกมในเครื่อง ไม่อ่าน/เขียนฐานข้อมูล
+   ===================================================================== */
+const DEMO = { on:false, screen:'duo', stage:'question', qtype:'mc' };
+const demoQ = t => t==='tf'
+  ? { type:'tf', prompt:'ถูกหรือผิด', word:'“ธุระ” ใช้วิสรรชนีย์ถูกต้อง', choices:[{t:tfLabels()[0]},{t:tfLabels()[1]}], time:20, bonus:null }
+  : t==='ord'
+  ? { type:'ord', prompt:'เรียงลำดับตามพจนานุกรม', word:'เรียงคำต่อไปนี้', choices:[{t:'กะทิ'},{t:'ขนม'},{t:'คะน้า'},{t:'งาดำ'}], time:20, bonus:null }
+  : { type:'mc', prompt:'เลือกคำที่สะกดถูกต้อง', word:'ข้อใดใช้วิสรรชนีย์ถูก', choices:[{t:'ธุระ'},{t:'ธุร'},{t:'ธุรา'},{t:'ธุรัส'}], time:20, bonus:null };
+const DEMO_FRIENDS = [['f1','แก้ว','🐱'],['f2','ต้น','🦁'],['f3','มะปราง','🦋'],['f4','ภูมิ','🚀'],['f5','น้ำ','🐬'],['f6','บีม 🪪','🐧']];
+function demoRoom(){
+  const q=demoQ(DEMO.qtype), qi=2, now=Date.now();
+  const roster=[{id:'me',n:'ครูนนท์ (ตัวอย่าง)',e:'🦊'},{id:'d0',n:'บีม',e:'🦊'},{id:'d1',n:'ฝน',e:'🐼'},...DEMO_FRIENDS.map(([id,n,e])=>({id,n,e}))];
+  const res={ me:{ok:true,p:880,c:0,s:3,t:4120,rk:2,ah:{n:'แก้ว',e:'🐱',d:340}}, d0:{ok:true,p:920,c:0,s:2,t:3860,rk:3,sw:1},
+              d1:{ok:false,p:0,c:1,t:2210,rk:7,cut:{by:'ต้น',amt:300}}, f1:{t:4460,rk:1}, f2:{t:3010,rk:4}, f3:{t:2800,rk:5}, f4:{t:2500,rk:6}, f5:{t:1900,rk:8}, f6:{t:1700,rk:9} };
+  const correct = q.type==='ord' ? ordCode([0,1,2,3]) : 0;
+  return { status:DEMO.stage, qIndex:qi, qTotal:10, timeLimit:20, startAt:now, current:q, playerCount:24, roster,
+    correct, explain:'คำว่า “ธุระ” ออกเสียง อะ ท้ายคำ จึงใช้วิสรรชนีย์', res: DEMO.stage==='question'?null:res, resQ:qi,
+    tokens:['me','d0','d1'], tokenQ:qi+1, prankOn:true, prankFor:qi+1, prankEnd:now+PRANK_SECS*1000, swapN:3,
+    fin:{ me:{r:2,s:8450,c:8,b:5}, d0:{r:1,s:9120,c:9,b:6}, d1:{r:5,s:6200,c:6,b:3} },
+    top:[{id:'d0',r:1,n:'บีม',e:'🦊',s:9120},{id:'me',r:2,n:'ครูนนท์ (ตัวอย่าง)',e:'🦊',s:8450},{id:'f1',r:3,n:'แก้ว',e:'🐱',s:8010},{id:'f2',r:4,n:'ต้น',e:'🦁',s:7100},{id:'d1',r:5,n:'ฝน',e:'🐼',s:6200}] };
+}
+function demoRender(){
+  const r=demoRoom();
+  MP.seats.forEach((s,i)=>duoClearFx && MP.mode==='duo' && duoClearFx(i));
+  clearInterval(MP.timer); clearPrankFx(); closePrankUI(); $('#lockOv').classList.remove('on'); hideFlash();
+  document.body.classList.remove('fbok','fbno');
+  if(DEMO.screen==='join'){
+    MP.mode=null; $('#joinPinTxt').textContent='123456'; $('#joinHint').style.display='none'; show('scJoin'); return;
+  }
+  if(DEMO.screen==='duo'){
+    if(MP.mode!=='duo'){ MP.mode='duo'; MP.seats=[duoNewSeat({id:'d0',name:'บีม',emoji:'🦊'}), duoNewSeat({id:'d1',name:'ฝน',emoji:'🐼'})]; duoSetup(); }
+    MP.seats.forEach(s=>{ s.ansQ=-1; s.hexUsed=0; s.fxQ=-1; s.lockQ=-1; s.me={}; s.swapSent=-1; s.revUsed=-1;
+      const L=r.res&&r.res[s.id]; s.total=L?L.t:3000; s.rk=L?L.rk:null; });
+    if(DEMO.stage==='prank') MP.seats[1].me={ revenge:{ q:r.prankFor, n:3, from:['f2'], names:['ต้น'] } };
+    MP.room=r; MP.key=''; show('scDuo'); duoRender(r); return;
+  }
+  if(DEMO.screen==='scan'){
+    MP.mode='card'; SCN.pin='123456'; SCN.names=['บีม','ฝน','ต้น','แก้ว','มะปราง','ภูมิ'];
+    SCN.map={}; [1,2,3,4,5,6].forEach(no=>{ SCN.map[no]={ no, id:'c'+no, name:scnName(no), emoji:cardEmoji(no), ansQ:(no<=3?r.qIndex:-1) }; });
+    MP.seats=Object.values(SCN.map);
+    if(r.res) MP.seats.forEach((s,k)=>{ r.res[s.id]={ ok:k%3!==2, p:k%3!==2?700+k*20:0, c:k%3===2?1:0, t:2000+k*300, rk:k+4 }; });
+    if(r.fin) MP.seats.forEach((s,k)=>{ r.fin[s.id]={ r:k+3, s:7000-k*400, c:7-k }; });
+    $('#scnPin').textContent='123 456';
+    MP.room=r; MP.key=''; show('scScan'); scnRender(r); return;
+  }
+  // 👤 ผู้เล่นปกติ
+  MP.mode=null;
+  Object.assign(P,{ pin:null, id:'me', name:'ครูนนท์ (ตัวอย่าง)', emoji:'🦊', roster:r.roster, limit:20, qTotal:10, total:3240, prevTotal:3240,
+    scores:r.res||{}, res:(r.res||{}).me, swapN:3, hexToken:0, hexUsed:0, pendingHex:null, me:{}, lockShown:-1, lockUntil:0, fxQ:-1, team:null });
+  $('#pMe').textContent=P.emoji+' '+P.name; $('#pScore').textContent=P.total.toLocaleString();
+  if(DEMO.stage==='lobby'){ $('#waitEmoji').textContent=P.emoji; $('#waitName').textContent=P.name; $('#waitCount').textContent=24; show('scWait'); return; }
+  if(DEMO.stage==='question'){ P.qIndex=-1; P.stage='question:'+r.qIndex; renderQuestion(r); return; }
+  if(DEMO.stage==='reveal'){ P.qIndex=r.qIndex; P.stage='reveal:'+r.qIndex; P.hexToken=r.qIndex+1; renderReveal(r); return; }
+  if(DEMO.stage==='prank'){ P.qIndex=r.qIndex; P.stage='prank:'+r.qIndex; P.hexToken=r.tokenQ; renderPrankWindow(r); return; }
+  P.endPlayed=false; renderEnd(r);
+}
+function demoFx(t, seat){
+  const r=MP.room||{};
+  if(DEMO.screen==='duo'){
+    if(DEMO.stage!=='question') return toast('เลือกขั้น “คำถาม” ก่อนลองการแกล้ง');
+    const s=MP.seats[seat||0]; if(!s) return;
+    if(t==='lock'){ s.me={ ...(s.me||{}), locks:{ demo:{ q:r.qIndex, by:'ต้น', e:'🦁' } } }; s.lockQ=-1; MP.room.startAt=Date.now(); duoCheckLock(seat||0); return; }
+    // เริ่มข้อใหม่ให้ฝั่งนี้ เพื่อเห็นผลตั้งแต่ต้น
+    s.me={ ...(s.me||{}), hexes:{ demo:{ t, q:r.qIndex, by:'ต้น', e:'🦁' } } }; s.fxQ=-1; s.ansQ=-1;
+    duoClearFx(seat||0);
+    const keep=MP.seats.map(x=>x.me); MP.key=''; MP.room.startAt=Date.now();
+    MP.seats.forEach((x,k)=>{ if(k!==(seat||0)) x.me={}; });
+    duoRender(MP.room); MP.seats.forEach((x,k)=>x.me=keep[k]);
+    return;
+  }
+  if(DEMO.screen==='solo'){
+    if(DEMO.stage!=='question') return toast('เลือกขั้น “คำถาม” ก่อนลองการแกล้ง');
+    const rr=demoRoom();
+    if(t==='lock'){ P.me={ locks:{ demo:{ q:rr.qIndex, by:'ต้น', e:'🦁' } } }; P.lockShown=-1; P.qIndex=-1; P.stage='question:'+rr.qIndex; renderQuestion(rr); return; }
+    P.pendingHex=[{ t, q:rr.qIndex, by:'ต้น', e:'🦁' }]; P.qIndex=-1; P.stage='question:'+rr.qIndex; renderQuestion(rr);
+  }
+}
+function demoInit(){
+  DEMO.on=true; MP.demo=true; document.body.classList.add('kq-demo');
+  window.addEventListener('message', e=>{
+    if(e.origin!==location.origin) return;
+    const m=e.data||{};
+    if(m.kq==='demo'){ ac(); Object.assign(DEMO, m.cfg||{}); demoRender(); }
+    if(m.kq==='demofx'){ ac(); demoFx(m.t, m.seat); }
+  });
+  try{ parent.postMessage({ kq:'demoReady' }, location.origin); }catch(e){}
+  demoRender();
+}
+
+/* ---------- ฝั่งครู: การ์ดตัวอย่างในแท็บตั้งค่า ---------- */
+const DVW = { dev:'phone', screen:'duo', stage:'question', qtype:'mc', seat:0, ready:false };
+const DVW_DEV = { phone:[390,844,'📱 มือถือแนวตั้ง'], phoneL:[844,390,'📱 มือถือแนวนอน'], tab:[820,1180,'📲 แท็บเล็ตแนวตั้ง'], tabL:[1180,820,'📲 แท็บเล็ตแนวนอน'] };
+function dvSend(msg){ const f=$('#dvFrame'); if(f && f.contentWindow && DVW.ready) f.contentWindow.postMessage(msg, location.origin); }
+function dvApply(){
+  const [w,h]=DVW_DEV[DVW.dev]; const st=$('#dvStage'), fr=$('#dvFrame'), dv=$('#dvDevice');
+  const avail=Math.max(260, st.clientWidth-24), maxH=Math.min(760, window.innerHeight*0.78);
+  const sc=Math.min(1, avail/(w+24), maxH/(h+24));
+  fr.style.width=w+'px'; fr.style.height=h+'px';
+  dv.style.width=(w+24)+'px'; dv.style.height=(h+24)+'px'; dv.style.transform=`scale(${sc})`;
+  st.style.height=Math.ceil((h+24)*sc+8)+'px';
+  dv.classList.toggle('land', w>h);
+  $('#dvFxRow').classList.toggle('hide', !(DVW.screen==='duo'||DVW.screen==='solo'));
+  $('#dvSeat').classList.toggle('hide', DVW.screen!=='duo');
+  $('#dvStageSeg').classList.toggle('hide', DVW.screen==='join');
+  $('#dvTypeSeg').classList.toggle('hide', DVW.screen==='join');
+  dvSend({ kq:'demo', cfg:{ screen:DVW.screen, stage:DVW.stage, qtype:DVW.qtype } });
+}
+function dvOpen(){
+  const fr=$('#dvFrame');
+  if(!fr.dataset.loaded){ fr.dataset.loaded='1'; fr.src=location.pathname+'#demo'; }
+  dvApply();
+}
+window.addEventListener('message', e=>{ if(e.origin===location.origin && (e.data||{}).kq==='demoReady'){ DVW.ready=true; dvApply(); } });
+window.addEventListener('resize', ()=>{ if($('#dvFrame') && $('#dvFrame').dataset.loaded) dvApply(); });
+const dvSeg=(id,key)=>$$('#'+id+' button').forEach(b=>b.onclick=()=>{ DVW[key]=b.dataset.v; $$('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b)); dvApply(); });
+dvSeg('dvDevSeg','dev'); dvSeg('dvScreenSeg','screen'); dvSeg('dvStageSeg','stage'); dvSeg('dvTypeSeg','qtype');
+$$('#dvSeat button').forEach(b=>b.onclick=()=>{ DVW.seat=+b.dataset.v; $$('#dvSeat button').forEach(x=>x.classList.toggle('on',x===b)); });
+$('#dvFx').innerHTML = PRANKS.filter(p=>p.id!=='cut').map(p=>`<button type="button" data-fx="${p.id}" title="${esc(p.d)}">${p.e} ${p.n}</button>`).join('')
+  + '<button type="button" data-fx="lock" title="ล็อกจอ 3/4 ของเวลาข้อ">👊 โดนสวนสักหมัด</button>';
+$$('#dvFx button').forEach(b=>b.onclick=()=>{
+  if(DVW.stage!=='question'){ DVW.stage='question'; $$('#dvStageSeg button').forEach(x=>x.classList.toggle('on',x.dataset.v==='question')); dvApply(); }
+  setTimeout(()=>dvSend({ kq:'demofx', t:b.dataset.fx, seat:DVW.seat }), DVW.ready?60:400);
+});
+$('#dvReload').onclick=()=>{ const fr=$('#dvFrame'); DVW.ready=false; fr.src='about:blank'; setTimeout(()=>{ fr.src=location.pathname+'#demo'; },50); };
+
+/* ---------- 🎟️ ตั๋ว QR เข้าห้อง (พิมพ์ A4 หลายใบ) ---------- */
+const TK_LAYOUT = { s12:{ cols:2, rows:6, n:12, lb:'12 ใบ/หน้า (ใหญ่)' }, s16:{ cols:2, rows:8, n:16, lb:'16 ใบ/หน้า' }, s24:{ cols:3, rows:8, n:24, lb:'24 ใบ/หน้า (เล็ก)' } };
+let TKT_LAY='s12';
+function ticketUrl(pin, no){ return joinUrl(pin)+'&t='+no; }
+function openTicketModal(){
+  if(!H.pin) return;
+  $('#tkPinTxt').textContent=H.pin.replace(/(\d{3})(\d{3})/,'$1 $2');
+  if(!$('#tkCount').value) $('#tkCount').value=Math.max(30, H.players.size||0);
+  $('#tkTitle').value = $('#tkTitle').value || H.setName || '';
+  tkPreview(); $('#mTicket').classList.add('on');
+}
+function tkCardHtml(pin, no, title, qr, logo, compact){
+  const pinTxt=pin.replace(/(\d{3})(\d{3})/,'$1 $2');
+  return `<div class="tk${compact?' sm':''}">
+    <div class="stub"><small>ตั๋วเลขที่</small><b>${String(no).padStart(2,'0')}</b></div>
+    <div class="main">
+      <div class="hd">${logo?`<img class="lg" src="${esc(logo)}" alt="">`:'<span class="lg ph">🎯</span>'}<div class="bn"><b>${esc(BRAND.name||'KrunonQuizz')}</b><small>${esc(title||BRAND.sub||'')}</small></div></div>
+      <div class="bd"><div class="tx"><small>รหัสห้อง</small><div class="pin">${pinTxt}</div><div class="how">📱 สแกน QR เพื่อเข้าห้อง<br>หรือกรอก PIN ที่หน้าเว็บ</div></div>
+        <img class="qr" src="${qr}" alt=""></div>
+    </div></div>`;
+}
+function tkPreview(){
+  const pin=H.pin||'123456', logo=BRAND.logo||'';
+  $('#tkPrev').innerHTML = tkCardHtml(pin, 1, $('#tkTitle').value.trim(), qrDataUrl(ticketUrl(pin,1),240), logo, TKT_LAY==='s24');
+}
+$$('#tkLay button').forEach(b=>b.onclick=()=>{ TKT_LAY=b.dataset.v; $$('#tkLay button').forEach(x=>x.classList.toggle('on',x===b)); tkPreview(); });
+$('#tkTitle').addEventListener('input', ()=>{ clearTimeout(tkPreview.t); tkPreview.t=setTimeout(tkPreview,300); });
+$('#tkClose').onclick=()=>$('#mTicket').classList.remove('on');
+$('#btnTickets').onclick=openTicketModal;
+$('#tkPrint').onclick=()=>{
+  if(!H.pin) return;
+  const n=Math.min(300, Math.max(1, parseInt($('#tkCount').value,10)||30)), L=TK_LAYOUT[TKT_LAY];
+  const title=$('#tkTitle').value.trim(), logo=BRAND.logo||'', compact=TKT_LAY==='s24';
+  const cards=[]; for(let no=1;no<=n;no++) cards.push(tkCardHtml(H.pin, no, title, qrDataUrl(ticketUrl(H.pin,no), compact?300:380), logo, compact));
+  const pages=[]; for(let k=0;k<cards.length;k+=L.n) pages.push(`<div class="pg"><div class="gd" style="grid-template-columns:repeat(${L.cols},1fr);grid-template-rows:repeat(${L.rows},1fr)">${cards.slice(k,k+L.n).join('')}</div></div>`);
+  const css=`<style>
+    .gd{position:absolute;inset:6mm;display:grid;gap:0}
+    .tk{display:flex;border:.25mm dashed #9ca3af;overflow:hidden;background:#fff;position:relative}
+    .stub{width:17mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+      background:linear-gradient(160deg,#7c3aed,#db2777);border-right:.6mm dashed #fff;position:relative}
+    .stub small{font-size:6.5pt;opacity:.9;writing-mode:vertical-rl;transform:rotate(180deg);margin-bottom:1.5mm}
+    .stub b{font-family:Arial,sans-serif;font-size:17pt;letter-spacing:-.5px}
+    .main{flex:1;min-width:0;padding:2.2mm 3mm;display:flex;flex-direction:column;gap:1mm;
+      background:radial-gradient(circle at 100% 0,rgba(124,58,237,.10),transparent 55%),#fff}
+    .hd{display:flex;align-items:center;gap:2mm;min-width:0}
+    .lg{width:8mm;height:8mm;object-fit:contain;border-radius:2mm;flex:none}
+    .lg.ph{display:grid;place-items:center;font-size:13pt;background:#f3e8ff}
+    .bn{min-width:0;line-height:1.15}.bn b{display:block;font-size:10.5pt;color:#4c1d95}
+    .bn small{display:block;font-size:7.5pt;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bd{flex:1;display:flex;align-items:center;gap:2mm;min-height:0}
+    .tx{flex:1;min-width:0}.tx small{font-size:7pt;color:#6b7280}
+    .pin{font-family:Arial,sans-serif;font-weight:700;font-size:19pt;letter-spacing:1px;color:#111;line-height:1.05}
+    .how{font-size:7pt;color:#4b5563;line-height:1.35;margin-top:.8mm}
+    .qr{height:100%;max-height:30mm;aspect-ratio:1;image-rendering:pixelated;border:1.2mm solid #fff;outline:.3mm solid #e5e7eb;border-radius:1mm}
+    .tk.sm .stub{width:12mm}.tk.sm .stub b{font-size:12pt}.tk.sm .pin{font-size:13pt}.tk.sm .how{display:none}
+    .tk.sm .bn b{font-size:8.5pt}.tk.sm .lg{width:6mm;height:6mm}.tk.sm .main{padding:1.5mm 2mm}
+  </style>`;
+  const w=window.open('','_blank'); if(!w) return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ — อนุญาต pop-up ก่อน');
+  w.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ตั๋ว QR เข้าห้อง ${H.pin}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>addEventListener('load',()=>document.fonts.ready.then(()=>setTimeout(()=>print(),500)))<\/script>
+    <style>@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}
+    body{font-family:Sarabun,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pg{position:relative;width:210mm;height:295.5mm;overflow:hidden}.pg+.pg{break-before:page;page-break-before:always}</style>
+    ${css}</head><body>${pages.join('')}</body></html>`);
+  w.document.close();
+};
+
 function route(){
   const h=location.hash||'';
+  if(h==='#demo'){ demoInit(); return; }   // 📱 ตัวอย่างหน้าจอ (iframe ในแท็บตั้งค่า)
   const lt=h.match(/#teach=(ls_[A-Za-z0-9_]+)/);
   if(lt){   // 👩‍🏫 ลิงก์ครู: เข้าระบบแล้วเปิดห้อง + lobby ของบทเรียนทันที
     PENDING_TEACH=lt[1]; show('scHostLogin');
@@ -8962,6 +9546,7 @@ function route(){
   const sc=h.match(/#scan=(\d{6})/);
   if(sc){ openScanner(sc[1]); return; }   // 🪪 เครื่องสแกนการ์ด (มือถือครู)
   const m=h.match(/#join=(\d{6})/);
+  const tk=h.match(/[&?]t=(\d{1,3})/); JOIN_TICKET = (m && tk) ? +tk[1] : 0;
   if(m){ $('#inPin').value=m[1]; show('scHome'); setTimeout(()=>$('#btnGoJoin').click(),400); return; }
   if(h==='#play'){ show('scHome'); return; }
   if(h.startsWith('#host') || h===''){
