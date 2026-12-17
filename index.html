@@ -1245,6 +1245,14 @@ body.kq-demo .fixctl{display:none!important}
 .tk-prev .how{font-size:10px;color:#4b5563;line-height:1.35}
 .tk-prev .qr{height:100%;max-height:112px;aspect-ratio:1;image-rendering:pixelated}
 .tk-prev .tk.sm .how{display:none}
+.pre-list{display:grid;gap:8px}
+.pre-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.pre-pin{font-family:'Mitr';font-weight:700;font-size:20px;letter-spacing:1px;padding:6px 12px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#db2777);white-space:nowrap}
+.pre-info{flex:1;min-width:0}.pre-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre-info small{color:var(--muted);font-size:12.5px}
+.pre-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.pre-row{flex-wrap:wrap}.pre-act{width:100%}}
+.pd-pin{font-family:'Mitr';font-weight:700;font-size:44px;letter-spacing:3px;margin:10px 0 6px;background:linear-gradient(135deg,#fde047,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -1663,7 +1671,15 @@ body.kq-demo .fixctl{display:none!important}
     <div class="ctabar">
       <div class="cta-sum" id="cfgSummary">—</div>
       <button class="btn-ghost" id="btnSaveRoomTpl" type="button">⭐ บันทึกห้องนี้ไว้ใช้ทีหลัง</button>
+      <button class="btn-ghost" id="btnPreRoom" type="button" title="สร้างห้องไว้ก่อน พิมพ์ตั๋ว QR แจกนักเรียนล่วงหน้า แล้วค่อยเปิดห้องวันเล่นจริง">📅 สร้างไว้ล่วงหน้า</button>
       <button class="btn-ok" id="btnCreateRoom">🚀 สร้างห้อง + แสดง QR Code</button>
+    </div>
+
+    <div class="card sect" id="preCard">
+      <div class="sect-h"><span class="si">📅</span><div><b>ห้องที่สร้างไว้ล่วงหน้า</b><small>พิมพ์ตั๋ว QR แจกนักเรียนก่อนได้ • ถึงวันเล่นกด “▶ เปิดห้อง” แล้วเริ่มเกมตามปกติ • หายจากรายการเมื่อเริ่มเกมแล้ว</small></div>
+        <button class="btn-sm btn-ghost" id="btnPreReload" type="button" style="margin-left:auto">↻</button></div>
+      <div class="pre-list" id="preList"></div>
+      <p class="muted center" id="preEmpty" style="margin:10px 0 0">ยังไม่มีห้องที่สร้างไว้ล่วงหน้า — ตั้งค่าด้านบน แล้วกด “📅 สร้างไว้ล่วงหน้า”</p>
     </div>
 
     <div class="card sect">
@@ -3043,20 +3059,36 @@ body.kq-demo .fixctl{display:none!important}
 </div></div>
 
 
+<!-- ===== 📅 สร้างห้องไว้ล่วงหน้าแล้ว ===== -->
+<div id="mPreDone" class="ovl"><div class="sheet" style="max-width:480px">
+  <div class="card center">
+    <div style="font-size:46px;line-height:1">📅</div>
+    <h2 style="margin:8px 0 2px">สร้างห้องไว้ล่วงหน้าแล้ว</h2>
+    <p class="muted" style="margin:0" id="pdSet"></p>
+    <div class="pd-pin" id="pdPin">000 000</div>
+    <p class="muted" style="margin:0 0 14px;font-size:13.5px">นักเรียนที่สแกนตั๋วก่อน จะเข้าไปรอในห้องได้เลย • ถึงวันเล่นกด “▶ เปิดห้อง” ในรายการห้องที่สร้างไว้ล่วงหน้า</p>
+    <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-ok" id="pdTicket" type="button">🎟️ พิมพ์ตั๋ว QR</button>
+      <button class="btn-ghost" id="pdOpen" type="button">▶ เปิดห้องตอนนี้</button>
+      <button class="btn-ghost" id="pdClose" type="button">เสร็จ</button>
+    </div>
+  </div>
+</div></div>
+
 <!-- ===== 🎟️ ตั๋ว QR เข้าห้อง ===== -->
 <div id="mTicket" class="ovl"><div class="sheet" style="max-width:640px">
-  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">🎟️ พิมพ์ตั๋ว QR เข้าห้อง <span class="badge" id="tkPinTxt"></span></h2>
-    <button class="btn-sm btn-ghost" id="tkClose" type="button">✕ ปิด</button></div>
+  <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">🎟️ พิมพ์ตั๋ว QR เข้าห้อง <span class="badge" id="tktPinTxt"></span></h2>
+    <button class="btn-sm btn-ghost" id="tktClose" type="button">✕ ปิด</button></div>
   <div class="card">
     <p class="muted" style="margin-top:0">ตั๋วมีเลขกำกับ แจกนักเรียนคนละใบ สแกนแล้วเข้าห้องนี้ได้ทันที (ใช้ได้เฉพาะห้องนี้) • โลโก้และชื่อระบบดึงจาก “แบรนด์ระบบ”</p>
     <div class="cfg-grid">
-      <div class="field"><label>จำนวนตั๋ว</label><input id="tkCount" type="number" min="1" max="300" placeholder="30"></div>
-      <div class="field"><label>ข้อความใต้ชื่อระบบ</label><input id="tkTitle" maxlength="60" placeholder="เช่น ชุดข้อสอบ / ชั้น ม.1/2"></div>
+      <div class="field"><label>จำนวนตั๋ว</label><input id="tktCount" type="number" min="1" max="300" placeholder="30"></div>
+      <div class="field"><label>ข้อความใต้ชื่อระบบ</label><input id="tktTitle" maxlength="60" placeholder="เช่น ชุดข้อสอบ / ชั้น ม.1/2"></div>
     </div>
     <div class="field"><label>ขนาด/จำนวนต่อหน้า A4</label>
-      <div class="seg" id="tkLay"><button type="button" data-v="s12" class="on">12 ใบ/หน้า</button><button type="button" data-v="s16">16 ใบ/หน้า</button><button type="button" data-v="s24">24 ใบ/หน้า (เล็ก)</button></div></div>
-    <div class="tk-prev" id="tkPrev"></div>
-    <button class="btn-lg" id="tkPrint" type="button" style="margin-top:14px">🖨️ พิมพ์ตั๋ว</button>
+      <div class="seg" id="tktLay"><button type="button" data-v="s12" class="on">12 ใบ/หน้า</button><button type="button" data-v="s16">16 ใบ/หน้า</button><button type="button" data-v="s24">24 ใบ/หน้า (เล็ก)</button></div></div>
+    <div class="tk-prev" id="tktPrev"></div>
+    <button class="btn-lg" id="tktPrint" type="button" style="margin-top:14px">🖨️ พิมพ์ตั๋ว</button>
   </div>
 </div></div>
 
@@ -5079,7 +5111,7 @@ $('#tgAuto').onclick=()=>{
 async function enterAdmin(){
   await loadSettings();
   await Promise.all([loadSets(), loadTasks(), loadAlerts(), loadLessons(), loadTpl()]);
-  renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderTasks(); renderLessons(); renderTpl();
+  renderSets(); fillSetSelect(); renderBrandForm(); renderSys(); renderTasks(); renderLessons(); renderTpl(); preLoad();
   show('scHostMenu');
   applyDefaults(true);
   if(PENDING_TEACH){
@@ -5217,6 +5249,7 @@ async function createRoom(items, setName, c, extra){
     snd:{ bgm:bgmListOf(SYS)[0]||'', endm:SYS.endm||'', lobby:lobbyListOf(SYS)[0]||'', bgmL:bgmListOf(SYS), lobbyL:lobbyListOf(SYS), shuf:SYS.shuf?1:0, wheel:(SYS.wheel===undefined?DEF_WHEEL:SYS.wheel)||'',
           vol:SYS.vol||30, sfx:+SYS.sfx }, gif:gifRoomCfg(), ...extra });
   await setDoc(doc(db,'rooms',H.pin,'private','quiz'), { items:H.quiz, timeLimit:tl, prankEvery:pe });
+  if(extra.pre) return H.pin;   // 📅 สร้างไว้ล่วงหน้า — ยังไม่เปิดห้องรอ (เปิดทีหลังจากรายการ "ห้องที่สร้างไว้ล่วงหน้า")
   ac(); initAudioUI(); $('#fixCtl').style.display='flex'; syncAutoUI();
   const custom = quiz.filter(x=>+x.time>0).length;
   $('#lobbySetInfo').textContent = (teach ? `📖 บทเรียน “${extra.lessonName}” • ${tSegIdx(-1).length} สไลด์ก่อนเริ่ม • ${modeTxt(extra.slideMode)} • Quiz ` : `ชุด “${setName}” • `)
@@ -6312,7 +6345,7 @@ $('#btnScanRooms').onclick = async ()=>{
   $('#clInfo').textContent='กำลังตรวจนับ…';
   try{
     const s=await getDocs(collection(db,'rooms'));
-    OLD_ROOMS = s.docs.filter(d=>d.id!==H.pin && (d.data().createdAt||0) < cut)
+    OLD_ROOMS = s.docs.filter(d=>d.id!==H.pin && (d.data().createdAt||0) < cut && !(d.data().pre && d.data().status==='lobby'))   // 📅 ห้องล่วงหน้าที่ยังไม่เริ่ม ไม่ลบอัตโนมัติ
       .map(d=>({ pin:d.id, at:d.data().createdAt||0, set:d.data().setName||'', n:d.data().playerCount||0 }))
       .sort((a,b)=>a.at-b.at);
     $('#clInfo').textContent = `ห้องทั้งหมด ${s.size} ห้อง • เก่ากว่า ${days} วัน ${OLD_ROOMS.length} ห้อง`
@@ -8439,6 +8472,7 @@ const APP_UPDATES = [
       '🪪 ผู้เล่นการ์ด QR ไม่ถูกเลือกเป็นเป้าแกล้งหน้าจอ (ยังโดน “ตัดแต้ม” ได้) เพื่อนจึงไม่เสียสิทธิ์ฟรี',
       '📱 ตั้งค่า → ตัวอย่างหน้าจอบนมือถือ: ดูหน้าจอผู้เล่นปกติ / 2 คน / เครื่องสแกน / หน้าตั้งชื่อ ทุกขั้นตอน และกดลองการแกล้งได้',
       '🎟️ พิมพ์ตั๋ว QR เข้าห้องแบบมีเลขกำกับ 12–24 ใบต่อ A4 พร้อมโลโก้ (ปุ่มอยู่ในห้องรอ)',
+      '📅 สร้างห้องไว้ล่วงหน้า: พิมพ์ตั๋ว QR แจกนักเรียนก่อนวันเล่น ดูจำนวนคนที่เข้ามารอ แล้วกด “▶ เปิดห้อง” วันเล่นจริง',
       '🔒 firestore.rules v4.3: โหมด 2 คนแกล้ง/สวนเพื่อนคนเดียวกันในรอบเดียวกันได้ทั้ง 2 ฝั่ง (ถ้ายังไม่เผยแพร่กฎใหม่ ระบบยังทำงานได้ แต่นับเพียงครั้งเดียว)'
     ]
   },
@@ -9473,11 +9507,13 @@ $('#dvReload').onclick=()=>{ const fr=$('#dvFrame'); DVW.ready=false; fr.src='ab
 const TK_LAYOUT = { s12:{ cols:2, rows:6, n:12, lb:'12 ใบ/หน้า (ใหญ่)' }, s16:{ cols:2, rows:8, n:16, lb:'16 ใบ/หน้า' }, s24:{ cols:3, rows:8, n:24, lb:'24 ใบ/หน้า (เล็ก)' } };
 let TKT_LAY='s12';
 function ticketUrl(pin, no){ return joinUrl(pin)+'&t='+no; }
-function openTicketModal(){
-  if(!H.pin) return;
-  $('#tkPinTxt').textContent=H.pin.replace(/(\d{3})(\d{3})/,'$1 $2');
-  if(!$('#tkCount').value) $('#tkCount').value=Math.max(30, H.players.size||0);
-  $('#tkTitle').value = $('#tkTitle').value || H.setName || '';
+const TKR = { pin:'', setName:'' };      // ห้องที่กำลังพิมพ์ตั๋ว (ห้องที่เปิดอยู่ หรือห้องที่สร้างไว้ล่วงหน้า)
+function openTicketModal(pin, setName, n){
+  pin = pin || H.pin; if(!pin) return;
+  if(TKR.pin!==pin){ $('#tktTitle').value = setName ?? H.setName ?? ''; $('#tktCount').value=''; }
+  TKR.pin=pin; TKR.setName=setName ?? H.setName ?? '';
+  $('#tktPinTxt').textContent=pin.replace(/(\d{3})(\d{3})/,'$1 $2');
+  if(!$('#tktCount').value) $('#tktCount').value=Math.max(30, n||0, (pin===H.pin && H.players) ? H.players.size : 0);
   tkPreview(); $('#mTicket').classList.add('on');
 }
 function tkCardHtml(pin, no, title, qr, logo, compact){
@@ -9491,18 +9527,18 @@ function tkCardHtml(pin, no, title, qr, logo, compact){
     </div></div>`;
 }
 function tkPreview(){
-  const pin=H.pin||'123456', logo=BRAND.logo||'';
-  $('#tkPrev').innerHTML = tkCardHtml(pin, 1, $('#tkTitle').value.trim(), qrDataUrl(ticketUrl(pin,1),240), logo, TKT_LAY==='s24');
+  const pin=TKR.pin||H.pin||'123456', logo=BRAND.logo||'';
+  $('#tktPrev').innerHTML = tkCardHtml(pin, 1, $('#tktTitle').value.trim(), qrDataUrl(ticketUrl(pin,1),240), logo, TKT_LAY==='s24');
 }
-$$('#tkLay button').forEach(b=>b.onclick=()=>{ TKT_LAY=b.dataset.v; $$('#tkLay button').forEach(x=>x.classList.toggle('on',x===b)); tkPreview(); });
-$('#tkTitle').addEventListener('input', ()=>{ clearTimeout(tkPreview.t); tkPreview.t=setTimeout(tkPreview,300); });
-$('#tkClose').onclick=()=>$('#mTicket').classList.remove('on');
-$('#btnTickets').onclick=openTicketModal;
-$('#tkPrint').onclick=()=>{
-  if(!H.pin) return;
-  const n=Math.min(300, Math.max(1, parseInt($('#tkCount').value,10)||30)), L=TK_LAYOUT[TKT_LAY];
-  const title=$('#tkTitle').value.trim(), logo=BRAND.logo||'', compact=TKT_LAY==='s24';
-  const cards=[]; for(let no=1;no<=n;no++) cards.push(tkCardHtml(H.pin, no, title, qrDataUrl(ticketUrl(H.pin,no), compact?300:380), logo, compact));
+$$('#tktLay button').forEach(b=>b.onclick=()=>{ TKT_LAY=b.dataset.v; $$('#tktLay button').forEach(x=>x.classList.toggle('on',x===b)); tkPreview(); });
+$('#tktTitle').addEventListener('input', ()=>{ clearTimeout(tkPreview.t); tkPreview.t=setTimeout(tkPreview,300); });
+$('#tktClose').onclick=()=>$('#mTicket').classList.remove('on');
+$('#btnTickets').onclick=()=>openTicketModal(H.pin, H.setName);
+$('#tktPrint').onclick=()=>{
+  const PIN=TKR.pin||H.pin; if(!PIN) return;
+  const n=Math.min(300, Math.max(1, parseInt($('#tktCount').value,10)||30)), L=TK_LAYOUT[TKT_LAY];
+  const title=$('#tktTitle').value.trim(), logo=BRAND.logo||'', compact=TKT_LAY==='s24';
+  const cards=[]; for(let no=1;no<=n;no++) cards.push(tkCardHtml(PIN, no, title, qrDataUrl(ticketUrl(PIN,no), compact?300:380), logo, compact));
   const pages=[]; for(let k=0;k<cards.length;k+=L.n) pages.push(`<div class="pg"><div class="gd" style="grid-template-columns:repeat(${L.cols},1fr);grid-template-rows:repeat(${L.rows},1fr)">${cards.slice(k,k+L.n).join('')}</div></div>`);
   const css=`<style>
     .gd{position:absolute;inset:6mm;display:grid;gap:0}
@@ -9527,7 +9563,7 @@ $('#tkPrint').onclick=()=>{
     .tk.sm .bn b{font-size:8.5pt}.tk.sm .lg{width:6mm;height:6mm}.tk.sm .main{padding:1.5mm 2mm}
   </style>`;
   const w=window.open('','_blank'); if(!w) return toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ — อนุญาต pop-up ก่อน');
-  w.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ตั๋ว QR เข้าห้อง ${H.pin}</title>
+  w.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ตั๋ว QR เข้าห้อง ${PIN}</title>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <script>addEventListener('load',()=>document.fonts.ready.then(()=>setTimeout(()=>print(),500)))<\/script>
     <style>@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}
@@ -9536,6 +9572,56 @@ $('#tkPrint').onclick=()=>{
     ${css}</head><body>${pages.join('')}</body></html>`);
   w.document.close();
 };
+
+/* ---------- 📅 สร้างห้องไว้ล่วงหน้า (พิมพ์ตั๋วแจกก่อน แล้วค่อยเปิดห้องวันเล่น) ---------- */
+let PRE_ROOMS=[];
+const preWhen = ms => ms ? new Date(ms).toLocaleString('th-TH',{ day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
+async function preLoad(){
+  const box=$('#preList'); if(!box) return;
+  try{
+    const snap=await getDocs(query(collection(db,'rooms'), where('pre','==',true)));
+    PRE_ROOMS = snap.docs.map(d=>({ pin:d.id, ...d.data() })).filter(r=>r.status==='lobby').sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  }catch(e){ console.warn('preLoad',e); PRE_ROOMS=[]; }
+  $('#preEmpty').classList.toggle('hide', PRE_ROOMS.length>0);
+  box.innerHTML = PRE_ROOMS.map(r=>`<div class="pre-row">
+      <div class="pre-pin">${r.pin.replace(/(\d{3})(\d{3})/,'$1 $2')}</div>
+      <div class="pre-info"><b>${esc(r.setName||'(ไม่มีชื่อชุด)')}</b>
+        <small>${r.qTotal||0} ข้อ • สร้าง ${preWhen(r.createdAt)} • <span class="pre-n" data-n="${r.pin}">…</span></small></div>
+      <div class="pre-act">
+        <button type="button" class="btn-sm" data-pt="${r.pin}">🎟️ ตั๋ว</button>
+        <button type="button" class="btn-sm btn-ok" data-po="${r.pin}">▶ เปิดห้อง</button>
+        <button type="button" class="btn-sm btn-ghost" data-pd="${r.pin}" title="ลบห้องนี้">🗑</button>
+      </div></div>`).join('');
+  // จำนวนนักเรียนที่สแกนตั๋วเข้ามารอแล้ว
+  PRE_ROOMS.forEach(async r=>{ let n=null; try{ n=(await getCountFromServer(collection(db,'rooms',r.pin,'players'))).data().count; }catch(e){}
+    r.joined=n||0; const el=box.querySelector(`[data-n="${r.pin}"]`); if(el) el.textContent = n===null ? '' : (n ? `👥 เข้ามารอแล้ว ${n} คน` : 'ยังไม่มีคนเข้า'); });
+  box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ const r=PRE_ROOMS.find(x=>x.pin===b.dataset.pt); openTicketModal(r.pin, r.setName||'', r.joined); });
+  box.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>preOpen(b.dataset.po));
+  box.querySelectorAll('[data-pd]').forEach(b=>b.onclick=async()=>{
+    const pin=b.dataset.pd, r=PRE_ROOMS.find(x=>x.pin===pin)||{};
+    if(!confirm(`ลบห้อง ${pin} “${r.setName||''}”?\nตั๋วที่พิมพ์ไว้ของห้องนี้จะใช้ไม่ได้อีก`)) return;
+    b.disabled=true; try{ await deleteRoomDeep(pin); toast('ลบห้องแล้ว'); }catch(e){ toast('ลบไม่สำเร็จ: '+e.message); }
+    preLoad(); });
+}
+function preOpen(pin){
+  $('#mPreDone').classList.remove('on');
+  $('#inResumePin').value=pin; $('#btnResume').click();      // ใช้ขั้นตอน "เข้าควบคุมห้องเดิม" — โหลดนักเรียนที่เข้ามารอไว้ให้ครบ
+}
+$('#btnPreRoom').onclick = async ()=>{
+  const set = SETS.find(s=>s.id===$('#cfgSet').value);
+  if(!set) return toast('ยังไม่ได้เลือกชุดข้อสอบ');
+  const btn=$('#btnPreRoom'); btn.disabled=true; btn.textContent='กำลังสร้าง…';
+  try{
+    const pin = await createRoom(set.items, set.name, readGameCfg('cfg'), { pre:true });
+    $('#pdPin').textContent=pin.replace(/(\d{3})(\d{3})/,'$1 $2'); $('#pdSet').textContent=`ชุด “${set.name}”`;
+    $('#pdTicket').onclick=()=>{ $('#mPreDone').classList.remove('on'); openTicketModal(pin, set.name); };
+    $('#pdOpen').onclick=()=>preOpen(pin);
+    $('#mPreDone').classList.add('on'); sfx('join'); preLoad();
+  }catch(e){ console.error(e); toast('สร้างห้องไม่สำเร็จ: '+e.message); }
+  btn.disabled=false; btn.textContent='📅 สร้างไว้ล่วงหน้า';
+};
+$('#pdClose').onclick=()=>$('#mPreDone').classList.remove('on');
+$('#btnPreReload').onclick=preLoad;
 
 function route(){
   const h=location.hash||'';
