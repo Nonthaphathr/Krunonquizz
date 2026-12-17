@@ -1013,6 +1013,10 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
 
 /* ---------- 👥 จอแบ่ง 2 ฝั่ง ---------- */
 #scDuo.screen.on{display:grid}
+#scDuo{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#scDuo .dh-answ,#scDuo .dh-answ *,#scDuo .dfx-bug{touch-action:none}
+#scDuo .dp{touch-action:pan-y}
+.dh-answ .ans .txt{overflow-wrap:anywhere;line-height:1.2}
 #scDuo{position:fixed;inset:0;z-index:50;grid-template-columns:1fr 1fr;gap:0;
   background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,#5b21b6)}
 @media (orientation:portrait){
@@ -1039,7 +1043,7 @@ body:has(#scDuo.on) .fixctl,body:has(#scScan.on) .fixctl{display:none!important}
 .dh-tm i.low{background:linear-gradient(90deg,#f87171,#ef4444)}
 .dh-sec{font-family:'Mitr';font-size:20px;min-width:28px;text-align:right}
 .dh-bonus{flex:none;text-align:center;font-size:13px;font-weight:600;background:rgba(253,224,71,.2);border-radius:10px;padding:4px 8px}
-.dh-card{flex:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px;text-align:center;max-height:32%;overflow:auto}
+.dh-card{flex:0 1 auto;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 12px;text-align:center;max-height:40%;min-height:0;overflow:auto;touch-action:pan-y}
 .dh-pr{color:#fde68a;font-size:clamp(12px,2.3vmin,16px);margin-bottom:2px}
 .dh-w{font-family:'Mitr';font-weight:700;font-size:clamp(20px,5.2vmin,48px);line-height:1.25;word-break:break-word}
 .dh-answ{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
@@ -1253,6 +1257,25 @@ body.kq-demo .fixctl{display:none!important}
 .pre-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:640px){.pre-row{flex-wrap:wrap}.pre-act{width:100%}}
 .pd-pin{font-family:'Mitr';font-weight:700;font-size:44px;letter-spacing:3px;margin:10px 0 6px;background:linear-gradient(135deg,#fde047,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cdOv{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:radial-gradient(circle at 50% 50%,rgba(124,58,237,.92),rgba(20,8,50,.97) 70%);pointer-events:none}
+#cdOv.on{display:flex}
+#cdOv .cd-num2{display:none}
+@media (orientation:portrait){
+  #cdOv.duo{justify-content:space-around}
+  #cdOv.duo .cd-num2{display:block;transform:rotate(180deg)}
+  #cdOv.duo .cd-num2.pop{animation:none}
+  #cdOv.duo .cd-num{font-size:clamp(90px,24vmin,200px)}
+  #cdOv.duo .cd-sub,#cdOv.duo .cd-ring{display:none}
+}
+#cdOv .cd-sub{font-family:'Mitr';font-size:clamp(20px,4vmin,34px);opacity:.85;letter-spacing:2px}
+#cdOv .cd-num{font-family:'Mitr';font-weight:700;font-size:clamp(120px,34vmin,300px);line-height:1;color:#fde047;text-shadow:0 0 40px rgba(253,224,71,.6),0 10px 0 rgba(0,0,0,.25)}
+#cdOv .cd-num.pop{animation:cdpop .9s cubic-bezier(.2,1.5,.4,1)}
+#cdOv.go .cd-num{color:#4ade80;font-size:clamp(80px,22vmin,200px);text-shadow:0 0 40px rgba(74,222,128,.7)}
+#cdOv .cd-ring{position:absolute;width:min(70vmin,560px);aspect-ratio:1;border-radius:50%;border:6px solid rgba(253,224,71,.35);animation:cdring 1s linear infinite}
+#cdOv.go .cd-ring{border-color:rgba(74,222,128,.5)}
+@keyframes cdpop{0%{transform:scale(2.2);opacity:0}35%{transform:scale(.9);opacity:1}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes cdring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 </style>
 </head>
 <body>
@@ -1637,6 +1660,11 @@ body.kq-demo .fixctl{display:none!important}
             <option value="5">ทุก 5 ข้อ</option>
             <option value="-1">สุ่ม — ระบบสุ่มให้เอง</option>
             <option value="0">ปิดใช้งาน</option>
+          </select></div>
+        <div class="field"><label>🎲 ใครได้สิทธิ์ไอเทม <i class="ifo" data-tip="แบบเดิม: ข้อคู่ให้ 3 คนที่ตอบถูกไวที่สุด ข้อคี่ให้คนครึ่งล่างของตาราง 2 คน + สุ่ม 1 คน • ทุกคนโอกาสเท่ากัน: สุ่ม 3 คนจากทั้งห้อง โดยให้คนที่ยังได้สิทธิ์น้อยกว่าได้ก่อน ทุกคนจึงได้หมุนเวียนทั่วถึง">ⓘ</i></label>
+          <select id="cfgPick">
+            <option value="mix" selected>แบบเดิม — ตอบไว / คนท้ายตาราง</option>
+            <option value="fair">ทุกคนมีโอกาสเท่ากัน (หมุนเวียน)</option>
           </select></div>
         <div class="field"><label>🃏 การ์ดโชคชะตา <i class="ifo" data-tip="💰 ทองคำ x2 • ⚡ สายฟ้า เวลาครึ่งเดียว x1.5 • 🎲 เสี่ยงดวง • 🧸 ปลอดภัย สตรีคไม่หาย • 🕊️ สงบศึก ไอเทมแกล้งไม่ทำงาน">ⓘ</i></label>
           <select id="cfgBonus">
@@ -2772,6 +2800,7 @@ body.kq-demo .fixctl{display:none!important}
   <div class="muted">คลิกที่ใดก็ได้เพื่อปิด</div>
 </div>
 <div id="flash"><div class="mark">✅</div><div class="word">ถูกต้อง!</div></div>
+<div id="cdOv"><div class="cd-num cd-num2" id="cdNum2">3</div><div class="cd-sub">เตรียมตัว!</div><div class="cd-num" id="cdNum">3</div><div class="cd-ring"></div></div>
 <div id="gifPop" class="gifpop"><div class="gp-card"><img id="gpImg" alt=""><div class="gp-lab" id="gpLab">ถูกต้อง!</div></div></div>
 <div id="memeFloat" class="memefloat"><div class="mf-card"><img id="mfImg" alt=""><div class="mf-cap" id="mfCap">โดนแกล้งแล้วจ้า!</div></div></div>
 <div id="confetti"></div>
@@ -3618,6 +3647,8 @@ function sfx(name){
     case 'start':   [392,523,659,784].forEach((f,i)=>tone(f,i*.1,.2,'triangle',.2)); break;
     case 'q':       tone(880,0,.09,'square',.12); tone(1175,.08,.12,'square',.12); break;
     case 'tick':    tone(1000,0,.05,'square',.09); break;
+    case 'cd':      tone(784,0,.16,'square',.16); tone(392,0,.2,'triangle',.18); slide(200,90,0,.22,'sine',.22); break;
+    case 'cdgo':    [523,659,784,1047].forEach(f=>tone(f,0,.5,'triangle',.18)); slide(300,1200,0,.35,'sawtooth',.1); tone(1568,.12,.4,'sine',.12); break;
     case 'tickend': tone(700,0,.14,'square',.14); break;
     case 'correct': [523,659,784,1047].forEach((f,i)=>tone(f,i*.085,.32,'triangle',.24)); break;
     case 'wrong':   slide(300,90,0,.45,'sawtooth',.2); tone(160,.05,.35,'square',.14); break;
@@ -3638,7 +3669,15 @@ function playMusic(el,url){
   if(!url) return;
   el._want=url;
   if(SND.muted) return;
-  try{ if(el.src!==url) el.src=url; el.volume=SND.vol; el.play().catch(()=>{}); }catch(e){}
+  const fade = el._fadeIn; el._fadeIn=0;
+  try{ if(el.src!==url) el.src=url; el.volume = fade ? 0 : SND.vol; el.play().catch(()=>{}); }catch(e){}
+  if(fade) musicFade(el, fade);
+}
+// 🎵 เพลงค่อย ๆ ดังขึ้น (หลังนับถอยหลังเริ่มเกม)
+function musicFade(el, ms){
+  clearInterval(el._fadeT); const t0=Date.now();
+  el._fadeT=setInterval(()=>{ const k=Math.min(1,(Date.now()-t0)/ms);
+    try{ el.volume = SND.muted ? 0 : SND.vol*k*k; }catch(e){} if(k>=1) clearInterval(el._fadeT); }, 60);
 }
 function stopMusic(el){ el._want=''; el._list=null; el._left=null; try{ el.pause(); }catch(e){} }
 /* ---- เพลย์ลิสต์ (สูงสุด 10 เพลง) ---- */
@@ -4383,7 +4422,10 @@ function listenRoom(){
     const rt = (P.roster.find(x=>x.id===P.id)||{}).t || (r.tmap||{})[P.id] || null;
     if(rt!==P.team || !P.teamShown){ P.team=rt; P.teamShown=true; renderMyTeam(); }
     P.teamBoard = r.teamBoard || null;
-    if(r.status==='teach'){ renderLearn(r); }
+    if(r.status==='countdown'){ stopMusic(bgmEl()); bgmEl()._fadeIn=3000; showCountdown(r.cdEnd); }
+    else if(r.status!=='countdown') hideCountdown();
+    if(r.status==='countdown'){ /* แสดงทับหน้ารอ */ }
+    else if(r.status==='teach'){ renderLearn(r); }
     else if(r.status==='teachEnd'){ learnEnd(); }
     else if(r.status==='lobby'){
       if(r.mode==='teach') $('#scWait .sub').textContent='คุณอยู่ในห้องแล้ว! รอครูเริ่มสอน… 📖';
@@ -5234,6 +5276,7 @@ async function createRoom(items, setName, c, extra){
   H.mode = teach ? 'teach' : '';
   H.awardsOn = !!c.awards;
   H.swapN = c.swap || 0;
+  H.pickMode = c.pick==='fair' ? 'fair' : 'mix'; H.tokCount = new Map();
   H.teamN = c.teams || 0;
   H.teamOf = new Map();
   H.autoPlay = au>0; H.autoDelay = au>0?au:6;
@@ -5242,7 +5285,7 @@ async function createRoom(items, setName, c, extra){
   H.prevRank=new Map(); H.prevScore=new Map(); H.setName=setName; H.bonusShown=-1; H.startTs=null;
   H.pin = await genPin();
   await setDoc(roomRef(), { status:'lobby', qTotal:quiz.length, qIndex:-1, timeLimit:tl,
-    prankOn:pe!==0, prankEvery:pe, awardsOn:H.awardsOn, swapN:H.swapN, banned:[],
+    prankOn:pe!==0, prankEvery:pe, pickMode:H.pickMode, awardsOn:H.awardsOn, swapN:H.swapN, banned:[],
     teamN:H.teamN, teams:TEAMS.slice(0,H.teamN), tmap:{},
     playerCount:0, roster:[], setName, createdAt:Date.now(),
     brand:{ name:BRAND.name, sub:BRAND.sub, logo:BRAND.logo, favicon:BRAND.favicon, credit:BRAND.credit },
@@ -5278,6 +5321,7 @@ $('#btnResume').onclick = async ()=>{
   H.quiz = q.exists()? q.data().items : [];
   H.awardsOn = d.awardsOn!==false;
   H.swapN = d.swapN||0;
+  H.pickMode = d.pickMode==='fair' ? 'fair' : 'mix'; H.tokCount = new Map(Object.entries(d.tokCount||{}));
   H.startTs = (d.startTs && d.startTs.toMillis) ? d.startTs.toMillis() : null;
   H.bonusShown = d.qIndex??-1;
   H.timeLimit=d.timeLimit||DEF_TIME; H.prankOn=!!d.prankOn; H.prankEvery=(d.prankEvery===undefined?(d.prankOn?1:0):d.prankEvery); H.qIndex=d.qIndex??-1; H.setName=d.setName||'';
@@ -5416,9 +5460,13 @@ async function startGameNow(){
     p.score=0; p.streak=0; p.best=0; p.correct=0; p.swT=0; p.bk=null; p.bkT=null;
     if(H.teamN){ if(!H.teamOf.has(p.id)) H.teamOf.set(p.id, smallestTeam()); p.team=H.teamOf.get(p.id); }
   });
-  await updateDoc(roomRef(), { roster:buildRoster(), playerCount:H.players.size,
+  // ⏱ นับถอยหลัง 3 วินาที (จอครู + มือถือนักเรียนพร้อมกัน) แล้วเข้าข้อแรก เพลงค่อย ๆ ดังขึ้น
+  const cdEnd = Date.now()+3300;
+  await updateDoc(roomRef(), { roster:buildRoster(), playerCount:H.players.size, status:'countdown', cdEnd,
     ...(H.teamN?{tmap:Object.fromEntries(H.teamOf)}:{}) });
-  stopMusic(bgmEl()); H.qIndex=-1; sfx('start'); nextQuestion();
+  stopMusic(bgmEl()); H.qIndex=-1;
+  await showCountdown(cdEnd);
+  bgmEl()._fadeIn=3000; nextQuestion();
 }
 
 const qTime = q => {
@@ -5823,7 +5871,13 @@ async function doReveal(){
                 : ev<0   ? (Math.random()<0.5)
                 : ev===1 ? true
                 : ((H.qIndex+1) % ev === 0);
-  if(roundOn && H.qIndex < H.quiz.length-1 && H.players.size>1){
+  if(roundOn && H.qIndex < H.quiz.length-1 && H.players.size>1 && H.pickMode==='fair'){
+    // 🎲 ทุกคนโอกาสเท่ากัน: สุ่มจากคนที่ได้สิทธิ์น้อยที่สุดก่อน (หมุนเวียนจนครบทุกคน แล้ววนใหม่)
+    const tc=H.tokCount||(H.tokCount=new Map()), byCnt=new Map();
+    [...H.players.keys()].forEach(id=>{ const k=tc.get(id)||0; if(!byCnt.has(k)) byCnt.set(k,[]); byCnt.get(k).push(id); });
+    [...byCnt.keys()].sort((a,b)=>a-b).forEach(k=>{ if(winners.length<3) winners.push(...shuffle(byCnt.get(k)).slice(0,3-winners.length)); });
+    winners.forEach(id=>tc.set(id,(tc.get(id)||0)+1));
+  } else if(roundOn && H.qIndex < H.quiz.length-1 && H.players.size>1){
     if(H.qIndex%2===0) winners = fastList.sort((a,b)=>a.ms-b.ms).slice(0,3).map(x=>x.id);
     else if(sorted.length>=4){
       const mid=Math.ceil(sorted.length/2), low=shuffle(sorted.slice(mid).map(p=>p.id)), any=shuffle(sorted.map(p=>p.id));
@@ -5859,6 +5913,7 @@ async function doReveal(){
   const top=sorted.slice(0,10).map((p,i)=>({id:p.id,n:p.name,e:p.emoji,s:p.score||0,r:i+1}));
   await updateDoc(roomRef(), { status:'reveal', correct:q.correct, explain:q.explain||'', top,
     playerCount:H.players.size, res, resQ:H.qIndex, tokens:winners, tokenQ,
+    ...(H.pickMode==='fair' ? { tokCount:Object.fromEntries(H.tokCount||[]) } : {}),
     ...(teamBoard?{teamBoard}:{}), ...(rosterChanged?{roster:buildRoster()}:{}) });
   saveHostState();
 
@@ -7364,7 +7419,7 @@ $('#btnTkNextUser').onclick=async()=>{
    - บทเรียน     : bank/ls_xxx { kind:'lesson', name, code(สไลด์), setId(ชุดข้อสอบในคลังรวม), mode, cfg }
      (bank อ่านได้ทุกคน เขียนได้เฉพาะครู → นักเรียนโหลดสไลด์ได้ 1 read • เฉลยอยู่ใน quizsets ที่ครูเท่านั้นอ่านได้)
    ======================================================================= */
-const GAME_KEYS = ['Kind','Count','Time','Shuffle','Auto','Prank','Bonus','Swap','Awards','Teams'];
+const GAME_KEYS = ['Kind','Count','Time','Shuffle','Auto','Prank','Pick','Bonus','Swap','Awards','Teams'];
 const TEACH_KEYS = [...GAME_KEYS,'Follow'];
 const TASK_SEL = ['taKind','taCount','taTime','taShowLv'];
 const TASK_CHK = ['taTimerOn','taCheat','taShQ','taShC','taShow'];
@@ -7402,7 +7457,7 @@ function readVals(prefix, keys){
   const o={}; keys.forEach(k=>{ const el=$('#'+prefix+k); if(el) o[k]= el.type==='checkbox' ? el.checked : el.value; }); return o;
 }
 const cfgFromVals = v => ({ kind:v.Kind, count:+v.Count||0, tl:+v.Time||DEF_TIME, sh:v.Shuffle, pe:+v.Prank, au:+v.Auto||0,
-  bRate:+v.Bonus||0, awards:v.Awards!=='0', swap:+v.Swap||0, teams:+v.Teams||0 });
+  bRate:+v.Bonus||0, awards:v.Awards!=='0', swap:+v.Swap||0, teams:+v.Teams||0, pick:(v.Pick==='fair'?'fair':'mix') });
 const optText = (id)=>{ const el=$('#'+id); return el && el.selectedIndex>=0 ? el.options[el.selectedIndex].text : ''; };
 
 /* ---------- ฟอร์มค่าเริ่มต้น (แท็บตั้งค่า) ---------- */
@@ -8175,7 +8230,7 @@ function showGifUrl(u, kind, dur, customLab){
   pop.className='gifpop on '+cls;
   const hide=()=>{ pop.classList.add('out'); pop._t2=setTimeout(()=>{ pop.className='gifpop'; }, 360); };
   pop.onclick=()=>{ clearTimeout(pop._t); hide(); };
-  pop._t=setTimeout(hide, Math.max(1, +dur||2.5)*1000);
+  pop._t=setTimeout(hide, Math.min(15, Math.max(1, +dur||2.5))*1000);   // ไม่ค้างเกิน 15 วินาที
   return true;
 }
 function showGifPop(ok){
@@ -8203,7 +8258,9 @@ async function showHostGifMeme(cap, dur, manual){
   const u=await preImg(await gifSrc(pool[rnd(pool.length)]));
   if(!u){ if(manual) toast('โหลดภาพ GIF ไม่สำเร็จ'); return false; }
   if(manual) sfx('meme');
-  return showGifUrl(u, 'pk', dur || g.dur || 2.5, cap || '😂 มีมประจำห้อง!');
+  // dur รับได้ทั้งวินาที (2.5) และมิลลิวินาที (2500) — ค่าเกิน 60 ถือเป็นมิลลิวินาที
+  const sec = dur ? (+dur>60 ? +dur/1000 : +dur) : (g.dur || 2.5);
+  return showGifUrl(u, 'pk', sec, cap || '😂 มีมประจำห้อง!');
 }
 
 /* ---------- ฝั่งครู: จัดการ GIF ---------- */
@@ -8472,6 +8529,10 @@ const APP_UPDATES = [
       '🪪 ผู้เล่นการ์ด QR ไม่ถูกเลือกเป็นเป้าแกล้งหน้าจอ (ยังโดน “ตัดแต้ม” ได้) เพื่อนจึงไม่เสียสิทธิ์ฟรี',
       '📱 ตั้งค่า → ตัวอย่างหน้าจอบนมือถือ: ดูหน้าจอผู้เล่นปกติ / 2 คน / เครื่องสแกน / หน้าตั้งชื่อ ทุกขั้นตอน และกดลองการแกล้งได้',
       '🎟️ พิมพ์ตั๋ว QR เข้าห้องแบบมีเลขกำกับ 12–24 ใบต่อ A4 พร้อมโลโก้ (ปุ่มอยู่ในห้องรอ)',
+      '⏱ กดเริ่มเกมแล้วนับถอยหลัง 3–2–1 พร้อมเสียง (จอครูและมือถือนักเรียนพร้อมกัน) แล้วเพลงค่อย ๆ ดังขึ้น',
+      '🎲 ตั้งค่าได้ว่าใครได้สิทธิ์ไอเทม: แบบเดิม หรือ “ทุกคนมีโอกาสเท่ากัน (หมุนเวียน)”',
+      '👥 โหมด 2 คน: แตะตอบพร้อมกันได้, โจทย์ยาวย่อขนาดอัตโนมัติ, เริ่มเกมแบบนั่งตรงข้ามกันเป็นค่าเริ่มต้น',
+      '🛠 แก้มีม “โดนรุม … เด้ง” และ “สวนสักหมัดแล้ว” บนจอครูค้างไม่หาย',
       '📅 สร้างห้องไว้ล่วงหน้า: พิมพ์ตั๋ว QR แจกนักเรียนก่อนวันเล่น ดูจำนวนคนที่เข้ามารอ แล้วกด “▶ เปิดห้อง” วันเล่นจริง',
       '🔒 firestore.rules v4.3: โหมด 2 คนแกล้ง/สวนเพื่อนคนเดียวกันในรอบเดียวกันได้ทั้ง 2 ฝั่ง (ถ้ายังไม่เผยแพร่กฎใหม่ ระบบยังทำงานได้ แต่นับเพียงครั้งเดียว)'
     ]
@@ -8588,6 +8649,7 @@ function mpListen(onRoom){
   MP.unsub = onSnapshot(doc(db,'rooms',MP.pin), s=>{
     if(!s.exists()){ toast('ห้องถูกปิดแล้ว'); return; }
     MP.room=s.data();
+    if(MP.room.status!=='countdown') hideCountdown();
     (MP.seats||[]).forEach(st=>{ const L=MP.room.res && MP.room.res[st.id]; if(L){ st.total=L.t||0; st.rk=L.rk; } });
     onRoom(MP.room);
   }, e=>{ console.warn(e); toast('การเชื่อมต่อห้องขัดข้อง'); });
@@ -8667,6 +8729,7 @@ function duoStart(pin, seats){
   }, ()=>{}));
 }
 function duoSetup(){
+  if(!MP.demo) DUO_FLIP=true;          // ค่าเริ่มต้น: นั่งตรงข้ามกัน (ฝั่งบนหมุนกลับ) — กด 🔄 เปลี่ยนได้
   $('#scDuo').classList.toggle('flip', DUO_FLIP);
   MP.seats.forEach((s,i)=>{ const h=$('#dh'+i); h.querySelector('.dh-e').textContent=s.emoji; h.querySelector('.dh-n').textContent=s.name; });
 }
@@ -8701,6 +8764,7 @@ function duoRender(r){
   if(r.status==='reveal')   return duoReveal(r);
   if(r.status==='prank')    return duoPrank(r);
   if(r.status==='ended')    return duoEnd(r);
+  if(r.status==='countdown'){ stopMusic(bgmEl()); return showCountdown(r.cdEnd); }
   if(r.status==='lobby')    return duoWait('✅','พร้อมแล้ว! รอครูเริ่มเกม', `<div class="muted">ผู้เล่นในห้อง <b class="dh-cnt">${Math.max(r.playerCount||0,2)}</b> คน</div>`);
   if(r.status==='bonus'){ const bd=bonusDef(r.bonus); sfx('reveal'); return duoWait(bd?bd.e:'🎁', bd?`${esc(bd.n)} — ${esc(bd.d)}`:'การ์ดโชคชะตา!'); }
   if(r.status==='teach')    return duoWait('📖','ครูกำลังสอน — ดูที่จอหน้าห้อง');
@@ -8719,6 +8783,7 @@ function duoQuestion(r){
       <div class="dh-card">${q.prompt?`<div class="dh-pr">${esc(q.prompt)}</div>`:''}<div class="dh-w">${esc(q.word)}</div></div>
       <div class="dh-answ"><div class="answers"></div>
         <div class="dh-lock hide"><div class="dh-lk-e">✅</div><b>ส่งคำตอบแล้ว!</b><small>รอเพื่อน ๆ ตอบให้ครบ…</small></div></div>`;
+    requestAnimationFrame(()=>duoFit(i));
     duoSeatFx(i);          // ไอเทมที่เพื่อนแกล้งไว้ (ถ้ามี) — ต้องก่อนวาดปุ่ม เพราะ "สลับปุ่ม" เปลี่ยนลำดับ
     duoButtons(i);
     if(s.ansQ===r.qIndex) duoLock(i,'✅','ส่งคำตอบแล้ว!');
@@ -8757,11 +8822,14 @@ function duoButtons(i){
     bar.querySelector('.dh-ordreset').onclick=()=>s.ord && s.ord.reset();
     bar.querySelector('.dh-ordsend').onclick=()=>{ if(s.ord && s.ord.done()) duoTap(i, s.ord.code()); };
     if(s.dodge>0) box.querySelectorAll('.ans').forEach(b=>{ const orig=b.onclick; b.onclick=()=>{ if(duoDodge(i,b)) return; orig && orig(); }; });
+    duoFastTap(box, true);
     return;
   }
   box.innerHTML = s.order.map((oi,pos)=>{ const k=(q.type==='tf'?oi:pos);
     return `<button type="button" class="ans a${k}${s.dodge?' dodging':''}" data-i="${oi}"><span class="shape">${SHAPES[k]||''}</span><span class="txt">${esc(q.choices[oi].t)}</span></button>`; }).join('');
   box.querySelectorAll('.ans').forEach(b=> b.onclick=()=>{ if(duoDodge(i,b)) return; duoTap(i, +b.dataset.i); });
+  duoFastTap(box, true);
+  requestAnimationFrame(()=>duoFit(i));
 }
 function duoDodge(i, b){
   const s=MP.seats[i]; if(!(s.dodge>0) || s.ansQ===(MP.room||{}).qIndex) return false;
@@ -8789,6 +8857,34 @@ async function duoTap(i, c, auto){
   const res=await mpAnswer(s, c);
   if(res==='late') duoLock(i,'⏰','ส่งไม่ทัน — ข้อนี้ปิดแล้ว');
   else if(res===false){ duoLock(i,'','',false); toast(`ส่งคำตอบของ ${s.name} ไม่สำเร็จ — กดใหม่อีกครั้ง`); }
+}
+
+// ย่อขนาดโจทย์ให้พอดีกรอบ (ไม่ต้องเลื่อน) แต่ไม่เล็กกว่า 15px — ถ้ายาวมากจริง ๆ จึงเลื่อนอ่านได้
+function duoFit(i){
+  const c=duoHalf(i) && duoHalf(i).querySelector('.dh-card'), w=c && c.querySelector('.dh-w'); if(!w) return;
+  const pr=c.querySelector('.dh-pr'); w.style.fontSize=''; if(pr) pr.style.fontSize='';
+  let fs=parseFloat(getComputedStyle(w).fontSize)||28; const MIN=15;
+  while(c.scrollHeight>c.clientHeight+1 && fs>MIN){ fs=Math.max(MIN, fs*0.92); w.style.fontSize=fs+'px'; if(pr) pr.style.fontSize=Math.max(12, Math.min(16, fs*0.6))+'px'; }
+  // ปุ่มคำตอบ: ข้อความยาวย่อตามด้วย
+  c.closest('.dh-body').querySelectorAll('.dh-answ .ans .txt').forEach(t=>{ const b=t.closest('.ans'); t.style.fontSize='';
+    let f=parseFloat(getComputedStyle(t).fontSize)||18; while((b.scrollHeight>b.clientHeight+1 || t.scrollWidth>b.clientWidth) && f>12){ f*=0.9; t.style.fontSize=f+'px'; } });
+}
+window.addEventListener('resize', ()=>{ if(MP.mode==='duo' && (MP.room||{}).status==='question') MP.seats.forEach((s,i)=>duoFit(i)); });
+// 👆 แตะพร้อมกัน 2 คน: ใช้ pointer event แยกนิ้ว (click ปกติถูกยกเลิกเมื่อแตะสองนิ้วพร้อมกัน)
+function duoFastTap(root, immediate){
+  if(!root) return;
+  root.querySelectorAll('button').forEach(b=>{
+    const f=b.onclick; if(!f || b._ft) return; b._ft=1; b.onclick=null;
+    if(immediate){ b.addEventListener('pointerdown', e=>{ if(b.disabled) return; e.preventDefault(); f.call(b,e); }); }
+    else {
+      let st=null;
+      b.addEventListener('pointerdown', e=>{ st={ x:e.clientX, y:e.clientY, id:e.pointerId }; });
+      b.addEventListener('pointercancel', ()=>{ st=null; });
+      b.addEventListener('pointerup', e=>{ if(!st || st.id!==e.pointerId) return; const d=Math.hypot(e.clientX-st.x, e.clientY-st.y); st=null;
+        if(d<14 && !b.disabled){ e.preventDefault(); f.call(b,e); } });
+    }
+    b.addEventListener('click', e=>{ if(e.detail===0 && !b.disabled) f.call(b,e); });   // คีย์บอร์ด
+  });
 }
 
 /* ---------- 😈 เอฟเฟกต์แกล้ง — ทำงานเฉพาะครึ่งจอของคนที่โดน ---------- */
@@ -8862,7 +8958,7 @@ function duoBugs(i){
   const place=b=>{ b.style.left=(8+Math.random()*76)+'%'; b.style.top=(18+Math.random()*64)+'%'; };
   for(let k=0;k<5;k++){
     const b=document.createElement('div'); b.className='dfx-bug'; b.textContent=k%2?'🪰':'🦟'; place(b);
-    b.onclick=ev=>{ ev.stopPropagation(); if(b.dataset.hit) return; b.dataset.hit='1'; b.textContent='💥'; sfx('slap');
+    b.onpointerdown=ev=>{ ev.stopPropagation(); ev.preventDefault(); if(b.dataset.hit) return; b.dataset.hit='1'; b.textContent='💥'; sfx('slap');
       left--; upd(); setTimeout(()=>b.remove(),220);
       if(left<=0) setTimeout(()=>hint.remove(),450); };
     L.appendChild(b); bugs.push(b);
@@ -8934,6 +9030,7 @@ function duoPrankPanel(i, force, note){
     body.querySelector('.dp-back').onclick=()=>{ s.pick=null; duoPrankPanel(i,true); };
     body.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ const x=list.find(y=>y.id===b.dataset.t); if(!x) return;
       s.pick.kind==='swap' ? duoSwap(i,'swap',x) : duoSendPrank(i, s.pick.t, x); });
+    duoFastTap(body, false);
     return;
   }
   const blocks=[];
@@ -8960,6 +9057,7 @@ function duoPrankPanel(i, force, note){
   q('.dp-swap') && (q('.dp-swap').onclick=()=>{
     if(q('.dp-swap').dataset.swb){ const t=L.bt; duoSwap(i,'swapback',{id:t.id,n:t.n,e:t.e}); }
     else { s.pick={kind:'swap'}; duoPrankPanel(i,true); } });
+  duoFastTap(body, false);
 }
 function duoDone(i, msg){ const s=MP.seats[i]; s.pick=null; s.panel='done'; s.doneMsg=msg; duoPrankPanel(i,true); }
 // ช่องเก็บการแกล้ง/การล็อกบนเอกสารเพื่อน: ฝั่งที่ 1 = <uid>, ฝั่งที่ 2 = <uid>_2 (ต้องใช้ firestore.rules v4.3)
@@ -9202,6 +9300,7 @@ function scnRender(r){
 function scnMsg(t){ $('#scnMsg').textContent=t; }
 function scnStage(r){
   const st=r.status, q=r.current||{};
+  if(st==='countdown'){ $('#scnStat').textContent='⏱ กำลังเริ่มเกม'; camPause(); scnMsg('⏱ 3… 2… 1… เตรียมสแกน!'); return; }
   const label={ lobby:'🟢 ห้องรอ', teach:'📖 กำลังสอน', question:'📷 สแกนคำตอบ', reveal:'✅ เฉลย', prank:'😈 ช่วงไอเทม',
                 bonus:'🎁 การ์ดโชคชะตา', ended:'🏁 จบเกม', teachEnd:'📖 จบการสอน' }[st] || st;
   $('#scnStat').textContent=label;
@@ -9622,6 +9721,30 @@ $('#btnPreRoom').onclick = async ()=>{
 };
 $('#pdClose').onclick=()=>$('#mPreDone').classList.remove('on');
 $('#btnPreReload').onclick=preLoad;
+
+/* ---------- ⏱ นับถอยหลังก่อนเริ่มเกม ---------- */
+let CD_T=null, CD_END=0;
+function showCountdown(endAt){
+  endAt = +endAt || (Date.now()+3300);
+  if(CD_END===endAt && CD_T) return CD_T.p;
+  clearInterval(CD_T && CD_T.iv); CD_END=endAt;
+  const ov=$('#cdOv'), num=$('#cdNum'); ov.classList.add('on');
+  ov.classList.toggle('duo', MP.mode==='duo' && DUO_FLIP);   // โหมด 2 คนนั่งตรงข้าม: ฝั่งบนเห็นตัวเลขกลับหัวให้อ่านได้
+  let last=null;
+  const p=new Promise(done=>{
+    const tick=()=>{
+      const left=endAt-Date.now(), n=Math.ceil((left-300)/1000);
+      const show = left<=300 ? 'GO!' : String(Math.max(1,Math.min(3,n)));
+      if(show!==last){ last=show; num.textContent = show==='GO!' ? 'เริ่ม!' : show; $('#cdNum2').textContent=num.textContent;
+        num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); ov.classList.toggle('go', show==='GO!');
+        sfx(show==='GO!'?'cdgo':'cd'); try{ navigator.vibrate && navigator.vibrate(show==='GO!'?[60,40,60]:30); }catch(e){} }
+      if(left<=0){ clearInterval(CD_T.iv); setTimeout(()=>{ hideCountdown(); done(); }, 250); }
+    };
+    CD_T={ iv:setInterval(tick,80), p:null }; tick();
+  });
+  CD_T.p=p; return p;
+}
+function hideCountdown(){ if(CD_T){ clearInterval(CD_T.iv); CD_T=null; } $('#cdOv').classList.remove('on','go'); }
 
 function route(){
   const h=location.hash||'';
